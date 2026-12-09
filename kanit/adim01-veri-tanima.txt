@@ -1,0 +1,120 @@
+# Konu: web-loglari · bölüm sonu ofsetleri: {0: 967, 1: 1318, 2: 723}
+Okunan mesaj: 3008
+Bölüm başına mesaj: {0: 967, 1: 1318, 2: 723}
+Zaman damgası tipleri (1=CreateTime): {1: 3008}
+JSON olarak çözülemeyen mesaj: 0
+
+## Olay başına JSON bayt (Kafka mesaj değeri, UTF-8)
+mesaj sayısı=3008 ortalama=179.04 medyan=180.0 min=146 max=199 toplam=538548
+anahtar bayt ortalama=12.68 (n=3008)
+
+## Veri sözlüğü (alan bazında, bütün mesajlar)
+Görülen alanlar ve kaç mesajda bulundukları: {'olay_zamani': 3008, 'ip': 3006, 'yontem': 3007, 'yol': 3008, 'durum': 3008, 'bayt': 3007, 'sure_ms': 3008, 'ajan': 3007}
+- olay_zamani: tipler={'str': 3008} eksik=0 bos(None/'')=0 farkli=398
+    en sık: [('2026-12-09T11:41:37.113Z', 49), ('2026-12-09T11:41:59.216Z', 47), ('2026-12-09T11:41:33.091Z', 39), ('2026-12-09T11:41:23.039Z', 36), ('2026-12-09T11:41:26.051Z', 35), ('2026-12-09T11:41:31.082Z', 35), ('2026-12-09T11:41:48.160Z', 35), ('2026-12-09T11:42:10.275Z', 30)]
+- ip: tipler={'str': 3005, 'NoneType': 1} eksik=2 bos(None/'')=1 farkli=401
+    en sık: [('10.100.56.112', 850), ('10.155.203.14', 344), ('10.59.12.90', 192), ('10.151.253.54', 148), ('10.68.83.247', 125), ('10.174.63.169', 80), ('10.208.4.28', 61), ('10.91.245.15', 49)]
+- yontem: tipler={'str': 3007} eksik=1 bos(None/'')=0 farkli=2
+    en sık: [('GET', 2713), ('POST', 294)]
+- yol: tipler={'str': 3008} eksik=0 bos(None/'')=0 farkli=613
+    en sık: [('/api/arama', 172), ('/hesabim', 165), ('/giris', 164), ('/yardim', 164), ('/kampanya', 163), ('/', 159), ('/static/app.js', 156), ('/sepet', 154)]
+- durum: tipler={'int': 3008} eksik=0 bos(None/'')=0 farkli=6 min=200 medyan=200.0 ortalama=231.55 max=503
+    en sık: [('200', 2473), ('304', 190), ('404', 184), ('500', 88), ('301', 54), ('503', 19)]
+- bayt: tipler={'int': 3007} eksik=1 bos(None/'')=0 farkli=2566 min=35 medyan=3001 ortalama=6135.95 max=223671
+    en sık: [('1779', 5), ('1875', 5), ('1219', 4), ('380', 4), ('312', 4), ('563', 4), ('2156', 4), ('1295', 4)]
+- sure_ms: tipler={'float': 3008} eksik=0 bos(None/'')=0 farkli=1197 min=1.5 medyan=37.5 ortalama=59.28 max=837.6
+    en sık: [('25.0', 12), ('14.1', 12), ('30.5', 12), ('13.8', 11), ('22.1', 10), ('15.4', 10), ('13.4', 10), ('19.8', 10)]
+- ajan: tipler={'str': 3007} eksik=1 bos(None/'')=0 farkli=6
+    en sık: [('Mozilla/5.0 (Android 14)', 557), ('Mozilla/5.0 (iPhone)', 526), ('Mozilla/5.0 (Macintosh)', 508), ('curl/8.4', 496), ('Googlebot/2.1', 472), ('Mozilla/5.0 (Windows NT 10.0)', 448)]
+
+## Kusur 1 — Çarpık anahtar
+farklı ip=402 toplam=3008
+  10.100.56.112: 850 (28.26%)
+  10.155.203.14: 344 (11.44%)
+  10.59.12.90: 192 (6.38%)
+  10.151.253.54: 148 (4.92%)
+  10.68.83.247: 125 (4.16%)
+  10.174.63.169: 80 (2.66%)
+  10.208.4.28: 61 (2.03%)
+  10.91.245.15: 49 (1.63%)
+  10.109.109.63: 47 (1.56%)
+  10.236.171.54: 46 (1.53%)
+en sık 5 ip toplamın %55.15'i
+farklı yol=613; en sık 5 yol: [('/api/arama', 172, 5.72), ('/hesabim', 165, 5.49), ('/giris', 164, 5.45), ('/yardim', 164, 5.45), ('/kampanya', 163, 5.42)]
+Kafka bölümleri (anahtar=ip): {0: 967, 1: 1318, 2: 723} · en dolu/ortalama=1.314
+Her anahtar tek bölüme mi gidiyor: False
+  10.100.56.112 → bölüm [1]
+  10.155.203.14 → bölüm [0]
+  10.59.12.90 → bölüm [2]
+  10.151.253.54 → bölüm [1]
+  10.68.83.247 → bölüm [0]
+
+## Üreticinin Kafka mesaj anahtarı
+anahtar == olay.ip olan mesaj: 3005/3008
+  fark: anahtar='' olay.ip=None deger={"olay_zamani": "2026-12-09T11:42:12.293Z", "yontem": "POST", "yol": "/static/app.js", "durum": 200, "bayt": 223671, "sure_ms": 36.7, "ajan": "Mozilla/5.0 (Andr
+  fark: anahtar='None' olay.ip=None deger={"olay_zamani": "2026-12-09T11:41:46.153Z", "ip": null, "yontem": "GET", "yol": "/urun/76", "durum": 200, "bayt": 2782, "sure_ms": 106.2, "ajan": "Googlebot/2.1
+  fark: anahtar='' olay.ip=None deger={"olay_zamani": "2026-12-09T11:42:14.306Z", "yontem": "GET", "yol": "/static/logo.png", "durum": 200, "bayt": 15274, "sure_ms": 32.5, "ajan": "Mozilla/5.0 (Andr
+anahtarı None olan mesaj: 0
+
+## Kusur 2 — Geç olay (gecikme = Kafka CreateTime − olay_zamani)
+gecikmesi hesaplanabilen olay=3008 min=0.000s medyan=0.000s max=599.364s
+  gecikme >   1s: 135 olay (%4.49)
+  gecikme >   5s: 135 olay (%4.49)
+  gecikme >  30s: 135 olay (%4.49)
+  gecikme >  60s: 133 olay (%4.42)
+  gecikme > 300s: 71 olay (%2.36)
+  gecikme > 600s: 0 olay (%0.00)
+  en geç 5 örnek:
+    gecikme=599.4s (9.99 dk) bolum=1 ofset=35 CreateTime=2026-12-09T11:41:24.043+00:00 deger={"olay_zamani": "2026-12-09T11:31:24.679Z", "ip": "10.172.183.83", "yontem": "GET", "yol": "/sepet", "durum": 304, "bayt": 1320, "sure_ms": 17.1, "ajan": "Mozilla/5.0 (Android 14)"}
+    gecikme=599.0s (9.98 dk) bolum=2 ofset=550 CreateTime=2026-12-09T11:42:08.263+00:00 deger={"olay_zamani": "2026-12-09T11:32:09.244Z", "ip": "10.59.12.90", "yontem": "GET", "yol": "/api/stok/113", "durum": 200, "bayt": 4071, "sure_ms": 16.2, "ajan": "Mozilla/5.0 (Android 14)"}
+    gecikme=590.4s (9.84 dk) bolum=0 ofset=959 CreateTime=2026-12-09T11:42:22.352+00:00 deger={"olay_zamani": "2026-12-09T11:32:31.910Z", "ip": "10.208.4.28", "yontem": "GET", "yol": "/api/arama", "durum": 304, "bayt": 14886, "sure_ms": 44.8, "ajan": "Mozilla/5.0 (Windows NT 10.0)"}
+    gecikme=588.2s (9.80 dk) bolum=1 ofset=801 CreateTime=2026-12-09T11:41:59.216+00:00 deger={"olay_zamani": "2026-12-09T11:32:11.025Z", "ip": "10.63.113.141", "yontem": "GET", "yol": "/static/logo.png", "durum": 404, "bayt": 2295, "sure_ms": 19.8, "ajan": "Mozilla/5.0 (Windows NT 10.0)"}
+    gecikme=588.0s (9.80 dk) bolum=1 ofset=671 CreateTime=2026-12-09T11:41:53.187+00:00 deger={"olay_zamani": "2026-12-09T11:32:05.163Z", "ip": "10.100.56.112", "yontem": "GET", "yol": "/urun/454", "durum": 304, "bayt": 1409, "sure_ms": 72.0, "ajan": "curl/8.4"}
+  geç olayların gecikme aralığı: 0.54–9.99 dk
+  bölüm içinde olay_zamani sırası bozulan mesaj: 135
+
+## Kusur 3 — Tekrar eden olay
+değer baytları birebir aynı grup sayısı=8; fazladan mesaj=8
+benzersiz değer sayısı=3000 (toplam mesaj 3008)
+(olay_zamani, ip, yol, yontem) aynı olan grup=67; bunlardan alanları farklı olan çift=64
+  farklı alanlar ['bayt', 'sure_ms'] · anahtar=('2026-12-09T11:41:23.039Z', '10.100.56.112', '/', 'GET')
+  farklı alanlar ['bayt', 'sure_ms'] · anahtar=('2026-12-09T11:41:23.039Z', '10.100.56.112', '/api/arama', 'GET')
+  farklı alanlar ['ajan', 'bayt', 'sure_ms'] · anahtar=('2026-12-09T11:41:24.043Z', '10.100.56.112', '/', 'GET')
+  farklı alanlar ['bayt', 'sure_ms'] · anahtar=('2026-12-09T11:41:24.044Z', '10.100.56.112', '/', 'GET')
+  farklı alanlar ['ajan', 'bayt', 'durum', 'sure_ms'] · anahtar=('2026-12-09T11:41:24.044Z', '10.100.56.112', '/static/app.js', 'GET')
+tekrar grupları içinde aynı bölüme düşen: 8/8
+tekrar çiftleri arasında CreateTime farkı (ms): min=0 medyan=0.0 max=0
+tekrar çiftleri arasında ofset farkı: min=1 medyan=1.0 max=1
+  örnekler (bölüm, ofset, CreateTime, anahtar):
+    değer={"olay_zamani": "2026-12-09T11:42:03.231Z", "ip": "10.32.102.90", "yontem": "GET", "yol": "/urun/267", "durum": 200, "bayt": 3921, "sure_ms": 40.2, "ajan": "curl/8.4"}
+      bolum=2 ofset=484 CreateTime=1796816523231 anahtar=10.32.102.90
+      bolum=2 ofset=485 CreateTime=1796816523231 anahtar=10.32.102.90
+    değer={"olay_zamani": "2026-12-09T11:42:08.263Z", "ip": "10.32.102.90", "yontem": "GET", "yol": "/urunler", "durum": 200, "bayt": 844, "sure_ms": 52.3, "ajan": "Mozilla/5.0 (Macintosh)"}
+      bolum=2 ofset=547 CreateTime=1796816528263 anahtar=10.32.102.90
+      bolum=2 ofset=548 CreateTime=1796816528263 anahtar=10.32.102.90
+    değer={"olay_zamani": "2026-12-09T11:42:18.329Z", "ip": "10.250.33.189", "yontem": "GET", "yol": "/urun/479", "durum": 200, "bayt": 251, "sure_ms": 39.8, "ajan": "curl/8.4"}
+      bolum=2 ofset=670 CreateTime=1796816538329 anahtar=10.250.33.189
+      bolum=2 ofset=671 CreateTime=1796816538329 anahtar=10.250.33.189
+    değer={"olay_zamani": "2026-12-09T11:42:21.344Z", "ip": "10.59.12.90", "yontem": "GET", "yol": "/odeme", "durum": 200, "bayt": 3024, "sure_ms": 11.6, "ajan": "Mozilla/5.0 (iPhone)"}
+      bolum=2 ofset=694 CreateTime=1796816541344 anahtar=10.59.12.90
+      bolum=2 ofset=695 CreateTime=1796816541344 anahtar=10.59.12.90
+    değer={"olay_zamani": "2026-12-09T11:41:29.068Z", "ip": "10.140.208.25", "yontem": "GET", "yol": "/urun/206", "durum": 200, "bayt": 304, "sure_ms": 14.2, "ajan": "Googlebot/2.1"}
+      bolum=1 ofset=161 CreateTime=1796816489068 anahtar=10.140.208.25
+      bolum=1 ofset=162 CreateTime=1796816489068 anahtar=10.140.208.25
+
+## Kusur 4 — Kirli kayıt
+kirli mesaj=6 / 3008 (%0.199)
+  eksik alan dağılımı: {'bayt': 1, 'ajan': 1, 'ip': 2, 'yontem': 1}
+  boş değer dağılımı: {'ip': 1}
+  fazla alan: {}
+  tip hatası: {}
+  aralık dışı: {}
+    bolum=1 ofset=402 anahtar='10.100.56.112' eksik=['bayt'] bos=[] tip=[] aralik=[] deger={"olay_zamani": "2026-12-09T11:41:40.125Z", "ip": "10.100.56.112", "yontem": "GET", "yol": "/urun/295", "durum": 304, "sure_ms": 36.8, "ajan": "Googlebot/2.1"}
+    bolum=1 ofset=716 anahtar='10.100.56.112' eksik=['ajan'] bos=[] tip=[] aralik=[] deger={"olay_zamani": "2026-12-09T11:41:55.199Z", "ip": "10.100.56.112", "yontem": "GET", "yol": "/yardim", "durum": 200, "bayt": 7174, "sure_ms": 77.5}
+    bolum=1 ofset=1097 anahtar='' eksik=['ip'] bos=[] tip=[] aralik=[] deger={"olay_zamani": "2026-12-09T11:42:12.293Z", "yontem": "POST", "yol": "/static/app.js", "durum": 200, "bayt": 223671, "sure_ms": 36.7, "ajan": "Mozilla/5.0 (Android 14)"}
+    bolum=0 ofset=289 anahtar='10.155.203.14' eksik=['yontem'] bos=[] tip=[] aralik=[] deger={"olay_zamani": "2026-12-09T11:41:41.131Z", "ip": "10.155.203.14", "yol": "/sepet", "durum": 200, "bayt": 6110, "sure_ms": 17.7, "ajan": "Mozilla/5.0 (Android 14)"}
+    bolum=0 ofset=371 anahtar='None' eksik=[] bos=['ip'] tip=[] aralik=[] deger={"olay_zamani": "2026-12-09T11:41:46.153Z", "ip": null, "yontem": "GET", "yol": "/urun/76", "durum": 200, "bayt": 2782, "sure_ms": 106.2, "ajan": "Googlebot/2.1"}
+    bolum=0 ofset=839 anahtar='' eksik=['ip'] bos=[] tip=[] aralik=[] deger={"olay_zamani": "2026-12-09T11:42:14.306Z", "yontem": "GET", "yol": "/static/logo.png", "durum": 200, "bayt": 15274, "sure_ms": 32.5, "ajan": "Mozilla/5.0 (Android 14)"}
+
+## Bilgi — durum sınıfları (60 sn örnek)
+{'2xx': 2473, '3xx': 244, '4xx': 184, '5xx': 107}

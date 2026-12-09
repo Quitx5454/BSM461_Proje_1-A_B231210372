@@ -1,0 +1,11 @@
+Z1 ÖLÇEK HESABI — grup B231210372 · şablon log
+Kaynak: kanit/senaryo.txt (ortalama 25.000 olay/s, tepe ×4, saklama 365 gün)
+        kanit/adim01-veri-tanima.txt (olay başına ortalama JSON 179,04 bayt; 3.008 Kafka mesajı, --hiz 50 --sure 60)
+Formül: olay/s × bayt × 86.400 × saklama günü. Birimler ondalık: 1 MB = 10^6 B, 1 GB = 10^9 B, 1 TB = 10^12 B; 1 TiB = 2^40 B.
+Tepe yalnızca 'en yoğun saat' içindir; günlük ve yıllık hacim ortalama hızla hesaplanır. Sıkıştırma/Parquet yok (Adım 6).
+
+    Ölçek | Ort. olay/s | Tepe olay/s | Ort. MB/s | Tepe MB/s | Tepe Mbit/s |     Günlük olay | Günlük ham GB | 365 gün ham TB | 365 gün ham TiB
+----------+-------------+-------------+-----------+-----------+-------------+-----------------+---------------+----------------+----------------
+1× (kart) |      25.000 |     100.000 |      4,48 |     17,90 |       143,2 |   2.160.000.000 |        386,73 |         141,16 |          128,38
+      10× |     250.000 |   1.000.000 |     44,76 |    179,04 |     1.432,3 |  21.600.000.000 |      3.867,26 |       1.411,55 |        1.283,80
+     100× |   2.500.000 |  10.000.000 |    447,60 |  1.790,40 |    14.323,2 | 216.000.000.000 |     38.672,64 |      14.115,51 |       12.837,98

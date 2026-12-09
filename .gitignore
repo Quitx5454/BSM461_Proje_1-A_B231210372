@@ -1,0 +1,37 @@
+yonerge/
+
+# --- Başlangıç kitinin .gitignore içeriği (sumeyyekaynak/bsm461-proje-kit) ---
+__pycache__/
+*.pyc
+.DS_Store
+spark-warehouse/
+
+# --- Büyük veri dosyaları: depoya konmaz (yönerge Bölüm 7). Veri, üretici komutuyla --grup B231210372 ile yeniden üretilir ---
+veri/
+data/
+*.jsonl
+*.jsonl.gz
+*.json.gz
+*.parquet
+*.snappy.parquet
+*.zst
+*.gz
+*.zip
+*.tar
+*.csv.gz
+*.avro
+*.orc
+_delta_log/
+checkpoint/
+checkpoints/
+metastore_db/
+derby.log
+
+# --- Gizli anahtarlar: KVKK maskeleme anahtarı depoya konmaz ---
+.env
+*.key
+gizli/
+
+# --- kanit/ klasöründeki her şey depoya girer (yönerge Bölüm 7: günlük, ekran görüntüsü, ölçüm) ---
+!kanit/
+!kanit/**

@@ -1,0 +1,39 @@
+tarih,adim,ne_olculdu,kosul,tekrar_no,deger,birim
+2026-12-09,adim-01,Docker'a ayrilan bellek (docker info MemTotal),Docker Desktop 29.10.1; macOS; 8 CPU; ana makine 16 GiB,1,8319705088,bayt
+2026-12-09,adim-01,Ana makinede bos disk (df -h),kit imajlari indirilmeden once,1,49,GiB
+2026-12-09 14:33,adim-01,Ana makinede bos disk (df -k),kit imajlari indirildikten sonra,1,46887004,KiB
+2026-12-09 14:33,adim-01,Docker sanal diskinde bos alan (df -k / konteyner icinden),kit imajlari indirildikten sonra,1,217058288,KiB
+2026-12-09,adim-01,dogrula.sh --tam toplam sure,ilk calistirma; Spark kutuphaneleri indirildi; ES acik,1,287.88,s
+2026-12-09 14:42,adim-01,Uretici gonderilen olay (uretici ciktisi; tekrarlar haric),uretici --grup B231210372 --sablon log --hiz 50 --sure 60 (14:41:22-14:42:22 +0300); web-loglari 3 bolum; konu bastan okundu,1,3000,olay
+2026-12-09 14:43,adim-01,Kafka'dan okunan mesaj,uretici --grup B231210372 --sablon log --hiz 50 --sure 60 (14:41:22-14:42:22 +0300); web-loglari 3 bolum; konu bastan okundu,1,3008,mesaj
+2026-12-09 14:43,adim-01,Bolum 0 mesaj sayisi (anahtar=ip),uretici --grup B231210372 --sablon log --hiz 50 --sure 60 (14:41:22-14:42:22 +0300); web-loglari 3 bolum; konu bastan okundu,1,967,mesaj
+2026-12-09 14:43,adim-01,Bolum 1 mesaj sayisi (anahtar=ip),uretici --grup B231210372 --sablon log --hiz 50 --sure 60 (14:41:22-14:42:22 +0300); web-loglari 3 bolum; konu bastan okundu,1,1318,mesaj
+2026-12-09 14:43,adim-01,Bolum 2 mesaj sayisi (anahtar=ip),uretici --grup B231210372 --sablon log --hiz 50 --sure 60 (14:41:22-14:42:22 +0300); web-loglari 3 bolum; konu bastan okundu,1,723,mesaj
+2026-12-09 14:43,adim-01,Kafka en dolu bolum / ortalama (3 bolum),uretici --grup B231210372 --sablon log --hiz 50 --sure 60 (14:41:22-14:42:22 +0300); web-loglari 3 bolum; konu bastan okundu,1,1.314,oran
+2026-12-09 14:43,adim-01,Olay basina ortalama JSON bayt (Kafka mesaj degeri UTF-8),uretici --grup B231210372 --sablon log --hiz 50 --sure 60 (14:41:22-14:42:22 +0300); web-loglari 3 bolum; konu bastan okundu; n=3008,1,179.04,bayt
+2026-12-09 14:43,adim-01,Olay JSON bayt medyan,uretici --grup B231210372 --sablon log --hiz 50 --sure 60 (14:41:22-14:42:22 +0300); web-loglari 3 bolum; konu bastan okundu; n=3008,1,180,bayt
+2026-12-09 14:43,adim-01,Olay JSON bayt en kucuk,uretici --grup B231210372 --sablon log --hiz 50 --sure 60 (14:41:22-14:42:22 +0300); web-loglari 3 bolum; konu bastan okundu; n=3008,1,146,bayt
+2026-12-09 14:43,adim-01,Olay JSON bayt en buyuk,uretici --grup B231210372 --sablon log --hiz 50 --sure 60 (14:41:22-14:42:22 +0300); web-loglari 3 bolum; konu bastan okundu; n=3008,1,199,bayt
+2026-12-09 14:43,adim-01,Kafka anahtari ortalama bayt,uretici --grup B231210372 --sablon log --hiz 50 --sure 60 (14:41:22-14:42:22 +0300); web-loglari 3 bolum; konu bastan okundu; n=3008,1,12.68,bayt
+2026-12-09 14:43,adim-01,Anahtar == olay.ip olan mesaj,uretici --grup B231210372 --sablon log --hiz 50 --sure 60 (14:41:22-14:42:22 +0300); web-loglari 3 bolum; konu bastan okundu,1,3005,mesaj
+2026-12-09 14:43,adim-01,Farkli gecerli ip,uretici --grup B231210372 --sablon log --hiz 50 --sure 60 (14:41:22-14:42:22 +0300); web-loglari 3 bolum; konu bastan okundu,1,401,ip
+2026-12-09 14:43,adim-01,En sik ip (10.100.56.112) payi,uretici --grup B231210372 --sablon log --hiz 50 --sure 60 (14:41:22-14:42:22 +0300); web-loglari 3 bolum; konu bastan okundu; 850/3008,1,28.26,%
+2026-12-09 14:43,adim-01,En sik 5 ip payi,uretici --grup B231210372 --sablon log --hiz 50 --sure 60 (14:41:22-14:42:22 +0300); web-loglari 3 bolum; konu bastan okundu,1,55.15,%
+2026-12-09 14:43,adim-01,Farkli yol,uretici --grup B231210372 --sablon log --hiz 50 --sure 60 (14:41:22-14:42:22 +0300); web-loglari 3 bolum; konu bastan okundu,1,613,yol
+2026-12-09 14:43,adim-01,Gec olay sayisi (CreateTime - olay_zamani > 1 s),uretici --grup B231210372 --sablon log --hiz 50 --sure 60 (14:41:22-14:42:22 +0300); web-loglari 3 bolum; konu bastan okundu,1,135,olay
+2026-12-09 14:43,adim-01,Gec olay orani (> 1 s),uretici --grup B231210372 --sablon log --hiz 50 --sure 60 (14:41:22-14:42:22 +0300); web-loglari 3 bolum; konu bastan okundu; 135/3008,1,4.49,%
+2026-12-09 14:43,adim-01,Gec olay en kucuk gecikme,uretici --grup B231210372 --sablon log --hiz 50 --sure 60 (14:41:22-14:42:22 +0300); web-loglari 3 bolum; konu bastan okundu,1,0.54,dk
+2026-12-09 14:43,adim-01,Gec olay en buyuk gecikme,uretici --grup B231210372 --sablon log --hiz 50 --sure 60 (14:41:22-14:42:22 +0300); web-loglari 3 bolum; konu bastan okundu,1,599.364,s
+2026-12-09 14:43,adim-01,Gecikme > 600 s olan olay,uretici --grup B231210372 --sablon log --hiz 50 --sure 60 (14:41:22-14:42:22 +0300); web-loglari 3 bolum; konu bastan okundu,1,0,olay
+2026-12-09 14:43,adim-01,Birebir ayni (bayt bayt) tekrar grubu,uretici --grup B231210372 --sablon log --hiz 50 --sure 60 (14:41:22-14:42:22 +0300); web-loglari 3 bolum; konu bastan okundu,1,8,grup
+2026-12-09 14:43,adim-01,Tekrar yuzunden fazladan mesaj,uretici --grup B231210372 --sablon log --hiz 50 --sure 60 (14:41:22-14:42:22 +0300); web-loglari 3 bolum; konu bastan okundu,1,8,mesaj
+2026-12-09 14:43,adim-01,(olay_zamani+ip+yol+yontem) ayni ama baska alani farkli cift,uretici --grup B231210372 --sablon log --hiz 50 --sure 60 (14:41:22-14:42:22 +0300); web-loglari 3 bolum; konu bastan okundu,1,64,cift
+2026-12-09 14:43,adim-01,Kirli mesaj (eksik alan ya da bos deger),uretici --grup B231210372 --sablon log --hiz 50 --sure 60 (14:41:22-14:42:22 +0300); web-loglari 3 bolum; konu bastan okundu,1,6,mesaj
+2026-12-09 14:43,adim-01,Kirli mesaj orani,uretici --grup B231210372 --sablon log --hiz 50 --sure 60 (14:41:22-14:42:22 +0300); web-loglari 3 bolum; konu bastan okundu; 6/3008,1,0.199,%
+2026-12-09 14:43,adim-01,Eksik ip alani,uretici --grup B231210372 --sablon log --hiz 50 --sure 60 (14:41:22-14:42:22 +0300); web-loglari 3 bolum; konu bastan okundu,1,2,mesaj
+2026-12-09 14:43,adim-01,ip = null,uretici --grup B231210372 --sablon log --hiz 50 --sure 60 (14:41:22-14:42:22 +0300); web-loglari 3 bolum; konu bastan okundu,1,1,mesaj
+2026-12-09 14:43,adim-01,Eksik bayt alani,uretici --grup B231210372 --sablon log --hiz 50 --sure 60 (14:41:22-14:42:22 +0300); web-loglari 3 bolum; konu bastan okundu,1,1,mesaj
+2026-12-09 14:43,adim-01,Eksik ajan alani,uretici --grup B231210372 --sablon log --hiz 50 --sure 60 (14:41:22-14:42:22 +0300); web-loglari 3 bolum; konu bastan okundu,1,1,mesaj
+2026-12-09 14:43,adim-01,Eksik yontem alani,uretici --grup B231210372 --sablon log --hiz 50 --sure 60 (14:41:22-14:42:22 +0300); web-loglari 3 bolum; konu bastan okundu,1,1,mesaj
+2026-12-09 14:43,adim-01,5xx durum kodlu mesaj (bilgi; esik karari degil),uretici --grup B231210372 --sablon log --hiz 50 --sure 60 (14:41:22-14:42:22 +0300); web-loglari 3 bolum; konu bastan okundu,1,107,mesaj
+2026-12-09 14:44,adim-01,10.0.0.0/8 ozel araliktaki ip,uretici --grup B231210372 --sablon log --hiz 50 --sure 60 (14:41:22-14:42:22 +0300); web-loglari 3 bolum; konu bastan okundu; 3005 gecerli ip,1,3005,ip
