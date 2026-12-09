@@ -1,0 +1,15 @@
+ip_bilgisi.csv boyutu (S3): 43,223 bayt
+ısınma acik  : 7.364 s
+ısınma kapali: 6.250 s
+tur 1 acik  : 4.223 s · aşama 6 · görev 26 · shuffle yazılan 169,088,428 B · en uzun görev 1721 ms
+tur 1 kapali: 4.890 s · aşama 7 · görev 34 · shuffle yazılan 191,667,698 B · en uzun görev 1635 ms
+tur 2 kapali: 4.681 s · aşama 7 · görev 34 · shuffle yazılan 191,667,708 B · en uzun görev 1720 ms
+tur 2 acik  : 4.411 s · aşama 6 · görev 26 · shuffle yazılan 169,088,428 B · en uzun görev 1731 ms
+tur 3 acik  : 4.179 s · aşama 6 · görev 26 · shuffle yazılan 169,088,428 B · en uzun görev 1524 ms
+tur 3 kapali: 4.511 s · aşama 7 · görev 34 · shuffle yazılan 191,667,698 B · en uzun görev 1640 ms
+
+Özet
+  acik  : ort 4.271 s · en küçük 4.179 · en büyük 4.411 · son planda shuffle Exchange 3 · BroadcastExchange 1 · ReusedExchange 0 · join ['BroadcastHashJoin'] · shuffle yazılan ort 169,088,428 B · aşama 6 · görev 26
+  kapali: ort 4.694 s · en küçük 4.511 · en büyük 4.890 · son planda shuffle Exchange 5 · BroadcastExchange 0 · ReusedExchange 0 · join ['SortMergeJoin'] · shuffle yazılan ort 191,667,701 B · aşama 7 · görev 34
+  iki kipte sonuç birebir aynı mı? EVET (223 satır)
+son planlar → kanit/adim03-broadcast-son-planlar.txt

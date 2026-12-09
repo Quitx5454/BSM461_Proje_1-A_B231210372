@@ -1,0 +1,76 @@
+# Atomik yazma deneyi · biçim parquet · sinyal SIGINT · tetik: _temporary dışında, son yerinde ilk yeni dosya görününce (iş commit'i sürerken) · Mac-M2-16GB
+# Hedef: s3a://islenmis/deney/atomik_parquet_int_commit/
+# Yazma: 3.000.000 satır, partitionBy(tarih), zstd, mode=overwrite · betik: analiz/adim03_atomik_kes.py + is/adim03_atomik.py
+
+[15:52:54] 1. hazirla
+   hazırlandı: s3a://islenmis/deney/atomik_parquet_int_commit · surum=0 · 3,000,000 satır · 8.0 s
+   (çıkış kodu 0)
+[15:53:05] 2. denetle (ÖNCE)
+   depo: s3a://islenmis/deney/atomik_parquet_int_commit
+   dosyalar: veri (.parquet, gizli klasör dışı) 14 · _temporary altında 0 · _SUCCESS 1 · _delta_log 0 · diğer 0
+   okuma: 3,000,000 satır · surum dağılımı: surum=0: 3,000,000
+   şema elle verilerek okuma: 3,000,000 satır
+   (çıkış kodu 0)
+   HAZIR taban 15 nesne
+[15:53:12] 3. kes: yazma arka planda başlatıldı
+   committer: org.apache.hadoop.fs.s3a.commit.S3ACommitterFactory · algorithm.version=1
+   YAZMA BASLADI 12:53:16
+   gözcü: 12:53:23 TETİK: yeni veri dosyası 14 (_temporary içinde 13, son yerinde 1); örnek: tarih=2026-12-07/part-00000-f38a749d-3b19-4158-9f89-6cd374109baa.c000.zstd.parquet
+   bekçi: 12:53:23 sinyal SIGINT gönderildi: 21599 (/opt/java/openjdk/bin/java), 21605 (bash), 21606 (bash), 21665 (python3)
+   ERROR:root:Exception while sending command.
+   Traceback (most recent call last):
+     File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/clientserver.py", line 511, in send_command
+       answer = smart_decode(self.stream.readline()[:-1])
+   RuntimeError: reentrant call inside <_io.BufferedReader name=3>
+   
+   During handling of the above exception, another exception occurred:
+   
+   Traceback (most recent call last):
+     File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/java_gateway.py", line 1038, in send_command
+       response = connection.send_command(command)
+     File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/clientserver.py", line 539, in send_command
+       raise Py4JNetworkError(
+   py4j.protocol.Py4JNetworkError: Error while sending or receiving
+   ERROR:root:Exception while sending command.
+   Traceback (most recent call last):
+     File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/clientserver.py", line 511, in send_command
+       answer = smart_decode(self.stream.readline()[:-1])
+     File "/usr/lib/python3.10/socket.py", line 705, in readinto
+       return self._sock.recv_into(b)
+     File "/opt/spark/python/lib/pyspark.zip/pyspark/context.py", line 381, in signal_handler
+       self.cancelAllJobs()
+     File "/opt/spark/python/lib/pyspark.zip/pyspark/context.py", line 2446, in cancelAllJobs
+       self._jsc.sc().cancelAllJobs()
+     File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/java_gateway.py", line 1322, in __call__
+       return_value = get_return_value(
+     File "/opt/spark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 179, in deco
+       return f(*a, **kw)
+     File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/protocol.py", line 334, in get_return_value
+       raise Py4JError(
+   py4j.protocol.Py4JError: An error occurred while calling o29.sc
+   
+   During handling of the above exception, another exception occurred:
+   
+   Traceback (most recent call last):
+     File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/java_gateway.py", line 1038, in send_command
+       response = connection.send_command(command)
+     File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/clientserver.py", line 539, in send_command
+       raise Py4JNetworkError(
+   py4j.protocol.Py4JNetworkError: Error while sending or receiving
+   Traceback (most recent call last):
+     File "/kit/is/adim03_atomik.py", line 83, in <module>
+       yaz(df)
+     File "/kit/is/adim03_atomik.py", line 46, in yaz
+       df.write.format(a.tur).mode("overwrite").partitionBy("tarih").save(YER)
+     File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/readwriter.py", line 1463, in save
+     File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/java_gateway.py", line 1322, in __call__
+     File "/opt/spark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 179, in deco
+     File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/protocol.py", line 334, in get_return_value
+   py4j.protocol.Py4JError: An error occurred while calling o70.save
+   (kes çıkış kodu 130)
+[15:53:23] 4. denetle (SONRA)
+   depo: s3a://islenmis/deney/atomik_parquet_int_commit
+   dosyalar: veri (.parquet, gizli klasör dışı) 3 · _temporary altında 11 · _SUCCESS 0 · _delta_log 0 · diğer 0
+   okuma: 642,855 satır · surum dağılımı: surum=1: 642,855
+   şema elle verilerek okuma: 642,855 satır
+   (çıkış kodu 0)

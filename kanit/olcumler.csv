@@ -356,3 +356,133 @@ tarih,adim,ne_olculdu,kosul,tekrar_no,deger,birim,makine
 2026-12-09 15:30,adim-02,Toplu veride farkli yol degeri (null haric),"s3://islenmis/deney/z2/snappy/ (ham, 3000000 satir); DuckDB count(DISTINCT), null haric",1,1011,deger,Mac-M2-16GB
 2026-12-09 15:30,adim-02,Toplu veride farkli durum degeri (null haric),"s3://islenmis/deney/z2/snappy/ (ham, 3000000 satir); DuckDB count(DISTINCT), null haric",1,6,deger,Mac-M2-16GB
 2026-12-09 15:30,adim-02,Toplu veride farkli ip degeri (null haric),"s3://islenmis/deney/z2/snappy/ (ham, 3000000 satir); DuckDB count(DISTINCT), null haric",1,2000,deger,Mac-M2-16GB
+2026-12-09 15:43,adim-03,Z5 T2 sorgu suresi,T2 sorgusu (ham JSON 3000000 satir -> ... -> join -> groupBy -> orderBy; collect); broadcast acik (esik 10485760); sira dondurmeli 3 tur; isinma (sayilmaz),isinma,7.364,s,Mac-M2-16GB
+2026-12-09 15:43,adim-03,Z5 T2 sorgu suresi,T2 sorgusu (ham JSON 3000000 satir -> ... -> join -> groupBy -> orderBy; collect); broadcast acik (esik 10485760); sira dondurmeli 3 tur,1,4.223,s,Mac-M2-16GB
+2026-12-09 15:43,adim-03,Z5 T2 sorgu suresi,T2 sorgusu (ham JSON 3000000 satir -> ... -> join -> groupBy -> orderBy; collect); broadcast acik (esik 10485760); sira dondurmeli 3 tur,2,4.411,s,Mac-M2-16GB
+2026-12-09 15:43,adim-03,Z5 T2 sorgu suresi,T2 sorgusu (ham JSON 3000000 satir -> ... -> join -> groupBy -> orderBy; collect); broadcast acik (esik 10485760); sira dondurmeli 3 tur,3,4.179,s,Mac-M2-16GB
+2026-12-09 15:43,adim-03,Z5 T2 sorgu suresi,T2 sorgusu (ham JSON 3000000 satir -> ... -> join -> groupBy -> orderBy; collect); broadcast acik (esik 10485760); sira dondurmeli 3 tur; 3 tekrarin ortalamasi,ort,4.271,s,Mac-M2-16GB
+2026-12-09 15:43,adim-03,Z5 T2 son planda shuffle Exchange sayisi,T2 sorgusu (ham JSON 3000000 satir -> ... -> join -> groupBy -> orderBy; collect); broadcast acik (esik 10485760); sira dondurmeli 3 tur,1,3,dugum,Mac-M2-16GB
+2026-12-09 15:43,adim-03,Z5 T2 son planda BroadcastExchange sayisi,T2 sorgusu (ham JSON 3000000 satir -> ... -> join -> groupBy -> orderBy; collect); broadcast acik (esik 10485760); sira dondurmeli 3 tur,1,1,dugum,Mac-M2-16GB
+2026-12-09 15:43,adim-03,Z5 T2 shuffle yazilan bayt (3 tekrar ort.),T2 sorgusu (ham JSON 3000000 satir -> ... -> join -> groupBy -> orderBy; collect); broadcast acik (esik 10485760); sira dondurmeli 3 tur,ort,169088428,bayt,Mac-M2-16GB
+2026-12-09 15:43,adim-03,Z5 T2 en kucuk sure,T2 sorgusu (ham JSON 3000000 satir -> ... -> join -> groupBy -> orderBy; collect); broadcast acik (esik 10485760); sira dondurmeli 3 tur,min,4.179,s,Mac-M2-16GB
+2026-12-09 15:43,adim-03,Z5 T2 en buyuk sure,T2 sorgusu (ham JSON 3000000 satir -> ... -> join -> groupBy -> orderBy; collect); broadcast acik (esik 10485760); sira dondurmeli 3 tur,max,4.411,s,Mac-M2-16GB
+2026-12-09 15:43,adim-03,Z5 T2 en uzun gorev suresi,T2 sorgusu (ham JSON 3000000 satir -> ... -> join -> groupBy -> orderBy; collect); broadcast acik (esik 10485760); sira dondurmeli 3 tur,1,1721,ms,Mac-M2-16GB
+2026-12-09 15:43,adim-03,Z5 T2 en uzun gorev suresi,T2 sorgusu (ham JSON 3000000 satir -> ... -> join -> groupBy -> orderBy; collect); broadcast acik (esik 10485760); sira dondurmeli 3 tur,2,1731,ms,Mac-M2-16GB
+2026-12-09 15:43,adim-03,Z5 T2 en uzun gorev suresi,T2 sorgusu (ham JSON 3000000 satir -> ... -> join -> groupBy -> orderBy; collect); broadcast acik (esik 10485760); sira dondurmeli 3 tur,3,1524,ms,Mac-M2-16GB
+2026-12-09 15:43,adim-03,Z5 T2 sorgu suresi,T2 sorgusu (ham JSON 3000000 satir -> ... -> join -> groupBy -> orderBy; collect); broadcast kapali (esik -1); sira dondurmeli 3 tur; isinma (sayilmaz),isinma,6.25,s,Mac-M2-16GB
+2026-12-09 15:43,adim-03,Z5 T2 sorgu suresi,T2 sorgusu (ham JSON 3000000 satir -> ... -> join -> groupBy -> orderBy; collect); broadcast kapali (esik -1); sira dondurmeli 3 tur,1,4.89,s,Mac-M2-16GB
+2026-12-09 15:43,adim-03,Z5 T2 sorgu suresi,T2 sorgusu (ham JSON 3000000 satir -> ... -> join -> groupBy -> orderBy; collect); broadcast kapali (esik -1); sira dondurmeli 3 tur,2,4.681,s,Mac-M2-16GB
+2026-12-09 15:43,adim-03,Z5 T2 sorgu suresi,T2 sorgusu (ham JSON 3000000 satir -> ... -> join -> groupBy -> orderBy; collect); broadcast kapali (esik -1); sira dondurmeli 3 tur,3,4.511,s,Mac-M2-16GB
+2026-12-09 15:43,adim-03,Z5 T2 sorgu suresi,T2 sorgusu (ham JSON 3000000 satir -> ... -> join -> groupBy -> orderBy; collect); broadcast kapali (esik -1); sira dondurmeli 3 tur; 3 tekrarin ortalamasi,ort,4.694,s,Mac-M2-16GB
+2026-12-09 15:43,adim-03,Z5 T2 son planda shuffle Exchange sayisi,T2 sorgusu (ham JSON 3000000 satir -> ... -> join -> groupBy -> orderBy; collect); broadcast kapali (esik -1); sira dondurmeli 3 tur,1,5,dugum,Mac-M2-16GB
+2026-12-09 15:43,adim-03,Z5 T2 son planda BroadcastExchange sayisi,T2 sorgusu (ham JSON 3000000 satir -> ... -> join -> groupBy -> orderBy; collect); broadcast kapali (esik -1); sira dondurmeli 3 tur,1,0,dugum,Mac-M2-16GB
+2026-12-09 15:43,adim-03,Z5 T2 shuffle yazilan bayt (3 tekrar ort.),T2 sorgusu (ham JSON 3000000 satir -> ... -> join -> groupBy -> orderBy; collect); broadcast kapali (esik -1); sira dondurmeli 3 tur,ort,191667701,bayt,Mac-M2-16GB
+2026-12-09 15:43,adim-03,Z5 T2 en kucuk sure,T2 sorgusu (ham JSON 3000000 satir -> ... -> join -> groupBy -> orderBy; collect); broadcast kapali (esik -1); sira dondurmeli 3 tur,min,4.511,s,Mac-M2-16GB
+2026-12-09 15:43,adim-03,Z5 T2 en buyuk sure,T2 sorgusu (ham JSON 3000000 satir -> ... -> join -> groupBy -> orderBy; collect); broadcast kapali (esik -1); sira dondurmeli 3 tur,max,4.89,s,Mac-M2-16GB
+2026-12-09 15:43,adim-03,Z5 T2 en uzun gorev suresi,T2 sorgusu (ham JSON 3000000 satir -> ... -> join -> groupBy -> orderBy; collect); broadcast kapali (esik -1); sira dondurmeli 3 tur,1,1635,ms,Mac-M2-16GB
+2026-12-09 15:43,adim-03,Z5 T2 en uzun gorev suresi,T2 sorgusu (ham JSON 3000000 satir -> ... -> join -> groupBy -> orderBy; collect); broadcast kapali (esik -1); sira dondurmeli 3 tur,2,1720,ms,Mac-M2-16GB
+2026-12-09 15:43,adim-03,Z5 T2 en uzun gorev suresi,T2 sorgusu (ham JSON 3000000 satir -> ... -> join -> groupBy -> orderBy; collect); broadcast kapali (esik -1); sira dondurmeli 3 tur,3,1640,ms,Mac-M2-16GB
+2026-12-09 15:43,adim-03,Z5 broadcast acik/kapali sonuc ayni mi,T2 sorgusu,1,1,1=evet,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra okunan satir,atomik yazma; delta; SIGINT; tetik erken; onceki surum 3000000 satir; kanit/delta-atomik-delta-int-erken.txt,1,3000000,satir,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra okunan yeni surum (surum=1) satiri,atomik yazma; delta; SIGINT; tetik erken; onceki surum 3000000 satir; kanit/delta-atomik-delta-int-erken.txt,1,0,satir,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra varsayilan okuma hata verdi mi,atomik yazma; delta; SIGINT; tetik erken; onceki surum 3000000 satir; kanit/delta-atomik-delta-int-erken.txt,1,0,1=evet,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra klasorde gorunen veri dosyasi,atomik yazma; delta; SIGINT; tetik erken; onceki surum 3000000 satir; kanit/delta-atomik-delta-int-erken.txt,1,14,dosya,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra _temporary altinda kalan dosya,atomik yazma; delta; SIGINT; tetik erken; onceki surum 3000000 satir; kanit/delta-atomik-delta-int-erken.txt,1,0,dosya,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra Delta tablosunun basvurdugu dosya,atomik yazma; delta; SIGINT; tetik erken; onceki surum 3000000 satir; kanit/delta-atomik-delta-int-erken.txt,1,14,dosya,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra yetim veri dosyasi (klasor - basvurulan),atomik yazma; delta; SIGINT; tetik erken; onceki surum 3000000 satir; kanit/delta-atomik-delta-int-erken.txt,1,0,dosya,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra okunan satir,atomik yazma; delta; SIGINT; tetik gorev; onceki surum 3000000 satir; kanit/delta-atomik-delta-int-gorev.txt,1,3000000,satir,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra okunan yeni surum (surum=1) satiri,atomik yazma; delta; SIGINT; tetik gorev; onceki surum 3000000 satir; kanit/delta-atomik-delta-int-gorev.txt,1,0,satir,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra varsayilan okuma hata verdi mi,atomik yazma; delta; SIGINT; tetik gorev; onceki surum 3000000 satir; kanit/delta-atomik-delta-int-gorev.txt,1,0,1=evet,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra klasorde gorunen veri dosyasi,atomik yazma; delta; SIGINT; tetik gorev; onceki surum 3000000 satir; kanit/delta-atomik-delta-int-gorev.txt,1,22,dosya,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra _temporary altinda kalan dosya,atomik yazma; delta; SIGINT; tetik gorev; onceki surum 3000000 satir; kanit/delta-atomik-delta-int-gorev.txt,1,0,dosya,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra Delta tablosunun basvurdugu dosya,atomik yazma; delta; SIGINT; tetik gorev; onceki surum 3000000 satir; kanit/delta-atomik-delta-int-gorev.txt,1,14,dosya,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra yetim veri dosyasi (klasor - basvurulan),atomik yazma; delta; SIGINT; tetik gorev; onceki surum 3000000 satir; kanit/delta-atomik-delta-int-gorev.txt,1,8,dosya,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra okunan satir,atomik yazma; delta; SIGKILL; tetik erken; onceki surum 3000000 satir; kanit/delta-atomik-delta-kill-erken.txt,1,3000000,satir,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra okunan yeni surum (surum=1) satiri,atomik yazma; delta; SIGKILL; tetik erken; onceki surum 3000000 satir; kanit/delta-atomik-delta-kill-erken.txt,1,0,satir,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra varsayilan okuma hata verdi mi,atomik yazma; delta; SIGKILL; tetik erken; onceki surum 3000000 satir; kanit/delta-atomik-delta-kill-erken.txt,1,0,1=evet,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra klasorde gorunen veri dosyasi,atomik yazma; delta; SIGKILL; tetik erken; onceki surum 3000000 satir; kanit/delta-atomik-delta-kill-erken.txt,1,14,dosya,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra _temporary altinda kalan dosya,atomik yazma; delta; SIGKILL; tetik erken; onceki surum 3000000 satir; kanit/delta-atomik-delta-kill-erken.txt,1,0,dosya,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra Delta tablosunun basvurdugu dosya,atomik yazma; delta; SIGKILL; tetik erken; onceki surum 3000000 satir; kanit/delta-atomik-delta-kill-erken.txt,1,14,dosya,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra yetim veri dosyasi (klasor - basvurulan),atomik yazma; delta; SIGKILL; tetik erken; onceki surum 3000000 satir; kanit/delta-atomik-delta-kill-erken.txt,1,0,dosya,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra okunan satir,atomik yazma; delta; SIGKILL; tetik gorev; onceki surum 3000000 satir; kanit/delta-atomik-delta-kill-gorev.txt,1,3000000,satir,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra okunan yeni surum (surum=1) satiri,atomik yazma; delta; SIGKILL; tetik gorev; onceki surum 3000000 satir; kanit/delta-atomik-delta-kill-gorev.txt,1,0,satir,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra varsayilan okuma hata verdi mi,atomik yazma; delta; SIGKILL; tetik gorev; onceki surum 3000000 satir; kanit/delta-atomik-delta-kill-gorev.txt,1,0,1=evet,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra klasorde gorunen veri dosyasi,atomik yazma; delta; SIGKILL; tetik gorev; onceki surum 3000000 satir; kanit/delta-atomik-delta-kill-gorev.txt,1,22,dosya,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra _temporary altinda kalan dosya,atomik yazma; delta; SIGKILL; tetik gorev; onceki surum 3000000 satir; kanit/delta-atomik-delta-kill-gorev.txt,1,0,dosya,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra Delta tablosunun basvurdugu dosya,atomik yazma; delta; SIGKILL; tetik gorev; onceki surum 3000000 satir; kanit/delta-atomik-delta-kill-gorev.txt,1,14,dosya,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra yetim veri dosyasi (klasor - basvurulan),atomik yazma; delta; SIGKILL; tetik gorev; onceki surum 3000000 satir; kanit/delta-atomik-delta-kill-gorev.txt,1,8,dosya,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra okunan satir,atomik yazma; parquet; SIGINT; tetik commit; onceki surum 3000000 satir; kanit/delta-atomik-parquet-int-commit.txt,1,642855,satir,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra okunan yeni surum (surum=1) satiri,atomik yazma; parquet; SIGINT; tetik commit; onceki surum 3000000 satir; kanit/delta-atomik-parquet-int-commit.txt,1,642855,satir,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra varsayilan okuma hata verdi mi,atomik yazma; parquet; SIGINT; tetik commit; onceki surum 3000000 satir; kanit/delta-atomik-parquet-int-commit.txt,1,0,1=evet,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra klasorde gorunen veri dosyasi,atomik yazma; parquet; SIGINT; tetik commit; onceki surum 3000000 satir; kanit/delta-atomik-parquet-int-commit.txt,1,3,dosya,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra _temporary altinda kalan dosya,atomik yazma; parquet; SIGINT; tetik commit; onceki surum 3000000 satir; kanit/delta-atomik-parquet-int-commit.txt,1,11,dosya,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra okunan satir,atomik yazma; parquet; SIGINT; tetik erken; onceki surum 3000000 satir; kanit/delta-atomik-parquet-int-erken.txt,1,0,satir,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra okunan yeni surum (surum=1) satiri,atomik yazma; parquet; SIGINT; tetik erken; onceki surum 3000000 satir; kanit/delta-atomik-parquet-int-erken.txt,1,0,satir,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra varsayilan okuma hata verdi mi,atomik yazma; parquet; SIGINT; tetik erken; onceki surum 3000000 satir; kanit/delta-atomik-parquet-int-erken.txt,1,1,1=evet,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra klasorde gorunen veri dosyasi,atomik yazma; parquet; SIGINT; tetik erken; onceki surum 3000000 satir; kanit/delta-atomik-parquet-int-erken.txt,1,0,dosya,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra _temporary altinda kalan dosya,atomik yazma; parquet; SIGINT; tetik erken; onceki surum 3000000 satir; kanit/delta-atomik-parquet-int-erken.txt,1,0,dosya,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra okunan satir,atomik yazma; parquet; SIGINT; tetik gorev; onceki surum 3000000 satir; kanit/delta-atomik-parquet-int-gorev.txt,1,0,satir,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra okunan yeni surum (surum=1) satiri,atomik yazma; parquet; SIGINT; tetik gorev; onceki surum 3000000 satir; kanit/delta-atomik-parquet-int-gorev.txt,1,0,satir,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra varsayilan okuma hata verdi mi,atomik yazma; parquet; SIGINT; tetik gorev; onceki surum 3000000 satir; kanit/delta-atomik-parquet-int-gorev.txt,1,1,1=evet,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra klasorde gorunen veri dosyasi,atomik yazma; parquet; SIGINT; tetik gorev; onceki surum 3000000 satir; kanit/delta-atomik-parquet-int-gorev.txt,1,0,dosya,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra _temporary altinda kalan dosya,atomik yazma; parquet; SIGINT; tetik gorev; onceki surum 3000000 satir; kanit/delta-atomik-parquet-int-gorev.txt,1,0,dosya,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra okunan satir,atomik yazma; parquet; SIGKILL; tetik commit; onceki surum 3000000 satir; kanit/delta-atomik-parquet-kill-commit.txt,1,642855,satir,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra okunan yeni surum (surum=1) satiri,atomik yazma; parquet; SIGKILL; tetik commit; onceki surum 3000000 satir; kanit/delta-atomik-parquet-kill-commit.txt,1,642855,satir,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra varsayilan okuma hata verdi mi,atomik yazma; parquet; SIGKILL; tetik commit; onceki surum 3000000 satir; kanit/delta-atomik-parquet-kill-commit.txt,1,0,1=evet,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra klasorde gorunen veri dosyasi,atomik yazma; parquet; SIGKILL; tetik commit; onceki surum 3000000 satir; kanit/delta-atomik-parquet-kill-commit.txt,1,3,dosya,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra _temporary altinda kalan dosya,atomik yazma; parquet; SIGKILL; tetik commit; onceki surum 3000000 satir; kanit/delta-atomik-parquet-kill-commit.txt,1,11,dosya,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra okunan satir,atomik yazma; parquet; SIGKILL; tetik erken; onceki surum 3000000 satir; kanit/delta-atomik-parquet-kill-erken.txt,1,0,satir,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra okunan yeni surum (surum=1) satiri,atomik yazma; parquet; SIGKILL; tetik erken; onceki surum 3000000 satir; kanit/delta-atomik-parquet-kill-erken.txt,1,0,satir,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra varsayilan okuma hata verdi mi,atomik yazma; parquet; SIGKILL; tetik erken; onceki surum 3000000 satir; kanit/delta-atomik-parquet-kill-erken.txt,1,1,1=evet,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra klasorde gorunen veri dosyasi,atomik yazma; parquet; SIGKILL; tetik erken; onceki surum 3000000 satir; kanit/delta-atomik-parquet-kill-erken.txt,1,0,dosya,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra _temporary altinda kalan dosya,atomik yazma; parquet; SIGKILL; tetik erken; onceki surum 3000000 satir; kanit/delta-atomik-parquet-kill-erken.txt,1,0,dosya,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra okunan satir,atomik yazma; parquet; SIGKILL; tetik gorev; onceki surum 3000000 satir; kanit/delta-atomik-parquet-kill-gorev.txt,1,0,satir,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra okunan yeni surum (surum=1) satiri,atomik yazma; parquet; SIGKILL; tetik gorev; onceki surum 3000000 satir; kanit/delta-atomik-parquet-kill-gorev.txt,1,0,satir,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra varsayilan okuma hata verdi mi,atomik yazma; parquet; SIGKILL; tetik gorev; onceki surum 3000000 satir; kanit/delta-atomik-parquet-kill-gorev.txt,1,1,1=evet,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra klasorde gorunen veri dosyasi,atomik yazma; parquet; SIGKILL; tetik gorev; onceki surum 3000000 satir; kanit/delta-atomik-parquet-kill-gorev.txt,1,0,dosya,Mac-M2-16GB
+2026-12-09 15:54,adim-03,Z7 kesintiden sonra _temporary altinda kalan dosya,atomik yazma; parquet; SIGKILL; tetik gorev; onceki surum 3000000 satir; kanit/delta-atomik-parquet-kill-gorev.txt,1,12,dosya,Mac-M2-16GB
+2026-12-09 15:55,adim-03,"Z10 olay_zamani eksik ya da null (Spark, semali okuma)",toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,0,satir,Mac-M2-16GB
+2026-12-09 15:55,adim-03,"Z10 ip eksik ya da null (Spark, semali okuma)",toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,872,satir,Mac-M2-16GB
+2026-12-09 15:55,adim-03,"Z10 yontem eksik ya da null (Spark, semali okuma)",toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,818,satir,Mac-M2-16GB
+2026-12-09 15:55,adim-03,"Z10 yol eksik ya da null (Spark, semali okuma)",toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,889,satir,Mac-M2-16GB
+2026-12-09 15:55,adim-03,"Z10 durum eksik ya da null (Spark, semali okuma)",toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,928,satir,Mac-M2-16GB
+2026-12-09 15:55,adim-03,"Z10 bayt eksik ya da null (Spark, semali okuma)",toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,875,satir,Mac-M2-16GB
+2026-12-09 15:55,adim-03,"Z10 sure_ms eksik ya da null (Spark, semali okuma)",toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,876,satir,Mac-M2-16GB
+2026-12-09 15:55,adim-03,"Z10 ajan eksik ya da null (Spark, semali okuma)",toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,891,satir,Mac-M2-16GB
+2026-12-09 15:55,adim-03,Ham satir (toplu_hat okudu),toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,3000000,satir,Mac-M2-16GB
+2026-12-09 15:56,adim-03,Z10 karantina kusur=ip,toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,872,satir,Mac-M2-16GB
+2026-12-09 15:56,adim-03,Z10 karantina kusur=yontem,toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,818,satir,Mac-M2-16GB
+2026-12-09 15:56,adim-03,Z10 karantina toplam,toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,1690,satir,Mac-M2-16GB
+2026-12-09 15:56,adim-03,Z10 karantinada fazladan kopya (ayiklanmadi),toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,5,satir,Mac-M2-16GB
+2026-12-09 15:56,adim-03,Z10 temiz satir tekrar ayiklamadan once,toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,2998310,satir,Mac-M2-16GB
+2026-12-09 15:56,adim-03,Z10 ayiklanan tekrar (tam kayit),toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,5937,satir,Mac-M2-16GB
+2026-12-09 15:56,adim-03,Temiz olay tablosu satir,toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,2992373,satir,Mac-M2-16GB
+2026-12-09 15:56,adim-03,Z10 ana tabloda null yol,toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,885,satir,Mac-M2-16GB
+2026-12-09 15:56,adim-03,Z10 ana tabloda null durum,toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,927,satir,Mac-M2-16GB
+2026-12-09 15:56,adim-03,Z10 ana tabloda null sure_ms,toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,876,satir,Mac-M2-16GB
+2026-12-09 15:56,adim-03,Z10 ana tabloda null bayt,toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,871,satir,Mac-M2-16GB
+2026-12-09 15:56,adim-03,Z10 ana tabloda null ajan,toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,890,satir,Mac-M2-16GB
+2026-12-09 15:56,adim-03,Z10 ana tabloda null ulke,toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,0,satir,Mac-M2-16GB
+2026-12-09 15:56,adim-03,Z10 ana tabloda null kurum_turu,toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,0,satir,Mac-M2-16GB
+2026-12-09 15:56,adim-03,Z10 ana tabloda null ip_maskeli,toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,0,satir,Mac-M2-16GB
+2026-12-09 15:56,adim-03,Temiz olay tablosu veri dosyasi,toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik; repartition(tarih),1,14,dosya,Mac-M2-16GB
+2026-12-09 15:56,adim-03,T2 toplam istek = temiz olay satiri mi,toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,1,1=evet,Mac-M2-16GB
+2026-12-09 15:56,adim-03,Ham yol duzeyi en buyuk z (5xx),toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik; 1000 ham yol ({id} gruplari),1,3.666,z,Mac-M2-16GB
+2026-12-09 15:56,adim-03,Ham yol duzeyi en buyuk z (ortalama sure_ms),toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik; 1000 ham yol,1,3.895,z,Mac-M2-16GB
+2026-12-09 15:56,adim-03,En sik IP payi (duzeltilmis) bütün tablo,toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,27.82,%,Mac-M2-16GB
+2026-12-09 15:56,adim-03,En sik IP payi (duzeltilmis) son 3 gün (tarih >= 2026-12-06),toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,27.88,%,Mac-M2-16GB
+2026-12-09 15:56,adim-03,toplu_hat asama suresi: 0. ham veri ve kirli sayımı,"toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik; tek calistirma; bilgi amacli, karsilastirmada kullanilmaz",1,4.4,s,Mac-M2-16GB
+2026-12-09 15:56,adim-03,toplu_hat asama suresi: 1. karantina tablosu,"toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik; tek calistirma; bilgi amacli, karsilastirmada kullanilmaz",1,13.5,s,Mac-M2-16GB
+2026-12-09 15:56,adim-03,toplu_hat asama suresi: 2. temiz olay tablosu,"toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik; tek calistirma; bilgi amacli, karsilastirmada kullanilmaz",1,16.1,s,Mac-M2-16GB
+2026-12-09 15:56,adim-03,toplu_hat asama suresi: 3. T2: en çok hata üreten yollar,"toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik; tek calistirma; bilgi amacli, karsilastirmada kullanilmaz",1,6.6,s,Mac-M2-16GB
+2026-12-09 15:56,adim-03,toplu_hat asama suresi: 4. T1: günün saatine göre trafik,"toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik; tek calistirma; bilgi amacli, karsilastirmada kullanilmaz",1,1.4,s,Mac-M2-16GB
+2026-12-09 15:56,adim-03,toplu_hat asama suresi: 6. T2 analizi,"toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik; tek calistirma; bilgi amacli, karsilastirmada kullanilmaz",1,5.6,s,Mac-M2-16GB
+2026-12-09 15:56,adim-03,toplu_hat asama suresi: 7. çarpıklık (düzeltilmiş pay),"toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik; tek calistirma; bilgi amacli, karsilastirmada kullanilmaz",1,1.1,s,Mac-M2-16GB
+2026-12-09 16:03,adim-03,Z7 ek parti ham satir,s3a://ham/log/tarih=2026-12-08/parca-543f4584.jsonl,1,214285,satir,Mac-M2-16GB
+2026-12-09 16:04,adim-03,Z7 ek parti karantina,s3a://ham/log/tarih=2026-12-08/parca-543f4584.jsonl,1,126,satir,Mac-M2-16GB
+2026-12-09 16:04,adim-03,Z7 ek parti temiz (parti ici ayiklamadan sonra),s3a://ham/log/tarih=2026-12-08/parca-543f4584.jsonl,1,213752,satir,Mac-M2-16GB
+2026-12-09 16:04,adim-03,Z7 ek partide tabloda zaten var olan (tam kayit),s3a://ham/log/tarih=2026-12-08/parca-543f4584.jsonl,1,0,satir,Mac-M2-16GB
+2026-12-09 16:04,adim-03,Z7 log_olay versionAsOf 0 satir,Delta zaman yolculugu,1,2992373,satir,Mac-M2-16GB
+2026-12-09 16:04,adim-03,Z7 log_olay versionAsOf 0 tarih=2026-12-08 satir,Delta zaman yolculugu,1,213788,satir,Mac-M2-16GB
+2026-12-09 16:04,adim-03,Z7 log_olay versionAsOf 1 satir,Delta zaman yolculugu,1,3206125,satir,Mac-M2-16GB
+2026-12-09 16:04,adim-03,Z7 log_olay versionAsOf 1 tarih=2026-12-08 satir,Delta zaman yolculugu,1,427540,satir,Mac-M2-16GB

@@ -1,0 +1,169 @@
+maskeleme anahtarı okundu (değer yazdırılmaz) · broadcast acik · autoBroadcastJoinThreshold=10485760b
+
+── 0. ham veri ve kirli sayımı
+   ham satır: 3,000,000
+   olay_zamani  eksik ya da null:      0 (%0.0000)
+   ip           eksik ya da null:    872 (%0.0291)
+   yontem       eksik ya da null:    818 (%0.0273)
+   yol          eksik ya da null:    889 (%0.0296)
+   durum        eksik ya da null:    928 (%0.0309)
+   bayt         eksik ya da null:    875 (%0.0292)
+   sure_ms      eksik ya da null:    876 (%0.0292)
+   ajan         eksik ya da null:    891 (%0.0297)
+   (4.4 s)
+
+── 1. karantina tablosu
+   karantina: 1,690 satır (%0.0563) · içinde birbirinin kopyası olan fazladan satır: 5
+   kusur=ip                          872
+   kusur=yontem                      818
+   (13.5 s)
+
+── 2. temiz olay tablosu
+   temiz (ayıklamadan önce): 2,998,310 · ayıklanan tekrar: 5,937 · temiz olay: 2,992,373
+   ana tabloda null yol         : 885
+   ana tabloda null durum       : 927
+   ana tabloda null sure_ms     : 876
+   ana tabloda null bayt        : 871
+   ana tabloda null ajan        : 890
+   ana tabloda null ulke        : 0
+   ana tabloda null kurum_turu  : 0
+   ana tabloda null ip_maskeli  : 0
+   veri dosyası: 14 · zstd adlı: 14 · tarih bölümü: 14
+   sütunlar: olay_zamani, yontem, yol, durum, bayt, sure_ms, ajan, yol_norm, ulke, kurum_turu, ip_maskeli, tarih, gun_tr, saat_tr
+   (16.1 s)
+
+── 3. T2: en çok hata üreten yollar
+   T2 satır: 223 · T2 toplam istek 2,992,373 = temiz olay 2,992,373? EVET
+   explain-1 (açık): shuffle Exchange 3 · BroadcastExchange 1 · join ['BroadcastHashJoin']
+   explain-2 (kapalı): shuffle Exchange 5 · BroadcastExchange 0 · join ['SortMergeJoin']
+   (6.6 s)
+
+── 4. T1: günün saatine göre trafik
+   saat  gün    toplam   ortalama   en az  en çok
+      0   14    36,479     2605.6   2,530   2,702
+      1   14    18,493     1320.9   1,257   1,380
+      2   14    18,461     1318.6   1,257   1,372
+      3   14    18,354     1311.0   1,268   1,366
+      4   14    36,629     2616.4   2,534   2,711
+      5   14    54,929     3923.5   3,783   4,044
+      6   14    92,006     6571.9   6,406   6,717
+      7   14   128,592     9185.1   9,069   9,339
+      8   14   146,827    10487.6  10,362  10,749
+      9   14   147,776    10555.4  10,399  10,692
+     10   14   147,161    10511.5  10,320  10,702
+     11   14   164,904    11778.9  11,677  11,909
+     12   14   147,064    10504.6  10,383  10,632
+     13   14   146,648    10474.9  10,327  10,612
+     14   14   146,490    10463.6  10,239  10,537
+     15   14   147,588    10542.0  10,335  10,662
+     16   14   165,230    11802.1  11,616  12,012
+     17   14   183,968    13140.6  12,966  13,347
+     18   14   220,372    15740.9  15,559  15,898
+     19   14   238,606    17043.3  16,739  17,271
+     20   14   237,709    16979.2  16,785  17,113
+     21   14   183,203    13085.9  12,849  13,293
+     22   14   109,910     7850.7   7,722   7,957
+     23   14    54,974     3926.7   3,833   4,063
+   (1.4 s)
+
+   → kanit/adim03-t1.csv, kanit/adim03-t2.csv
+
+── 6. T2 analizi
+   yol_norm özeti (5xx'e göre):
+     /urun/{id}       istek 1,150,899 · 5xx 77,141 · oran %6.705
+     /hesabim         istek   153,145 · 5xx 10,369 · oran %6.772
+     /static/app.js   istek   153,330 · 5xx 10,359 · oran %6.759
+     /yardim          istek   153,848 · 5xx 10,345 · oran %6.727
+     /                istek   154,119 · 5xx 10,272 · oran %6.667
+     /odeme           istek   153,741 · 5xx 10,271 · oran %6.683
+     /api/arama       istek   153,449 · 5xx 10,268 · oran %6.693
+     /giris           istek   153,292 · 5xx 10,247 · oran %6.687
+     /api/stok/{id}   istek   152,917 · 5xx 10,235 · oran %6.695
+     /urunler         istek   152,869 · 5xx 10,184 · oran %6.664
+     /kampanya        istek   152,731 · 5xx 10,178 · oran %6.666
+     /sepet           istek   153,827 · 5xx 10,130 · oran %6.587
+     /static/logo.png istek   153,321 · 5xx 10,093 · oran %6.585
+     (bilinmiyor)     istek       885 · 5xx     58 · oran %6.554
+   ulke kırılımı:
+     TR             istek 2,524,921 · 5xx 168,918 · oran %6.692
+     DE             istek   233,489 · 5xx 15,645 · oran %6.703
+     US             istek   141,880 · 5xx  9,490 · oran %6.690
+     NL             istek    92,083 · 5xx  6,097 · oran %6.623
+   kurum_turu kırılımı:
+     veri-merkezi   istek 2,055,281 · 5xx 137,570 · oran %6.696
+     ev             istek   552,274 · 5xx 36,981 · oran %6.698
+     mobil          istek   216,467 · 5xx 14,319 · oran %6.617
+     kurumsal       istek   168,351 · 5xx 11,280 · oran %6.702
+   ham yol düzeyi (ham yolu birden çok olan gruplar): 5xx'te en büyük z (gözlenen − beklenen) / √(beklenen·(1−p))
+     /api/stok/375      istek   322 · 5xx   38 · beklenen    21.6 · z +3.67
+     /urun/178          istek 2,294 · 5xx  193 · beklenen   153.8 · z +3.27
+     /urun/385          istek 2,260 · 5xx  189 · beklenen   151.5 · z +3.15
+     /api/stok/202      istek   329 · 5xx   36 · beklenen    22.0 · z +3.08
+     /api/stok/188      istek   290 · 5xx   32 · beklenen    19.4 · z +2.96
+   ham yol düzeyi: ortalama sure_ms'te en büyük z
+     /api/stok/280      istek   312 · sure_ms ort    60.3 (grup 48.8) · z +3.89
+     /api/stok/392      istek   318 · sure_ms ort    59.4 (grup 48.8) · z +3.64
+     /urun/53           istek 2,344 · sure_ms ort    69.6 (grup 63.6) · z +3.27
+     /urun/426          istek 2,247 · sure_ms ort    69.3 (grup 63.6) · z +3.06
+     /api/stok/439      istek   330 · sure_ms ort    57.2 (grup 48.8) · z +2.93
+   1000 ham yolda z_5xx aralığı [-2.77, +3.67] · z_sure en büyük +3.89
+   yol_norm başına sure_ms (ortalama, p95):
+     /api/arama       ort   185.1 ms · p95   515.7 ms
+     /hesabim         ort   131.1 ms · p95   362.9 ms
+     /urun/{id}       ort    63.6 ms · p95   195.8 ms
+     None             ort    59.1 ms · p95   169.7 ms
+     /static/app.js   ort    49.1 ms · p95   137.8 ms
+     /yardim          ort    49.0 ms · p95   135.3 ms
+     /api/stok/{id}   ort    48.8 ms · p95   135.0 ms
+     /sepet           ort    48.8 ms · p95   134.6 ms
+     /                ort    48.8 ms · p95   134.8 ms
+     /odeme           ort    48.7 ms · p95   135.5 ms
+     /kampanya        ort    48.7 ms · p95   134.8 ms
+     /giris           ort    48.7 ms · p95   135.0 ms
+     /static/logo.png ort    48.6 ms · p95   134.5 ms
+     /urunler         ort    48.6 ms · p95   134.8 ms
+   gün başına (UTC tarih) istek ve 5xx oranı:
+     2026-11-25 istek 213,741 · 5xx %6.978 · sure_ms ort 66.2
+     2026-11-26 istek 213,762 · 5xx %6.057 · sure_ms ort 64.8
+     2026-11-27 istek 213,723 · 5xx %7.053 · sure_ms ort 66.1
+     2026-11-28 istek 213,743 · 5xx %7.382 · sure_ms ort 66.6
+     2026-11-29 istek 213,760 · 5xx %6.237 · sure_ms ort 65.4
+     2026-11-30 istek 213,757 · 5xx %6.194 · sure_ms ort 65.1
+     2026-12-01 istek 213,775 · 5xx %6.832 · sure_ms ort 65.9
+     2026-12-02 istek 213,705 · 5xx %6.262 · sure_ms ort 65.2
+     2026-12-03 istek 213,708 · 5xx %6.956 · sure_ms ort 65.8
+     2026-12-04 istek 213,716 · 5xx %6.922 · sure_ms ort 65.9
+     2026-12-05 istek 213,739 · 5xx %7.052 · sure_ms ort 66.3
+     2026-12-06 istek 213,730 · 5xx %6.738 · sure_ms ort 65.6
+     2026-12-07 istek 213,726 · 5xx %6.691 · sure_ms ort 65.9
+     2026-12-08 istek 213,788 · 5xx %6.316 · sure_ms ort 65.1
+   5xx oranı en yüksek 5 (TR günü, saat) kovası:
+     2026-12-02 05:00 istek  3,862 · 5xx %24.88
+     2026-12-03 11:00 istek 11,740 · 5xx %24.76
+     2026-11-26 03:00 istek  1,337 · 5xx %24.76
+     2026-12-05 21:00 istek 12,883 · 5xx %24.75
+     2026-12-04 11:00 istek 11,909 · 5xx %24.48
+   (5.6 s)
+
+── 7. çarpıklık (düzeltilmiş pay)
+   bütün tablo: en sık ip_maskeli fe688c5d6a97… 832,542 / 2,992,373 = %27.82
+   son 3 gün (tarih >= 2026-12-06): en sık ip_maskeli fe688c5d6a97… 178,801 / 641,244 = %27.88
+   (1.1 s)
+
+── Delta sürümleri
+   s3a://tablolar/log_olay: v0 WRITE
+   s3a://tablolar/log_karantina: v0 WRITE
+   s3a://tablolar/log_t1_saat: v0 WRITE
+   s3a://tablolar/log_t2_hata_yol: v0 WRITE
+
+Aşama süreleri (tek çalıştırma; bilgi amaçlı):
+   0. ham veri ve kirli sayımı             4.4 s
+   1. karantina tablosu                   13.5 s
+   2. temiz olay tablosu                  16.1 s
+   3. T2: en çok hata üreten yollar        6.6 s
+   4. T1: günün saatine göre trafik        1.4 s
+   6. T2 analizi                           5.6 s
+   7. çarpıklık (düzeltilmiş pay)          1.1 s
+
+SPARK UI HAZIR: http://localhost:4040 · devam için: docker compose exec spark touch /tmp/spark_ui_devam
+Spark UI beklemesi bitti (329 s)

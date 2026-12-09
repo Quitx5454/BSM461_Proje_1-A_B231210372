@@ -1,0 +1,9 @@
+$ docker compose exec -T araclar python araclar/uretici.py --grup B231210372 --sablon log --toplu 214285 --gun 1 --ekle
+  s3://ham/boyut/log/ip_bilgisi.csv  (2000 satır · boyut tablosu)
+  s3://ham/log/tarih=2026-12-08/parca-543f4584.jsonl  (214.285 olay)
+✓ toplam 214.285 satır S3'e yazıldı (içinde 407 tekrar) · grup B231210372
+
+[duvar saati, ana makineden docker compose exec dahil: 2.82 s · çıkış kodu 0]
+ip_bilgisi sonra ETag "99dd0f4d028b7fec05c9ba8a976f8e93" 43223 2026-12-09 13:03:38+00:00
+[('log/tarih=2026-12-08/parca-543f4584.jsonl', 38581563), ('log/tarih=2026-12-08/parca-59753b3e.jsonl', 38583134)]
+log/ altında dosya 15

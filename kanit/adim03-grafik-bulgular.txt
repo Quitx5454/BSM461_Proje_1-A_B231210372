@@ -1,0 +1,7 @@
+# Adım 3 · grafik bulguları (analiz/adim03_grafikler.py; sayılar kanit/adim03-t1.csv ve adim03-t2.csv'den)
+
+G1 bulgusu: trafik TR saatiyle 19:00'te en yüksek (saatte ortalama 17.043 istek), 03:00'te en düşük (1.311); tepe/dip oranı 13,0 kat. 17:00–21:59 arasındaki beş saatin günlük trafikteki payı %35,6. Desen günden güne neredeyse aynı: her saatte en az ve en çok gün arasındaki farkın o saatin ortalamasına oranı en fazla %9,3.
+
+G2 bulgusu: /urun/{id} yolu 77.141 5xx ile ikinci sıradaki /hesabim yolunun 7,4 katı hata üretiyor, ama 5xx oranı (%6,70) ilk 10'un oran bandının (%6,66–%6,77) içinde: sıralamayı hata eğilimi değil trafik payı belirliyor (/urun/{id} yolunun istek payı %38,5). 2.–10. sıradakilerin 5xx sayıları arasındaki en büyük fark 185 (2. sıranın sayısına oranı %1,8); bu sıra küçük değişikliklerle yer değiştirebilir.
+
+Not: yol değeri bilinmeyen (null) istekler ayrı grupta tutuldu ve sıralamaya alınmadı: 885 istek, 58 5xx.

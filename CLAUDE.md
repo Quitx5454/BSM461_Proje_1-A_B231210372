@@ -26,6 +26,16 @@
 6. **S3 düzeni: `tarih=YYYY-MM-DD/`, gün başına tek dosya** (Üye C). Yazmadan önce `repartition("tarih")`; iskeletin 112 küçük dosyası birleştirilir.
 7. **Ağ bölünmesi: alım C, sunum A** (Üye A). Kafka ve S3 tutarlılığı seçer (üretimde RF=3, `min.insync.replicas=2`, `acks=all`); Elasticsearch ve grafikler son bilinen sonucu "bayat" işaretiyle göstermeye devam eder. PACELC: alım PC/EC, sunum PA/EL.
 
+### Adım 3 başında onaylanan kararlar
+8. **Kirli veri:** `olay_zamani`, `ip` ya da `yontem` eksik/null olan kayıtlar ana tabloya girmez, ayrı bir karantina Delta tablosuna yazılır (sayısıyla). `bayt` ya da `ajan` eksik olanlar ana tabloda null kalır; toplamlarda null'lar hesaba katılmaz. Gerekçe: ip olmadan join ve KVKK maskeleme yapılamaz; bayt/ajan iki toplu soruyu etkilemez.
+9. **Temizleme sırası:** kirli ayırma → tam kayıt üzerinden tekrar ayıklama → `yol_norm` → `ip_bilgisi` ile join → ip'yi HMAC-SHA256 ile maskele (`ip_maskeli`) ve ham `ip` sütununu at → toplulaştırma.
+10. **Performans kararı (Z5):** broadcast join açık ↔ kapalı (`spark.sql.autoBroadcastJoinThreshold=-1`). Tek karar bu.
+11. **Gizli anahtar:** `.env` dosyasında `IP_MASKE_ANAHTARI` (`openssl rand -hex 32`). `.env` `.gitignore`'da. Anahtarın değeri hiçbir log, kanıt ya da rapor dosyasına yazılmaz. `docker-compose.yml` değişmez; iş anahtarı bağlı klasörden (`/kit/.env`) okur.
+12. **`yol`, `durum`, `sure_ms` eksik/null** (Üye A): ana tabloda null kalır. T2'de `durum` null satırlar 5xx sayısına ve oran paydasına girmez; `yol` null satırlar "(bilinmiyor)" grubunda gösterilir, ilk 10'a alınmaz.
+13. **Saat dilimi** (Üye B): T1'deki "günün saati" Europe/Istanbul (UTC+3) saatiyle sayılır; `tarih=` bölümü ham klasörler gibi UTC kalır.
+14. **Z7 ikinci yazma** (Üye B): üretici `--toplu 214285 --gun 1 --ekle`. `--gun 1` yeni bir gün değil, `tarih=2026-12-08`'e ikinci bir dosya ekler ("geç gelen ek parti"). Yalnızca yeni dosya işlenip Delta'ya append edilir; T1/T2 sürüm 0 (14 gün, 3.000.000 satır) üzerindendir. Bundan sonra `s3://ham/log/` 3.214.285 satır içerir.
+15. **Broadcast join açık, varsayılan eşik (10 MB)** (Üye B, Z5). T2 zinciri ortalama 4,271 s (açık) ↔ 4,694 s (kapalı); shuffle Exchange 3 ↔ 5; sonuç aynı. Ölçüm: `kanit/adim03-broadcast-olcum.txt`.
+
 ## İş bölümü
 - **Üye A:** Z2, Z3, Z10 ve tepe yük kırılma deneyi
 - **Üye B:** Z5, Z6, Z7 ve S3'ü durdurma deneyi

@@ -6,6 +6,28 @@
 > Neden: kapsayıcının içinde `localhost` önce IPv6 `::1` adresine çözülüyor, SeaweedFS 4.48 ise yalnızca `127.0.0.1` ve kapsayıcı IP'sinde dinliyor.
 > Denetim bu yüzden hep `Connection refused` alıyordu: `s3` "unhealthy" kalıyor, ona bağlı `spark`, `araclar` ve `s3-kur` hiç başlamıyordu (2026-12-09, Docker Desktop 29.10.1, macOS).
 > JVM ayarlarına ve öteki satırlara dokunulmadı.
+>
+> **Kitten farkı: toplu hat ayrı dosyada (Adım 3).** Kitin `is/toplu_is.py` iskeleti **değiştirilmedi**; proje hattı onun kopyasından
+> türetilen `is/toplu_hat.py` (ortak parçalar `is/hat_ortak.py`) dosyasıdır: elle verilen şema, kirli kayıtlar için karantina tablosu,
+> tam kayıt üzerinden tekrar ayıklama, `yol_norm`, `ip_bilgisi` ile join, ip'nin HMAC-SHA256 ile maskelenmesi, Delta tabloları
+> (`s3://tablolar/log_olay`, `log_karantina`, `log_t1_saat`, `log_t2_hata_yol`). İskeletteki en sık IP payı hatası
+> (pay son 3 günden, payda bütün tablodan) yeni dosyada düzeltildi.
+>
+> **Gizli anahtar.** Depo kökünde `.env` (git'e girmez):
+> `(umask 077; printf 'IP_MASKE_ANAHTARI=%s\n' "$(openssl rand -hex 32)" > .env)`. İşler anahtarı bağlı klasörden (`/kit/.env`) okur,
+> `docker-compose.yml` bunun için değişmedi. Anahtarın değeri hiçbir log, kanıt ya da rapor dosyasına yazılmaz.
+>
+> **Ek paket.** Grafikler için araclar kapsayıcısına `matplotlib` kuruldu: `docker compose exec araclar pip install matplotlib==3.11.2`
+> (kapsayıcı yeniden oluşturulursa tekrarlanır).
+>
+> **Adım 3'ü baştan üretmek** (sıra önemli; T1/T2 ilk 14 günün üzerindendir):
+> 1. `docker compose exec -T araclar python araclar/uretici.py --grup B231210372 --sablon log --toplu 3000000 --gun 14`
+> 2. `docker compose exec -T spark spark-submit is/toplu_hat.py` (Spark UI'da beklemek için `--bekle`)
+> 3. `docker compose exec -T spark spark-submit is/adim03_broadcast.py` · `python3 analiz/adim03_atomik_kes.py erken|gorev|commit`
+> 4. `docker compose exec -T araclar python analiz/adim03_grafikler.py`
+> 5. Z7 ek parti: `docker compose exec -T araclar python araclar/uretici.py --grup B231210372 --sablon log --toplu 214285 --gun 1 --ekle`,
+>    sonra `docker compose exec -T spark spark-submit is/adim03_z7_ekle.py`. Bundan sonra `s3://ham/log/` 3.214.285 satırdır;
+>    `toplu_hat.py` yeniden çalıştırılırsa 15 dosyanın hepsini okur.
 
 Bu kit, dönem projesinde kullanacağınız bütün altyapıyı **tek komutla** bilgisayarınızda ayağa kaldırır:
 olay günlüğü (Kafka), nesne deposu (S3), toplu ve akış işleme (Spark), arama (Elasticsearch), pano (Kibana)

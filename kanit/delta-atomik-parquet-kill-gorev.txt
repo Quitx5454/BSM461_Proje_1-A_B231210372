@@ -1,0 +1,26 @@
+# Atomik yazma deneyi · biçim parquet · sinyal SIGKILL · tetik: S3'te ilk yeni veri dosyası (bir görevin bitmiş çıktısı) görününce · Mac-M2-16GB
+# Hedef: s3a://islenmis/deney/atomik_parquet_kill_gorev/
+# Yazma: 3.000.000 satır, partitionBy(tarih), zstd, mode=overwrite · betik: analiz/adim03_atomik_kes.py + is/adim03_atomik.py
+
+[15:52:14] 1. hazirla
+   hazırlandı: s3a://islenmis/deney/atomik_parquet_kill_gorev · surum=0 · 3,000,000 satır · 8.6 s
+   (çıkış kodu 0)
+[15:52:26] 2. denetle (ÖNCE)
+   depo: s3a://islenmis/deney/atomik_parquet_kill_gorev
+   dosyalar: veri (.parquet, gizli klasör dışı) 14 · _temporary altında 0 · _SUCCESS 1 · _delta_log 0 · diğer 0
+   okuma: 3,000,000 satır · surum dağılımı: surum=0: 3,000,000
+   şema elle verilerek okuma: 3,000,000 satır
+   (çıkış kodu 0)
+   HAZIR taban 15 nesne
+[15:52:32] 3. kes: yazma arka planda başlatıldı
+   committer: org.apache.hadoop.fs.s3a.commit.S3ACommitterFactory · algorithm.version=1
+   YAZMA BASLADI 12:52:36
+   gözcü: 12:52:41 TETİK: yeni veri dosyası 8 (_temporary içinde 8, son yerinde 0); örnek: _temporary/0/_temporary/attempt_202612091252371816963097461622396_0000_m_000000_0/tarih=2026-12-07/part-00000-b4acd7e3-2134-48e8-aa85-e89ffc0c4e86.c000.zstd.parquet
+   bekçi: 12:52:41 sinyal SIGKILL gönderildi: 20136 (/opt/java/openjdk/bin/java), 20142 (bash), 20143 (bash), 20202 (python3)
+   (kes çıkış kodu 137)
+[15:52:41] 4. denetle (SONRA)
+   depo: s3a://islenmis/deney/atomik_parquet_kill_gorev
+   dosyalar: veri (.parquet, gizli klasör dışı) 0 · _temporary altında 12 · _SUCCESS 0 · _delta_log 0 · diğer 0
+   okuma HATASI: AnalysisException: [UNABLE_TO_INFER_SCHEMA] Unable to infer schema for Parquet. It must be specified manually.
+   şema elle verilerek okuma: 0 satır
+   (çıkış kodu 0)

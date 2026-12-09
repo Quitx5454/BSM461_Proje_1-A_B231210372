@@ -1,0 +1,26 @@
+# Atomik yazma deneyi · biçim parquet · sinyal SIGKILL · tetik: _temporary dışında, son yerinde ilk yeni dosya görününce (iş commit'i sürerken) · Mac-M2-16GB
+# Hedef: s3a://islenmis/deney/atomik_parquet_kill_commit/
+# Yazma: 3.000.000 satır, partitionBy(tarih), zstd, mode=overwrite · betik: analiz/adim03_atomik_kes.py + is/adim03_atomik.py
+
+[15:53:29] 1. hazirla
+   hazırlandı: s3a://islenmis/deney/atomik_parquet_kill_commit · surum=0 · 3,000,000 satır · 9.0 s
+   (çıkış kodu 0)
+[15:53:42] 2. denetle (ÖNCE)
+   depo: s3a://islenmis/deney/atomik_parquet_kill_commit
+   dosyalar: veri (.parquet, gizli klasör dışı) 14 · _temporary altında 0 · _SUCCESS 1 · _delta_log 0 · diğer 0
+   okuma: 3,000,000 satır · surum dağılımı: surum=0: 3,000,000
+   şema elle verilerek okuma: 3,000,000 satır
+   (çıkış kodu 0)
+   HAZIR taban 15 nesne
+[15:53:49] 3. kes: yazma arka planda başlatıldı
+   committer: org.apache.hadoop.fs.s3a.commit.S3ACommitterFactory · algorithm.version=1
+   YAZMA BASLADI 12:53:53
+   gözcü: 12:54:01 TETİK: yeni veri dosyası 15 (_temporary içinde 12, son yerinde 3); örnek: tarih=2026-12-03/part-00002-8c4f8738-1929-496e-97de-a8a37fbeb1c3.c000.zstd.parquet
+   bekçi: 12:54:01 sinyal SIGKILL gönderildi: 23248 (/opt/java/openjdk/bin/java), 23254 (bash), 23255 (bash), 23314 (python3)
+   (kes çıkış kodu 137)
+[15:54:01] 4. denetle (SONRA)
+   depo: s3a://islenmis/deney/atomik_parquet_kill_commit
+   dosyalar: veri (.parquet, gizli klasör dışı) 3 · _temporary altında 11 · _SUCCESS 0 · _delta_log 0 · diğer 0
+   okuma: 642,855 satır · surum dağılımı: surum=1: 642,855
+   şema elle verilerek okuma: 642,855 satır
+   (çıkış kodu 0)

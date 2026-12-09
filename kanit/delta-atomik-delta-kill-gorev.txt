@@ -1,0 +1,28 @@
+# Atomik yazma deneyi · biçim delta · sinyal SIGKILL · tetik: S3'te ilk yeni veri dosyası (bir görevin bitmiş çıktısı) görününce · Mac-M2-16GB
+# Hedef: s3a://tablolar/deney/atomik_delta_kill_gorev/
+# Yazma: 3.000.000 satır, partitionBy(tarih), zstd, mode=overwrite · betik: analiz/adim03_atomik_kes.py + is/adim03_atomik.py
+
+[15:50:54] 1. hazirla
+   hazırlandı: s3a://tablolar/deney/atomik_delta_kill_gorev · surum=0 · 3,000,000 satır · 9.9 s
+   (çıkış kodu 0)
+[15:51:07] 2. denetle (ÖNCE)
+   depo: s3a://tablolar/deney/atomik_delta_kill_gorev
+   dosyalar: veri (.parquet, gizli klasör dışı) 14 · _temporary altında 0 · _SUCCESS 0 · _delta_log 1 · diğer 0
+   okuma: 3,000,000 satır · surum dağılımı: surum=0: 3,000,000
+   tablonun başvurduğu veri dosyası: 14
+   geçmiş: v0 2026-12-09 12:51:05 WRITE numFiles=14 numOutputRows=3000000
+   (çıkış kodu 0)
+   HAZIR taban 16 nesne
+[15:51:18] 3. kes: yazma arka planda başlatıldı
+   committer: org.apache.hadoop.fs.s3a.commit.S3ACommitterFactory · algorithm.version=1
+   YAZMA BASLADI 12:51:22
+   gözcü: 12:51:30 TETİK: yeni veri dosyası 4 (_temporary içinde 0, son yerinde 4); örnek: tarih=2026-11-27/part-00004-3af9646c-f51f-414e-93af-73a290b7809c.c000.zstd.parquet
+   bekçi: 12:51:30 sinyal SIGKILL gönderildi: 17065 (/opt/java/openjdk/bin/java), 17071 (bash), 17072 (bash), 17131 (python3)
+   (kes çıkış kodu 137)
+[15:51:30] 4. denetle (SONRA)
+   depo: s3a://tablolar/deney/atomik_delta_kill_gorev
+   dosyalar: veri (.parquet, gizli klasör dışı) 22 · _temporary altında 0 · _SUCCESS 0 · _delta_log 1 · diğer 0
+   okuma: 3,000,000 satır · surum dağılımı: surum=0: 3,000,000
+   tablonun başvurduğu veri dosyası: 14
+   geçmiş: v0 2026-12-09 12:51:05 WRITE numFiles=14 numOutputRows=3000000
+   (çıkış kodu 0)

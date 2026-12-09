@@ -1,0 +1,78 @@
+# Atomik yazma deneyi · biçim delta · sinyal SIGINT · tetik: S3'te ilk yeni veri dosyası (bir görevin bitmiş çıktısı) görününce · Mac-M2-16GB
+# Hedef: s3a://tablolar/deney/atomik_delta_int_gorev/
+# Yazma: 3.000.000 satır, partitionBy(tarih), zstd, mode=overwrite · betik: analiz/adim03_atomik_kes.py + is/adim03_atomik.py
+
+[15:50:07] 1. hazirla
+   hazırlandı: s3a://tablolar/deney/atomik_delta_int_gorev · surum=0 · 3,000,000 satır · 10.2 s
+   (çıkış kodu 0)
+[15:50:21] 2. denetle (ÖNCE)
+   depo: s3a://tablolar/deney/atomik_delta_int_gorev
+   dosyalar: veri (.parquet, gizli klasör dışı) 14 · _temporary altında 0 · _SUCCESS 0 · _delta_log 1 · diğer 0
+   okuma: 3,000,000 satır · surum dağılımı: surum=0: 3,000,000
+   tablonun başvurduğu veri dosyası: 14
+   geçmiş: v0 2026-12-09 12:50:19 WRITE numFiles=14 numOutputRows=3000000
+   (çıkış kodu 0)
+   HAZIR taban 16 nesne
+[15:50:32] 3. kes: yazma arka planda başlatıldı
+   committer: org.apache.hadoop.fs.s3a.commit.S3ACommitterFactory · algorithm.version=1
+   YAZMA BASLADI 12:50:36
+   gözcü: 12:50:44 TETİK: yeni veri dosyası 2 (_temporary içinde 0, son yerinde 2); örnek: tarih=2026-11-25/part-00007-ff517995-4c94-4f0f-a253-ba2e7ae2ac55.c000.zstd.parquet
+   bekçi: 12:50:44 sinyal SIGINT gönderildi: 15568 (/opt/java/openjdk/bin/java), 15573 (bash), 15574 (bash), 15633 (python3)
+   ERROR:root:Exception while sending command.
+   Traceback (most recent call last):
+     File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/clientserver.py", line 511, in send_command
+       answer = smart_decode(self.stream.readline()[:-1])
+   RuntimeError: reentrant call inside <_io.BufferedReader name=3>
+   
+   During handling of the above exception, another exception occurred:
+   
+   Traceback (most recent call last):
+     File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/java_gateway.py", line 1038, in send_command
+       response = connection.send_command(command)
+     File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/clientserver.py", line 539, in send_command
+       raise Py4JNetworkError(
+   py4j.protocol.Py4JNetworkError: Error while sending or receiving
+   ERROR:root:Exception while sending command.
+   Traceback (most recent call last):
+     File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/clientserver.py", line 511, in send_command
+       answer = smart_decode(self.stream.readline()[:-1])
+     File "/usr/lib/python3.10/socket.py", line 705, in readinto
+       return self._sock.recv_into(b)
+     File "/opt/spark/python/lib/pyspark.zip/pyspark/context.py", line 381, in signal_handler
+       self.cancelAllJobs()
+     File "/opt/spark/python/lib/pyspark.zip/pyspark/context.py", line 2446, in cancelAllJobs
+       self._jsc.sc().cancelAllJobs()
+     File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/java_gateway.py", line 1322, in __call__
+       return_value = get_return_value(
+     File "/opt/spark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 179, in deco
+       return f(*a, **kw)
+     File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/protocol.py", line 334, in get_return_value
+       raise Py4JError(
+   py4j.protocol.Py4JError: An error occurred while calling o29.sc
+   
+   During handling of the above exception, another exception occurred:
+   
+   Traceback (most recent call last):
+     File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/java_gateway.py", line 1038, in send_command
+       response = connection.send_command(command)
+     File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/clientserver.py", line 539, in send_command
+       raise Py4JNetworkError(
+   py4j.protocol.Py4JNetworkError: Error while sending or receiving
+   Traceback (most recent call last):
+     File "/kit/is/adim03_atomik.py", line 83, in <module>
+       yaz(df)
+     File "/kit/is/adim03_atomik.py", line 46, in yaz
+       df.write.format(a.tur).mode("overwrite").partitionBy("tarih").save(YER)
+     File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/readwriter.py", line 1463, in save
+     File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/java_gateway.py", line 1322, in __call__
+     File "/opt/spark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 179, in deco
+     File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/protocol.py", line 334, in get_return_value
+   py4j.protocol.Py4JError: An error occurred while calling o70.save
+   (kes çıkış kodu 130)
+[15:50:44] 4. denetle (SONRA)
+   depo: s3a://tablolar/deney/atomik_delta_int_gorev
+   dosyalar: veri (.parquet, gizli klasör dışı) 22 · _temporary altında 0 · _SUCCESS 0 · _delta_log 1 · diğer 0
+   okuma: 3,000,000 satır · surum dağılımı: surum=0: 3,000,000
+   tablonun başvurduğu veri dosyası: 14
+   geçmiş: v0 2026-12-09 12:50:19 WRITE numFiles=14 numOutputRows=3000000
+   (çıkış kodu 0)

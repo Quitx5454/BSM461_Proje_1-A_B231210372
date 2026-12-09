@@ -1,0 +1,73 @@
+# Atomik yazma deneyi · biçim parquet · sinyal SIGINT · gecikme 2.5 s · Mac-M2-16GB
+# Hedef: s3a://islenmis/deney/atomik_parquet_int
+# Yazma: 3.000.000 satır, partitionBy(tarih), zstd, mode=overwrite
+
+[15:46:54] 1. hazirla
+   hazırlandı: s3a://islenmis/deney/atomik_parquet_int · surum=0 · 3,000,000 satır · 9.8 s
+   (çıkış kodu 0)
+[15:47:08] 2. denetle (ÖNCE)
+   depo: s3a://islenmis/deney/atomik_parquet_int
+   dosyalar: veri (.parquet, gizli klasör dışı) 14 · _temporary altında 0 · _SUCCESS 1 · _delta_log 0 · diğer 0
+   okuma: 3,000,000 satır · surum dağılımı: surum=0: 3,000,000
+   şema elle verilerek okuma: 3,000,000 satır
+   (çıkış kodu 0)
+[15:47:14] 3. kes: yazma arka planda başlatıldı
+   YAZMA BASLADI 12:47:18
+[15:47:20]    YAZMA BASLADI'dan 2.7 s sonra: sinyal SIGINT gönderildi: 12715 (/opt/java/openjdk/bin/java), 12721 (bash), 12722 (bash), 12781 (python3)
+   ERROR:root:Exception while sending command.
+   Traceback (most recent call last):
+     File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/clientserver.py", line 511, in send_command
+       answer = smart_decode(self.stream.readline()[:-1])
+   RuntimeError: reentrant call inside <_io.BufferedReader name=3>
+   
+   During handling of the above exception, another exception occurred:
+   
+   Traceback (most recent call last):
+     File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/java_gateway.py", line 1038, in send_command
+       response = connection.send_command(command)
+     File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/clientserver.py", line 539, in send_command
+       raise Py4JNetworkError(
+   py4j.protocol.Py4JNetworkError: Error while sending or receiving
+   ERROR:root:Exception while sending command.
+   Traceback (most recent call last):
+     File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/clientserver.py", line 511, in send_command
+       answer = smart_decode(self.stream.readline()[:-1])
+     File "/usr/lib/python3.10/socket.py", line 705, in readinto
+       return self._sock.recv_into(b)
+     File "/opt/spark/python/lib/pyspark.zip/pyspark/context.py", line 381, in signal_handler
+       self.cancelAllJobs()
+     File "/opt/spark/python/lib/pyspark.zip/pyspark/context.py", line 2446, in cancelAllJobs
+       self._jsc.sc().cancelAllJobs()
+     File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/java_gateway.py", line 1322, in __call__
+       return_value = get_return_value(
+     File "/opt/spark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 179, in deco
+       return f(*a, **kw)
+     File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/protocol.py", line 334, in get_return_value
+       raise Py4JError(
+   py4j.protocol.Py4JError: An error occurred while calling o29.sc
+   
+   During handling of the above exception, another exception occurred:
+   
+   Traceback (most recent call last):
+     File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/java_gateway.py", line 1038, in send_command
+       response = connection.send_command(command)
+     File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/clientserver.py", line 539, in send_command
+       raise Py4JNetworkError(
+   py4j.protocol.Py4JNetworkError: Error while sending or receiving
+   Traceback (most recent call last):
+     File "/kit/is/adim03_atomik.py", line 78, in <module>
+       yaz(df)
+     File "/kit/is/adim03_atomik.py", line 44, in yaz
+       df.write.format(a.tur).mode("overwrite").partitionBy("tarih").save(YER)
+     File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/readwriter.py", line 1463, in save
+     File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/java_gateway.py", line 1322, in __call__
+     File "/opt/spark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 179, in deco
+     File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/protocol.py", line 334, in get_return_value
+   py4j.protocol.Py4JError: An error occurred while calling o69.save
+   (kes çıkış kodu 130)
+[15:47:21] 4. denetle (SONRA)
+   depo: s3a://islenmis/deney/atomik_parquet_int
+   dosyalar: veri (.parquet, gizli klasör dışı) 0 · _temporary altında 0 · _SUCCESS 0 · _delta_log 0 · diğer 0
+   okuma HATASI: AnalysisException: [UNABLE_TO_INFER_SCHEMA] Unable to infer schema for Parquet. It must be specified manually.
+   şema elle verilerek okuma: 0 satır
+   (çıkış kodu 0)

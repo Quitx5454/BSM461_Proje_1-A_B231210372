@@ -1,0 +1,40 @@
+# Adım 3 · toplu_hat.py (broadcast açık) Spark UI verisi, REST API (local-1796820941012) · Mac-M2-16GB
+# Ekran görüntüleri: kanit/spark-ui-1.png (aşama listesi, süreye göre), kanit/spark-ui-2.png (stage 38 Summary Metrics)
+tamamlanan aşama: 143 · iş: 147
+
+En uzun 8 aşama
+  stage  38   6.8 s · görev   8 · girdi     0.0 MiB · çıktı    0.0 MiB · shuffle okuma  161.2 MiB · yazma  188.5 MiB · spill bellek  588.7 MiB · disk  131.5 MiB
+  stage   3   5.8 s · görev  14 · girdi   514.7 MiB · çıktı    0.1 MiB · shuffle okuma    0.0 MiB · yazma    0.0 MiB · spill bellek    0.0 MiB · disk    0.0 MiB
+  stage  41   3.5 s · görev   6 · girdi     0.0 MiB · çıktı   40.7 MiB · shuffle okuma  188.5 MiB · yazma    0.0 MiB · spill bellek  496.0 MiB · disk  123.6 MiB
+  stage  35   3.4 s · görev  14 · girdi   515.1 MiB · çıktı    0.0 MiB · shuffle okuma    0.0 MiB · yazma  161.2 MiB · spill bellek    0.0 MiB · disk    0.0 MiB
+  stage  70   3.0 s · görev  14 · girdi   515.1 MiB · çıktı    0.0 MiB · shuffle okuma    0.0 MiB · yazma  161.2 MiB · spill bellek    0.0 MiB · disk    0.0 MiB
+  stage   0   2.7 s · görev  14 · girdi   515.1 MiB · çıktı    0.0 MiB · shuffle okuma    0.0 MiB · yazma    0.0 MiB · spill bellek    0.0 MiB · disk    0.0 MiB
+  stage  36   2.3 s · görev   1 · girdi     0.0 MiB · çıktı    0.0 MiB · shuffle okuma    0.0 MiB · yazma    0.0 MiB · spill bellek    0.0 MiB · disk    0.0 MiB
+  stage  72   2.1 s · görev   8 · girdi     0.0 MiB · çıktı    0.0 MiB · shuffle okuma  161.2 MiB · yazma    0.1 MiB · spill bellek  572.4 MiB · disk  131.5 MiB
+
+stage 38 görev dağılımı (en az / %25 / medyan / %75 / en çok)
+  süre ms         [6363, 6505, 6694, 6719, 6787]
+  GC ms           [250, 260, 270, 270, 270]
+  spill bellek MiB [71.8, 73.8, 73.8, 73.8, 73.8]
+  spill disk MiB   [16.4, 16.4, 16.4, 16.5, 16.5]
+  girdi kayıt      [0, 0, 0, 0, 0]
+  shuffle okuma kayıt [373002, 373830, 374211, 374559, 374628]
+  en çok ÷ medyan = 1.014
+
+stage 3 görev dağılımı (en az / %25 / medyan / %75 / en çok)
+  süre ms         [510, 616, 1703, 2687, 5713]
+  GC ms           [15, 31, 86, 130, 145]
+  spill bellek MiB [0.0, 0.0, 0.0, 0.0, 0.0]
+  spill disk MiB   [0.0, 0.0, 0.0, 0.0, 0.0]
+  girdi kayıt      [214285, 214285, 214285, 214285, 214295]
+  shuffle okuma kayıt [0, 0, 0, 0, 0]
+  en çok ÷ medyan = 3.355
+
+stage 41 görev dağılımı (en az / %25 / medyan / %75 / en çok)
+  süre ms         [1810, 1840, 2913, 3348, 3443]
+  GC ms           [102, 102, 160, 174, 179]
+  spill bellek MiB [0.0, 0.0, 124.0, 124.0, 186.0]
+  spill disk MiB   [0.0, 0.0, 30.2, 30.2, 48.1]
+  girdi kayıt      [0, 0, 0, 0, 0]
+  shuffle okuma kayıt [213739, 213741, 641203, 641211, 854994]
+  en çok ÷ medyan = 1.182

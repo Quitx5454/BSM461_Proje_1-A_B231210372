@@ -1,0 +1,25 @@
+# Atomik yazma deneyi · biçim delta · sinyal SIGKILL · gecikme 2.5 s · Mac-M2-16GB
+# Hedef: s3a://tablolar/deney/atomik_delta_kill
+# Yazma: 3.000.000 satır, partitionBy(tarih), zstd, mode=overwrite
+
+[15:46:13] 1. hazirla
+   hazırlandı: s3a://tablolar/deney/atomik_delta_kill · surum=0 · 3,000,000 satır · 10.4 s
+   (çıkış kodu 0)
+[15:46:27] 2. denetle (ÖNCE)
+   depo: s3a://tablolar/deney/atomik_delta_kill
+   dosyalar: veri (.parquet, gizli klasör dışı) 14 · _temporary altında 0 · _SUCCESS 0 · _delta_log 1 · diğer 0
+   okuma: 3,000,000 satır · surum dağılımı: surum=0: 3,000,000
+   tablonun başvurduğu veri dosyası: 14
+   geçmiş: v0 2026-12-09 12:46:25 WRITE numFiles=14 numOutputRows=3000000
+   (çıkış kodu 0)
+[15:46:37] 3. kes: yazma arka planda başlatıldı
+   YAZMA BASLADI 12:46:41
+[15:46:44]    YAZMA BASLADI'dan 2.7 s sonra: sinyal SIGKILL gönderildi: 11213 (/opt/java/openjdk/bin/java), 11219 (bash), 11220 (bash), 11279 (python3)
+   (kes çıkış kodu 137)
+[15:46:44] 4. denetle (SONRA)
+   depo: s3a://tablolar/deney/atomik_delta_kill
+   dosyalar: veri (.parquet, gizli klasör dışı) 14 · _temporary altında 0 · _SUCCESS 0 · _delta_log 1 · diğer 0
+   okuma: 3,000,000 satır · surum dağılımı: surum=0: 3,000,000
+   tablonun başvurduğu veri dosyası: 14
+   geçmiş: v0 2026-12-09 12:46:25 WRITE numFiles=14 numOutputRows=3000000
+   (çıkış kodu 0)
