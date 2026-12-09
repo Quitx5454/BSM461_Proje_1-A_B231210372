@@ -1,0 +1,22 @@
+yazma B birlesik (tarih=, gun basina 1)   : ısınma 7.97 · tekrarlar 2.87, 2.60, 3.24 · ort 2.90 s
+yazma C bolumsuz (8 dosya)                : ısınma 4.98 · tekrarlar 3.25, 3.23, 3.31 · ort 3.27 s
+yazma D tarih=/saat= (klasor basina 1)    : ısınma 9.72 · tekrarlar 11.50, 11.34, 11.43 · ort 11.42 s
+
+A iskelet (tarih=, 112 dosya)       :  112 dosya · 54,867,857 bayt · ortalama 0.490 MB
+B birlesik (tarih=, gun basina 1)   :   14 dosya · 45,941,337 bayt · ortalama 3.282 MB
+C bolumsuz (8 dosya)                :    8 dosya · 50,908,954 bayt · ortalama 6.364 MB
+D tarih=/saat= (klasor basina 1)    :  336 dosya · 60,336,606 bayt · ortalama 0.180 MB
+
+== Q1 butun gunler: 5xx -> yol_norm sayimi
+  A iskelet (tarih=, 112 dosya)       : ısınma 0.770 · tekrarlar 0.418, 0.429, 0.380 · ort 0.409 s
+  B birlesik (tarih=, gun basina 1)   : ısınma 0.222 · tekrarlar 0.234, 0.231, 0.197 · ort 0.221 s
+  C bolumsuz (8 dosya)                : ısınma 0.355 · tekrarlar 0.236, 0.221, 0.171 · ort 0.209 s
+  D tarih=/saat= (klasor basina 1)    : ısınma 1.012 · tekrarlar 0.919, 0.837, 0.808 · ort 0.854 s
+  dört düzende sonuç aynı mı? EVET (toplam 5xx: 200,267)
+
+== Q2 son 3 gun (tarih >= 2026-12-06): 5xx -> yol_norm sayimi
+  A iskelet (tarih=, 112 dosya)       : ısınma 0.163 · tekrarlar 0.166, 0.148, 0.148 · ort 0.154 s
+  B birlesik (tarih=, gun basina 1)   : ısınma 0.120 · tekrarlar 0.124, 0.117, 0.116 · ort 0.119 s
+  C bolumsuz (8 dosya)                : ısınma 0.596 · tekrarlar 0.294, 0.180, 0.167 · ort 0.214 s
+  D tarih=/saat= (klasor basina 1)    : ısınma 0.392 · tekrarlar 0.380, 0.403, 0.383 · ort 0.389 s
+  dört düzende sonuç aynı mı? EVET (toplam 5xx: 42,217)

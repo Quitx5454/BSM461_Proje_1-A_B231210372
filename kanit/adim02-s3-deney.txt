@@ -1,0 +1,105 @@
+
+== s3://islenmis/deney/z4/birlesik/
+   bütün nesneler: 15   (LIST isteği: 1)
+   diger     :     1 dosya, 0 bayt
+   parquet   :    14 dosya, 45,941,337 bayt
+   VERİ DOSYASI: 14 dosya · toplam 45,941,337 bayt (45.94 MB) · ortalama 3.282 MB · en küçük 3,267,234 · en büyük 3,408,525 bayt
+   bölüm klasörü: 14 · klasör başına dosya: en az 1, en çok 1
+     tarih=2026-11-25          1 dosya      3,267,250 bayt
+     tarih=2026-11-26          1 dosya      3,267,234 bayt
+     tarih=2026-11-27          1 dosya      3,267,539 bayt
+     tarih=2026-11-28          1 dosya      3,275,891 bayt
+     tarih=2026-11-29          1 dosya      3,279,637 bayt
+     tarih=2026-11-30          1 dosya      3,267,485 bayt
+     tarih=2026-12-01          1 dosya      3,273,737 bayt
+     tarih=2026-12-02          1 dosya      3,276,959 bayt
+     tarih=2026-12-03          1 dosya      3,269,990 bayt
+     tarih=2026-12-04          1 dosya      3,274,578 bayt
+     tarih=2026-12-05          1 dosya      3,268,690 bayt
+     tarih=2026-12-06          1 dosya      3,275,942 bayt
+     tarih=2026-12-07          1 dosya      3,408,525 bayt
+     tarih=2026-12-08          1 dosya      3,267,880 bayt
+   listeleme süresi: ısınma 10.7 ms · tekrarlar 12.9, 12.3, 12.5 ms · ort 12.6 ms
+
+== s3://islenmis/deney/z4/bolumsuz/
+   bütün nesneler: 9   (LIST isteği: 1)
+   diger     :     1 dosya, 0 bayt
+   parquet   :     8 dosya, 50,908,954 bayt
+   VERİ DOSYASI: 8 dosya · toplam 50,908,954 bayt (50.91 MB) · ortalama 6.364 MB · en küçük 6,350,613 · en büyük 6,367,838 bayt
+   bölüm klasörü: 1 · klasör başına dosya: en az 8, en çok 8
+     (kök)                     8 dosya              0 bayt
+   listeleme süresi: ısınma 6.9 ms · tekrarlar 6.3, 5.3, 8.5 ms · ort 6.7 ms
+
+== s3://islenmis/deney/z4/tarih_saat/
+   bütün nesneler: 337   (LIST isteği: 1)
+   diger     :     1 dosya, 0 bayt
+   parquet   :   336 dosya, 60,336,606 bayt
+   VERİ DOSYASI: 336 dosya · toplam 60,336,606 bayt (60.34 MB) · ortalama 0.180 MB · en küçük 31,563 · en büyük 337,864 bayt
+   bölüm klasörü: 336 · klasör başına dosya: en az 1, en çok 1
+   listeleme süresi: ısınma 263.9 ms · tekrarlar 269.2, 267.1, 258.5 ms · ort 264.9 ms
+
+== s3://islenmis/deney/z2/snappy/
+   bütün nesneler: 15   (LIST isteği: 1)
+   diger     :     1 dosya, 0 bayt
+   parquet   :    14 dosya, 48,852,647 bayt
+   VERİ DOSYASI: 14 dosya · toplam 48,852,647 bayt (48.85 MB) · ortalama 3.489 MB · en küçük 3,481,991 · en büyük 3,495,199 bayt
+   bölüm klasörü: 14 · klasör başına dosya: en az 1, en çok 1
+     tarih=2026-11-25          1 dosya      3,492,179 bayt
+     tarih=2026-11-26          1 dosya      3,492,846 bayt
+     tarih=2026-11-27          1 dosya      3,487,922 bayt
+     tarih=2026-11-28          1 dosya      3,494,156 bayt
+     tarih=2026-11-29          1 dosya      3,495,199 bayt
+     tarih=2026-11-30          1 dosya      3,488,203 bayt
+     tarih=2026-12-01          1 dosya      3,493,781 bayt
+     tarih=2026-12-02          1 dosya      3,483,234 bayt
+     tarih=2026-12-03          1 dosya      3,487,725 bayt
+     tarih=2026-12-04          1 dosya      3,481,991 bayt
+     tarih=2026-12-05          1 dosya      3,494,634 bayt
+     tarih=2026-12-06          1 dosya      3,490,260 bayt
+     tarih=2026-12-07          1 dosya      3,483,924 bayt
+     tarih=2026-12-08          1 dosya      3,486,593 bayt
+   listeleme süresi: ısınma 2.1 ms · tekrarlar 2.1, 2.1, 2.0 ms · ort 2.1 ms
+
+== s3://islenmis/deney/z2/zstd/
+   bütün nesneler: 15   (LIST isteği: 1)
+   diger     :     1 dosya, 0 bayt
+   parquet   :    14 dosya, 40,683,645 bayt
+   VERİ DOSYASI: 14 dosya · toplam 40,683,645 bayt (40.68 MB) · ortalama 2.906 MB · en küçük 2,891,633 · en büyük 2,920,809 bayt
+   bölüm klasörü: 14 · klasör başına dosya: en az 1, en çok 1
+     tarih=2026-11-25          1 dosya      2,910,045 bayt
+     tarih=2026-11-26          1 dosya      2,902,935 bayt
+     tarih=2026-11-27          1 dosya      2,906,980 bayt
+     tarih=2026-11-28          1 dosya      2,920,809 bayt
+     tarih=2026-11-29          1 dosya      2,909,795 bayt
+     tarih=2026-11-30          1 dosya      2,910,238 bayt
+     tarih=2026-12-01          1 dosya      2,906,054 bayt
+     tarih=2026-12-02          1 dosya      2,891,633 bayt
+     tarih=2026-12-03          1 dosya      2,904,859 bayt
+     tarih=2026-12-04          1 dosya      2,894,494 bayt
+     tarih=2026-12-05          1 dosya      2,915,802 bayt
+     tarih=2026-12-06          1 dosya      2,902,911 bayt
+     tarih=2026-12-07          1 dosya      2,902,499 bayt
+     tarih=2026-12-08          1 dosya      2,904,591 bayt
+   listeleme süresi: ısınma 2.1 ms · tekrarlar 2.3, 2.4, 2.2 ms · ort 2.3 ms
+
+== s3://islenmis/deney/z2/gzip/
+   bütün nesneler: 15   (LIST isteği: 1)
+   diger     :     1 dosya, 0 bayt
+   parquet   :    14 dosya, 40,908,672 bayt
+   VERİ DOSYASI: 14 dosya · toplam 40,908,672 bayt (40.91 MB) · ortalama 2.922 MB · en küçük 2,915,042 · en büyük 2,928,614 bayt
+   bölüm klasörü: 14 · klasör başına dosya: en az 1, en çok 1
+     tarih=2026-11-25          1 dosya      2,924,026 bayt
+     tarih=2026-11-26          1 dosya      2,920,584 bayt
+     tarih=2026-11-27          1 dosya      2,923,469 bayt
+     tarih=2026-11-28          1 dosya      2,928,614 bayt
+     tarih=2026-11-29          1 dosya      2,924,480 bayt
+     tarih=2026-11-30          1 dosya      2,922,041 bayt
+     tarih=2026-12-01          1 dosya      2,919,884 bayt
+     tarih=2026-12-02          1 dosya      2,915,042 bayt
+     tarih=2026-12-03          1 dosya      2,920,094 bayt
+     tarih=2026-12-04          1 dosya      2,917,088 bayt
+     tarih=2026-12-05          1 dosya      2,927,938 bayt
+     tarih=2026-12-06          1 dosya      2,920,685 bayt
+     tarih=2026-12-07          1 dosya      2,920,462 bayt
+     tarih=2026-12-08          1 dosya      2,924,265 bayt
+   listeleme süresi: ısınma 2.3 ms · tekrarlar 2.1, 2.0, 2.1 ms · ort 2.1 ms

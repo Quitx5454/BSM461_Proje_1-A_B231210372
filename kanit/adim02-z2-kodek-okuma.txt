@@ -1,0 +1,18 @@
+
+== S1 5xx/yol_norm (2 sutun)
+  tur 1 sıra snappy-zstd-gzip: snappy 0.358 · zstd 0.346 · gzip 0.325
+  tur 2 sıra zstd-gzip-snappy: zstd 0.293 · gzip 0.283 · snappy 0.259
+  tur 3 sıra gzip-snappy-zstd: gzip 0.240 · snappy 0.289 · zstd 0.250
+  snappy: ısınma 3.031 · tekrarlar 0.358, 0.259, 0.289 · ort 0.302 s · stdev 0.051
+  zstd  : ısınma 0.461 · tekrarlar 0.346, 0.293, 0.250 · ort 0.297 s · stdev 0.048
+  gzip  : ısınma 0.384 · tekrarlar 0.325, 0.283, 0.240 · ort 0.283 s · stdev 0.043
+  üç kodekte sonuç aynı mı? EVET
+
+== S2 butun sutunlar toplama (8 sutun)
+  tur 1 sıra snappy-zstd-gzip: snappy 0.545 · zstd 0.585 · gzip 0.435
+  tur 2 sıra zstd-gzip-snappy: zstd 0.437 · gzip 0.478 · snappy 0.375
+  tur 3 sıra gzip-snappy-zstd: gzip 0.416 · snappy 0.396 · zstd 0.392
+  snappy: ısınma 0.770 · tekrarlar 0.545, 0.375, 0.396 · ort 0.439 s · stdev 0.093
+  zstd  : ısınma 0.457 · tekrarlar 0.585, 0.437, 0.392 · ort 0.471 s · stdev 0.101
+  gzip  : ısınma 0.532 · tekrarlar 0.435, 0.478, 0.416 · ort 0.443 s · stdev 0.032
+  üç kodekte sonuç aynı mı? HAYIR

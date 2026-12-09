@@ -1,0 +1,118 @@
+satır: 3,000,000
+
+== Aday bölüm anahtarları
+
+[ip] farklı anahtar: 2,001 · null içeren satır: 872
+     10.100.56.112                              834,416  % 27.81
+     10.155.203.14                              338,891  % 11.30
+     10.59.12.90                                201,199  %  6.71
+     10.151.253.54                              137,749  %  4.59
+     10.68.83.247                               102,897  %  3.43
+   en büyük anahtar payı: %27.81 · alt sınır (pay×8): 2.225
+   8 bölüm: [218514, 284403, 264260, 945579, 263536, 187823, 546216, 289669]
+   en dolu ÷ ortalama = 2.522 · en boş ÷ ortalama = 0.501
+
+[yol] farklı anahtar: 1,012 · null içeren satır: 889
+     /                                          154,533  %  5.15
+     /yardim                                    154,234  %  5.14
+     /sepet                                     154,226  %  5.14
+     /odeme                                     154,113  %  5.14
+     /api/arama                                 153,837  %  5.13
+   en büyük anahtar payı: %5.15 · alt sınır (pay×8): 0.412
+   8 bölüm: [176792, 468972, 309992, 605215, 312293, 622678, 175555, 328503]
+   en dolu ÷ ortalama = 1.660 · en boş ÷ ortalama = 0.468
+
+[yol_norm] farklı anahtar: 14 · null içeren satır: 889
+     /urun/{id}                               1,153,832  % 38.46
+     /                                          154,533  %  5.15
+     /yardim                                    154,234  %  5.14
+     /sepet                                     154,226  %  5.14
+     /odeme                                     154,113  %  5.14
+   en büyük anahtar payı: %38.46 · alt sınır (pay×8): 3.077
+   8 bölüm: [0, 1461405, 154019, 615606, 153696, 461619, 0, 153655]
+   en dolu ÷ ortalama = 3.897 · en boş ÷ ortalama = 0.000
+
+[tarih] farklı anahtar: 14 · null içeren satır: 0
+     2026-12-08                                 214,295  %  7.14
+     2026-11-29                                 214,285  %  7.14
+     2026-12-05                                 214,285  %  7.14
+     2026-11-28                                 214,285  %  7.14
+     2026-12-01                                 214,285  %  7.14
+   en büyük anahtar payı: %7.14 · alt sınır (pay×8): 0.571
+   8 bölüm: [642855, 642855, 0, 0, 214285, 857150, 428570, 214285]
+   en dolu ÷ ortalama = 2.286 · en boş ÷ ortalama = 0.000
+
+[ip+yol_norm] farklı anahtar: 25,654 · null içeren satır: 1,761
+     10.100.56.112+/urun/{id}                   320,921  % 10.70
+     10.155.203.14+/urun/{id}                   130,521  %  4.35
+     10.59.12.90+/urun/{id}                      77,132  %  2.57
+     10.151.253.54+/urun/{id}                    53,149  %  1.77
+     10.100.56.112+/odeme                        43,251  %  1.44
+   en büyük anahtar payı: %10.70 · alt sınır (pay×8): 0.856
+   8 bölüm: [491711, 251206, 322483, 296527, 405188, 368548, 547323, 317014]
+   en dolu ÷ ortalama = 1.460 · en boş ÷ ortalama = 0.670
+
+== Tuzlama (ip)  · sıcak IP eşiği: pay > 1/(2×8) = %6.25 → 3 IP: ['10.100.56.112', '10.155.203.14', '10.59.12.90']
+   once: ip                                     bölümler [218514, 284403, 264260, 945579, 263536, 187823, 546216, 289669] · en dolu÷ort 2.522 · en boş÷ort 0.501
+   sonra (a): butun IP'ler tuzlu (ip, tuz 0-7)  bölümler [388326, 263247, 270223, 446055, 385530, 378955, 511874, 355790] · en dolu÷ort 1.365 · en boş÷ort 0.702
+   sonra (b): yalniz sicak IP'ler tuzlu         bölümler [440694, 246469, 325849, 468177, 361658, 470157, 409021, 277975] · en dolu÷ort 1.254 · en boş÷ort 0.657
+   iki aşamalı (tuzlu) IP sayımı doğrudan sayımla aynı mı? HAYIR (2 IP farklı) (null IP grubu join'de eşleşmez: 1 grup)
+
+== Tekrar ayıklama (bütün alanlar): önce 3,000,000 · sonra 2,994,058 · atılan 5,942 (%0.1981)
+
+[gunun saati (TR) istek sayisi] grup: 24 · toplam önce 3,000,000 → sonra 2,994,058
+   en büyük mutlak fark: (19,) 239,232 → 238,752 (−480; %0.201)
+   en büyük göreli fark: (4,) 36,732 → 36,649 (−83; %0.226)
+   ilk 10 sıralaması değişti mi? HAYIR
+   saat_tr:  00:62 01:39 02:34 03:30 04:83 05:84 06:181 07:265 08:309 09:264 10:313 11:323 12:314 13:293 14:313 15:287 16:341 17:378 18:459 19:480 20:428 21:334 22:215 23:113
+
+[saatlik istek sayisi (tarih+saat, 336 kova)] grup: 336 · toplam önce 3,000,000 → sonra 2,994,058
+   en büyük mutlak fark: (datetime.date(2026, 11, 25), 18) 15,955 → 15,912 (−43; %0.270)
+   en büyük göreli fark: (datetime.date(2026, 12, 7), 3) 1,373 → 1,366 (−7; %0.510)
+   ilk 10 sıralaması değişti mi? EVET
+
+[yol_norm basina 5xx] grup: 14 · toplam önce 200,700 → sonra 200,267
+   en büyük mutlak fark: ('/urun/{id}',) 77,345 → 77,198 (−147; %0.190)
+   en büyük göreli fark: ('/yardim',) 10,380 → 10,350 (−30; %0.289)
+   ilk 10 sıralaması değişti mi? EVET
+
+[yol_norm basina 4xx+5xx] grup: 14 · toplam önce 374,631 → sonra 373,856
+   en büyük mutlak fark: ('/urun/{id}',) 144,149 → 143,867 (−282; %0.196)
+   en büyük göreli fark: ('/urunler',) 19,239 → 19,192 (−47; %0.244)
+   ilk 10 sıralaması değişti mi? EVET
+
+   genel 5xx oranı: önce %6.6921 → sonra %6.6909 (fark +0.0012 yüzde puan)
+
+== yol_norm grupları (ham farklı yol sayısı, istek, 5xx)
+   /urun/{id}           ham yol   500 · istek 1,153,832 · 5xx  77,345 (%6.70)
+   /                    ham yol     1 · istek   154,533 · 5xx  10,297 (%6.66)
+   /yardim              ham yol     1 · istek   154,234 · 5xx  10,380 (%6.73)
+   /sepet               ham yol     1 · istek   154,226 · 5xx  10,163 (%6.59)
+   /odeme               ham yol     1 · istek   154,113 · 5xx  10,291 (%6.68)
+   /api/arama           ham yol     1 · istek   153,837 · 5xx  10,297 (%6.69)
+   /static/logo.png     ham yol     1 · istek   153,736 · 5xx  10,120 (%6.58)
+   /static/app.js       ham yol     1 · istek   153,696 · 5xx  10,387 (%6.76)
+   /giris               ham yol     1 · istek   153,655 · 5xx  10,277 (%6.69)
+   /hesabim             ham yol     1 · istek   153,529 · 5xx  10,401 (%6.77)
+   /api/stok/{id}       ham yol   500 · istek   153,310 · 5xx  10,258 (%6.69)
+   /urunler             ham yol     1 · istek   153,280 · 5xx  10,217 (%6.67)
+   /kampanya            ham yol     1 · istek   153,130 · 5xx  10,209 (%6.67)
+   None                 ham yol     0 · istek       889 · 5xx      58 (%6.52)
+   farklı ham yol: 1,012 → farklı yol_norm: 14
+
+== Ham yol düzeyinde en çok 5xx üreten 10 yol (aykırı tek yol var mı?)
+   /hesabim                  10,401
+   /static/app.js            10,387
+   /yardim                   10,380
+   /api/arama                10,297
+   /                         10,297
+   /odeme                    10,291
+   /giris                    10,277
+   /urunler                  10,217
+   /kampanya                 10,209
+   /sepet                    10,163
+   /urun/{id}: 500 ham yol · yol başına 5xx ort 154.7, en çok 195 · yol başına istek ort 2307.7, en çok 2457
+   /api/stok/{id}: 500 ham yol · yol başına 5xx ort 20.5, en çok 38 · yol başına istek ort 306.6, en çok 363
+
+== İskelet denetimi (s3a://tablolar/log): bütün tablo 2,994,058 satır · son 3 gün 641,613 satır
+   son 3 günün en sık IP'si 10.100.56.112 178,848 → iskeletin hesabı 178,848/2,994,058 = %5.97; doğru pay (aynı filtre) 178,848/641,613 = %27.87

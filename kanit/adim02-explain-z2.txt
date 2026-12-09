@@ -1,0 +1,121 @@
+# Adım 2 · Z2 — aynı sorgunun fiziksel planı: JSON (şemalı) ve Parquet (snappy)
+# Sorgu: durum >= 500 → yol_norm = regexp_replace(yol, '/[0-9]+(?=/|$)', '/{id}') → groupBy.count → orderBy
+
+===== JSON (şemalı) =====
+== Physical Plan ==
+AdaptiveSparkPlan (9)
++- Sort (8)
+   +- Exchange (7)
+      +- HashAggregate (6)
+         +- Exchange (5)
+            +- HashAggregate (4)
+               +- Project (3)
+                  +- Filter (2)
+                     +- Scan json  (1)
+
+
+(1) Scan json 
+Output [3]: [yol#1303, durum#1304L, tarih#1308]
+Batched: false
+Location: InMemoryFileIndex [s3a://ham/log]
+PushedFilters: [IsNotNull(durum), GreaterThanOrEqual(durum,500)]
+ReadSchema: struct<yol:string,durum:bigint>
+
+(2) Filter
+Input [3]: [yol#1303, durum#1304L, tarih#1308]
+Condition : (isnotnull(durum#1304L) AND (durum#1304L >= 500))
+
+(3) Project
+Output [1]: [regexp_replace(yol#1303, /[0-9]+(?=/|$), /{id}, 1) AS yol_norm#1319]
+Input [3]: [yol#1303, durum#1304L, tarih#1308]
+
+(4) HashAggregate
+Input [1]: [yol_norm#1319]
+Keys [1]: [yol_norm#1319]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#1326L]
+Results [2]: [yol_norm#1319, count#1327L]
+
+(5) Exchange
+Input [2]: [yol_norm#1319, count#1327L]
+Arguments: hashpartitioning(yol_norm#1319, 8), ENSURE_REQUIREMENTS, [plan_id=2795]
+
+(6) HashAggregate
+Input [2]: [yol_norm#1319, count#1327L]
+Keys [1]: [yol_norm#1319]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#1322L]
+Results [2]: [yol_norm#1319, count(1)#1322L AS count#1323L]
+
+(7) Exchange
+Input [2]: [yol_norm#1319, count#1323L]
+Arguments: rangepartitioning(count#1323L DESC NULLS LAST, yol_norm#1319 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=2798]
+
+(8) Sort
+Input [2]: [yol_norm#1319, count#1323L]
+Arguments: [count#1323L DESC NULLS LAST, yol_norm#1319 ASC NULLS FIRST], true, 0
+
+(9) AdaptiveSparkPlan
+Output [2]: [yol_norm#1319, count#1323L]
+Arguments: isFinalPlan=false
+
+
+===== Parquet snappy =====
+== Physical Plan ==
+AdaptiveSparkPlan (9)
++- Sort (8)
+   +- Exchange (7)
+      +- HashAggregate (6)
+         +- Exchange (5)
+            +- HashAggregate (4)
+               +- Project (3)
+                  +- Filter (2)
+                     +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [3]: [yol#1331, durum#1332L, tarih#1336]
+Batched: true
+Location: InMemoryFileIndex [s3a://islenmis/deney/z2/snappy]
+PushedFilters: [IsNotNull(durum), GreaterThanOrEqual(durum,500)]
+ReadSchema: struct<yol:string,durum:bigint>
+
+(2) Filter
+Input [3]: [yol#1331, durum#1332L, tarih#1336]
+Condition : (isnotnull(durum#1332L) AND (durum#1332L >= 500))
+
+(3) Project
+Output [1]: [regexp_replace(yol#1331, /[0-9]+(?=/|$), /{id}, 1) AS yol_norm#1347]
+Input [3]: [yol#1331, durum#1332L, tarih#1336]
+
+(4) HashAggregate
+Input [1]: [yol_norm#1347]
+Keys [1]: [yol_norm#1347]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#1354L]
+Results [2]: [yol_norm#1347, count#1355L]
+
+(5) Exchange
+Input [2]: [yol_norm#1347, count#1355L]
+Arguments: hashpartitioning(yol_norm#1347, 8), ENSURE_REQUIREMENTS, [plan_id=2819]
+
+(6) HashAggregate
+Input [2]: [yol_norm#1347, count#1355L]
+Keys [1]: [yol_norm#1347]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#1350L]
+Results [2]: [yol_norm#1347, count(1)#1350L AS count#1351L]
+
+(7) Exchange
+Input [2]: [yol_norm#1347, count#1351L]
+Arguments: rangepartitioning(count#1351L DESC NULLS LAST, yol_norm#1347 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=2822]
+
+(8) Sort
+Input [2]: [yol_norm#1347, count#1351L]
+Arguments: [count#1351L DESC NULLS LAST, yol_norm#1347 ASC NULLS FIRST], true, 0
+
+(9) AdaptiveSparkPlan
+Output [2]: [yol_norm#1347, count#1351L]
+Arguments: isFinalPlan=false
+
+

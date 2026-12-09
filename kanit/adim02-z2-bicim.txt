@@ -1,0 +1,41 @@
+yazma snappy: ısınma 8.67 s · tekrarlar 4.68, 4.64, 4.72 · ort 4.68 s
+yazma zstd  : ısınma 4.63 s · tekrarlar 4.84, 4.57, 5.19 · ort 4.87 s
+yazma gzip  : ısınma 4.89 s · tekrarlar 5.19, 4.98, 5.00 · ort 5.06 s
+
+JSON  : 14 dosya · 540,158,510 bayt
+Parquet snappy: 14 dosya · 48,852,647 bayt · Parquet/JSON = 0.0904 (JSON'un 11.06'de biri)
+Parquet zstd  : 14 dosya · 40,683,645 bayt · Parquet/JSON = 0.0753 (JSON'un 13.28'de biri)
+Parquet gzip  : 14 dosya · 40,908,672 bayt · Parquet/JSON = 0.0757 (JSON'un 13.20'de biri)
+
+Sorgu: durum >= 500 → yol_norm'a göre say → çoktan aza (collect)
+  JSON (semali)         : ısınma 1.564 s · tekrarlar 1.018, 1.031, 0.983 · ort 1.010 s
+  JSON (sema cikarimli) : ısınma 2.841 s · tekrarlar 2.303, 2.078, 2.011 · ort 2.131 s
+  Parquet snappy        : ısınma 0.637 s · tekrarlar 0.303, 0.303, 0.323 · ort 0.310 s
+  Parquet zstd          : ısınma 0.276 s · tekrarlar 0.267, 0.258, 0.282 · ort 0.269 s
+  Parquet gzip          : ısınma 0.246 s · tekrarlar 0.250, 0.270, 0.227 · ort 0.249 s
+
+Beş okumanın sonucu birebir aynı mı? EVET
+Sorgu sonucu (14 satır):
+   /urun/{id}                 77,345
+   /hesabim                   10,401
+   /static/app.js             10,387
+   /yardim                    10,380
+   /                          10,297
+   /api/arama                 10,297
+   /odeme                     10,291
+   /giris                     10,277
+   /api/stok/{id}             10,258
+   /urunler                   10,217
+   /kampanya                  10,209
+   /sepet                     10,163
+   /static/logo.png           10,120
+   None                           58
+
+Özet (ortalama sorgu süresi; JSON şemalıya göre hız):
+  JSON (semali)            1.010 s   × 1.00
+  JSON (sema cikarimli)    2.131 s   × 0.47
+  Parquet snappy           0.310 s   × 3.26
+  Parquet zstd             0.269 s   × 3.75
+  Parquet gzip             0.249 s   × 4.06
+
+explain → kanit/adim02-explain-z2.txt

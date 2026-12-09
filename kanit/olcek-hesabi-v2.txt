@@ -1,0 +1,33 @@
+Z1 ÖLÇEK HESABI (sürüm 2: Parquet oranıyla) — grup B231210372 · şablon log
+Kaynak: kanit/senaryo.txt (ortalama 25.000 olay/s, tepe ×4, saklama 365 gün)
+        kanit/adim02-kirli-veri.txt (olay başına ortalama JSON 179,05 bayt; toplu veri, n = 3.000.000)
+        kanit/adim02-z2-bicim.txt (aynı 3.000.000 satır: JSON 540.158.510 B; Parquet snappy 48.852.647 B → oran 0,0904; Parquet zstd 40.683.645 B → oran 0,0753; Parquet gzip 40.908.672 B → oran 0,0757)
+Formül: olay/s × bayt × 86.400 × gün; Parquet = JSON × ölçülen oran. Birimler ondalık (1 GB = 10^9 B, 1 TB = 10^12 B).
+Kapasite (onaylı karar): Kafka ve akış katmanı TEPE hıza, depolama ORTALAMA hıza göre planlanır.
+Çoğaltma sütunu: HDFS benzeri 3 kopya varsayımıyla (Z3); nesne deposunda çoğaltmayı sağlayıcı yapar.
+
+1) Akış katmanı (tepeye göre)
+    Ölçek | Tepe olay/s | Tepe MB/s (JSON) | Tepe Mbit/s | RF=3 ile broker yazma MB/s
+----------+-------------+------------------+-------------+---------------------------
+1× (kart) |     100.000 |            17,91 |       143,2 |                      53,72
+      10× |   1.000.000 |           179,05 |     1.432,4 |                     537,15
+     100× |  10.000.000 |         1.790,50 |    14.324,0 |                   5.371,50
+
+2) Depolama (ortalamaya göre, 365 gün)
+    Ölçek |     Günlük olay | Günlük JSON GB | Günlük Parquet GB (snappy/zstd/gzip) | 365 g JSON TB | 365 g Parquet TB (snappy/zstd/gzip) | zstd ×3 kopya TB
+----------+-----------------+----------------+--------------------------------------+---------------+-------------------------------------+-----------------
+1× (kart) |   2.160.000.000 |         386,75 |                34,98 / 29,13 / 29,29 |        141,16 |               12,77 / 10,63 / 10,69 |            31,90
+      10× |  21.600.000.000 |       3.867,48 |             349,78 / 291,29 / 292,90 |      1.411,63 |            127,67 / 106,32 / 106,91 |           318,96
+     100× | 216.000.000.000 |      38.674,80 |       3.497,80 / 2.912,91 / 2.929,02 |     14.116,30 |      1.276,70 / 1.063,21 / 1.069,09 |         3.189,63
+
+3) Doğrusal kaba ölçekleme — BU MAKİNEDE (Mac-M2-16GB, Spark local 8 çekirdek) aynı sorgunun süresi
+   Ölçülen: 3.000.000 satırda ortalama süre (kanit/adim02-z2-bicim.txt). Varsayım: süre satır sayısıyla doğrusal.
+   Bu bir ölçüm değil, ölçümden türetilmiş tahmindir; disk, bellek ve ağ sınırları doğrusallığı bozar.
+    Ölçek |         Biçim | 1 günlük veri (s) | 365 günlük veri (saat)
+----------+---------------+-------------------+-----------------------
+1× (kart) | JSON (semali) |               727 |                   73,7
+1× (kart) |  Parquet zstd |               194 |                   19,6
+      10× | JSON (semali) |             7.272 |                  737,3
+      10× |  Parquet zstd |             1.937 |                  196,4
+     100× | JSON (semali) |            72.720 |                7.373,0
+     100× |  Parquet zstd |            19.368 |                1.963,7

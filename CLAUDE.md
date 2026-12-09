@@ -20,6 +20,12 @@
 2. **Yol normalleştirme:** sayısal kimlik içeren yol parçaları `{id}` olur (`/urun/12` → `/urun/{id}`, `/api/stok/32` → `/api/stok/{id}`). Analizler `yol_norm` üzerinden yapılır; toplu hatta ham `yol` düzeyinde aykırı tek bir yol var mı diye ayrıca bakılır.
 3. **Kapasite:** Kafka ve akış katmanı tepeye (100.000 olay/s), depolama ortalamaya göre planlanır. Gerekçe: 600 sn uyarı sınırı; ortalamaya göre planlanırsa tepe saatte gecikme birikir.
 
+### Adım 2 kararları (ölçümler: `rapor-parcalari/adim-02.md`)
+4. **Parquet kodeği: zstd** (Üye A). snappy'ye göre %16,7 küçük; okuma farkı ölçüm gürültüsünün içinde.
+5. **Bölüm anahtarı: `ip+yol_norm`** (Üye A). 8 bölümde en dolu ÷ ortalama 1,460 (`ip`: 2,522). Kafka anahtarı kitin üreticisinde `ip`; değiştirmek için üretici değiştirilecek (`uretici/` açılır), uygulama Adım 11'de (Z8, Üye C ile).
+6. **S3 düzeni: `tarih=YYYY-MM-DD/`, gün başına tek dosya** (Üye C). Yazmadan önce `repartition("tarih")`; iskeletin 112 küçük dosyası birleştirilir.
+7. **Ağ bölünmesi: alım C, sunum A** (Üye A). Kafka ve S3 tutarlılığı seçer (üretimde RF=3, `min.insync.replicas=2`, `acks=all`); Elasticsearch ve grafikler son bilinen sonucu "bayat" işaretiyle göstermeye devam eder. PACELC: alım PC/EC, sunum PA/EL.
+
 ## İş bölümü
 - **Üye A:** Z2, Z3, Z10 ve tepe yük kırılma deneyi
 - **Üye B:** Z5, Z6, Z7 ve S3'ü durdurma deneyi

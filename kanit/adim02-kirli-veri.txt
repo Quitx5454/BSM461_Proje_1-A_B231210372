@@ -1,0 +1,26 @@
+Dosya: 14 · nesne baytı toplam 540,158,510 · satır 3,000,000 · çözülemeyen 0
+Fazladan (beklenmeyen) alan: yok
+
+Olay başına bayt
+  satır (\n hariç): ortalama 179.05 · medyan 180.0 · en küçük 138 · en büyük 200
+  nesne baytı ÷ satır (\n dahil): 180.05
+  Adım 1 (Kafka mesaj değeri, n=3.008): 179,04 → fark +0.01 B (%+0.01)
+
+Alan alan kirli kayıt (oran: bütün satırlara göre)
+  alan           eksik    null   boş   tip  toplam   oran %
+  olay_zamani        0       0     0     0       0   0.0000
+  ip               430     442     0     0     872   0.0291
+  yontem           444     374     0     0     818   0.0273
+  yol              451     438     0     0     889   0.0296
+  durum            460     468     0     0     928   0.0309
+  bayt             419     456     0     0     875   0.0292
+  sure_ms          418     458     0     0     876   0.0292
+  ajan             465     426     0     0     891   0.0297
+  en az bir alanı kirli satır: 6,149 (%0.2050)
+
+Tekrar
+  bayt bayt aynı satır (fazladan kopya): 5,942 (%0.1981) · tekrar eden olay (grup): 5,942 · en çok kopya: 2
+  bütün alanları aynı (tam kayıt, anahtar sırasından bağımsız) fazladan kopya: 5,942
+  kopyası hemen bir önceki satır olan: 5,942 · kirli olup tekrar eden: 15
+  benzersiz olay (tam kayıt): 2,994,058
+  (olay_zamani, ip, yol, yontem) dörtlüsü aynı fazladan satır: 5,954 · bunlardan başka alanı farklı (gerçekte ayrı olay): 12

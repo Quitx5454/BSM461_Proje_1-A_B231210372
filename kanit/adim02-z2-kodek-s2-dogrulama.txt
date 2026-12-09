@@ -1,0 +1,35 @@
+:: loading settings :: url = jar:file:/opt/spark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+# S2 (bütün sütunlar toplama) sonucunun kodek başına değerleri — 'HAYIR' farkının kaynağı
+snappy | bölüm sayısı (okuma görevi): 7
+   count              3000000
+   max(olay_zamani)   datetime.datetime(2026, 12, 8, 23, 59, 51, 854000)
+   sum(len ip)        38070629
+   sum(len yontem)    9297139
+   sum(len yol)       26084516
+   sum(durum)         719548419
+   sum(bayt)          18359636404
+   sum(sure_ms)       197041076.79999965
+   sum(len ajan)      58480191
+   sum(sure_ms) tam sayıya yuvarlanmış:  197041076.8  · decimal toplam: 197041076.8
+zstd | bölüm sayısı (okuma görevi): 7
+   count              3000000
+   max(olay_zamani)   datetime.datetime(2026, 12, 8, 23, 59, 51, 854000)
+   sum(len ip)        38070629
+   sum(len yontem)    9297139
+   sum(len yol)       26084516
+   sum(durum)         719548419
+   sum(bayt)          18359636404
+   sum(sure_ms)       197041076.80000058
+   sum(len ajan)      58480191
+   sum(sure_ms) tam sayıya yuvarlanmış:  197041076.800001  · decimal toplam: 197041076.8
+gzip | bölüm sayısı (okuma görevi): 7
+   count              3000000
+   max(olay_zamani)   datetime.datetime(2026, 12, 8, 23, 59, 51, 854000)
+   sum(len ip)        38070629
+   sum(len yontem)    9297139
+   sum(len yol)       26084516
+   sum(durum)         719548419
+   sum(bayt)          18359636404
+   sum(sure_ms)       197041076.80000147
+   sum(len ajan)      58480191
+   sum(sure_ms) tam sayıya yuvarlanmış:  197041076.800001  · decimal toplam: 197041076.8

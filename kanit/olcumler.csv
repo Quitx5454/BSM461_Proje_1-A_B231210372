@@ -37,3 +37,322 @@ tarih,adim,ne_olculdu,kosul,tekrar_no,deger,birim,makine
 2026-12-09 14:43,adim-01,Eksik yontem alani,uretici --grup B231210372 --sablon log --hiz 50 --sure 60 (14:41:22-14:42:22 +0300); web-loglari 3 bolum; konu bastan okundu,1,1,mesaj,Mac-M2-16GB
 2026-12-09 14:43,adim-01,5xx durum kodlu mesaj (bilgi; esik karari degil),uretici --grup B231210372 --sablon log --hiz 50 --sure 60 (14:41:22-14:42:22 +0300); web-loglari 3 bolum; konu bastan okundu,1,107,mesaj,Mac-M2-16GB
 2026-12-09 14:44,adim-01,10.0.0.0/8 ozel araliktaki ip,uretici --grup B231210372 --sablon log --hiz 50 --sure 60 (14:41:22-14:42:22 +0300); web-loglari 3 bolum; konu bastan okundu; 3005 gecerli ip,1,3005,ip,Mac-M2-16GB
+2026-12-09 15:09,adim-02,Toplu uretici suresi (duvar saati),uretici --grup B231210372 --sablon log --toplu 3000000 --gun 14; ana makineden docker compose exec dahil; ham/log bostu; tek calistirma (yeniden calistirma eski veriyi siler),1,34.85,s,Mac-M2-16GB
+2026-12-09 15:09,adim-02,Veri dosyasi sayisi,s3://ham/log/; toplu uretici ciktisi (--toplu 3000000 --gun 14),1,14,dosya,Mac-M2-16GB
+2026-12-09 15:09,adim-02,Veri dosyalari toplam boyut,s3://ham/log/; toplu uretici ciktisi (--toplu 3000000 --gun 14),1,540158510,bayt,Mac-M2-16GB
+2026-12-09 15:09,adim-02,Veri dosyasi ortalama boyut,s3://ham/log/; toplu uretici ciktisi (--toplu 3000000 --gun 14),1,38582751,bayt,Mac-M2-16GB
+2026-12-09 15:09,adim-02,Bolum klasoru sayisi,s3://ham/log/; toplu uretici ciktisi (--toplu 3000000 --gun 14),1,14,klasor,Mac-M2-16GB
+2026-12-09 15:09,adim-02,S3 oneki listeleme suresi,s3://ham/log/; 14 nesne; 1 LIST istegi; boto3 list_objects_v2; toplu uretici ciktisi (--toplu 3000000 --gun 14); isinma (sayilmaz),isinma,0.0027,s,Mac-M2-16GB
+2026-12-09 15:09,adim-02,S3 oneki listeleme suresi,s3://ham/log/; 14 nesne; 1 LIST istegi; boto3 list_objects_v2; toplu uretici ciktisi (--toplu 3000000 --gun 14),1,0.0024,s,Mac-M2-16GB
+2026-12-09 15:09,adim-02,S3 oneki listeleme suresi,s3://ham/log/; 14 nesne; 1 LIST istegi; boto3 list_objects_v2; toplu uretici ciktisi (--toplu 3000000 --gun 14),2,0.0023,s,Mac-M2-16GB
+2026-12-09 15:09,adim-02,S3 oneki listeleme suresi,s3://ham/log/; 14 nesne; 1 LIST istegi; boto3 list_objects_v2; toplu uretici ciktisi (--toplu 3000000 --gun 14),3,0.0023,s,Mac-M2-16GB
+2026-12-09 15:09,adim-02,S3 oneki listeleme suresi,s3://ham/log/; 14 nesne; 1 LIST istegi; boto3 list_objects_v2; toplu uretici ciktisi (--toplu 3000000 --gun 14); 3 tekrarin ortalamasi,ort,0.0023,s,Mac-M2-16GB
+2026-12-09 15:09,adim-02,S3 oneki listeleme suresi,s3://ham/boyut/log/; 1 nesne; 1 LIST istegi; boto3 list_objects_v2; toplu uretici ciktisi (--toplu 3000000 --gun 14); isinma (sayilmaz),isinma,0.0009,s,Mac-M2-16GB
+2026-12-09 15:09,adim-02,S3 oneki listeleme suresi,s3://ham/boyut/log/; 1 nesne; 1 LIST istegi; boto3 list_objects_v2; toplu uretici ciktisi (--toplu 3000000 --gun 14),1,0.0008,s,Mac-M2-16GB
+2026-12-09 15:09,adim-02,S3 oneki listeleme suresi,s3://ham/boyut/log/; 1 nesne; 1 LIST istegi; boto3 list_objects_v2; toplu uretici ciktisi (--toplu 3000000 --gun 14),2,0.0008,s,Mac-M2-16GB
+2026-12-09 15:09,adim-02,S3 oneki listeleme suresi,s3://ham/boyut/log/; 1 nesne; 1 LIST istegi; boto3 list_objects_v2; toplu uretici ciktisi (--toplu 3000000 --gun 14),3,0.0008,s,Mac-M2-16GB
+2026-12-09 15:09,adim-02,S3 oneki listeleme suresi,s3://ham/boyut/log/; 1 nesne; 1 LIST istegi; boto3 list_objects_v2; toplu uretici ciktisi (--toplu 3000000 --gun 14); 3 tekrarin ortalamasi,ort,0.0008,s,Mac-M2-16GB
+2026-12-09 15:10,adim-02,Z10 ip alani: eksik,s3://ham/log/ (--toplu 3000000 --gun 14; 14 dosya),1,430,satir,Mac-M2-16GB
+2026-12-09 15:10,adim-02,Z10 ip alani: null,s3://ham/log/ (--toplu 3000000 --gun 14; 14 dosya),1,442,satir,Mac-M2-16GB
+2026-12-09 15:10,adim-02,Z10 yontem alani: eksik,s3://ham/log/ (--toplu 3000000 --gun 14; 14 dosya),1,444,satir,Mac-M2-16GB
+2026-12-09 15:10,adim-02,Z10 yontem alani: null,s3://ham/log/ (--toplu 3000000 --gun 14; 14 dosya),1,374,satir,Mac-M2-16GB
+2026-12-09 15:10,adim-02,Z10 yol alani: eksik,s3://ham/log/ (--toplu 3000000 --gun 14; 14 dosya),1,451,satir,Mac-M2-16GB
+2026-12-09 15:10,adim-02,Z10 yol alani: null,s3://ham/log/ (--toplu 3000000 --gun 14; 14 dosya),1,438,satir,Mac-M2-16GB
+2026-12-09 15:10,adim-02,Z10 durum alani: eksik,s3://ham/log/ (--toplu 3000000 --gun 14; 14 dosya),1,460,satir,Mac-M2-16GB
+2026-12-09 15:10,adim-02,Z10 durum alani: null,s3://ham/log/ (--toplu 3000000 --gun 14; 14 dosya),1,468,satir,Mac-M2-16GB
+2026-12-09 15:10,adim-02,Z10 bayt alani: eksik,s3://ham/log/ (--toplu 3000000 --gun 14; 14 dosya),1,419,satir,Mac-M2-16GB
+2026-12-09 15:10,adim-02,Z10 bayt alani: null,s3://ham/log/ (--toplu 3000000 --gun 14; 14 dosya),1,456,satir,Mac-M2-16GB
+2026-12-09 15:10,adim-02,Z10 sure_ms alani: eksik,s3://ham/log/ (--toplu 3000000 --gun 14; 14 dosya),1,418,satir,Mac-M2-16GB
+2026-12-09 15:10,adim-02,Z10 sure_ms alani: null,s3://ham/log/ (--toplu 3000000 --gun 14; 14 dosya),1,458,satir,Mac-M2-16GB
+2026-12-09 15:10,adim-02,Z10 ajan alani: eksik,s3://ham/log/ (--toplu 3000000 --gun 14; 14 dosya),1,465,satir,Mac-M2-16GB
+2026-12-09 15:10,adim-02,Z10 ajan alani: null,s3://ham/log/ (--toplu 3000000 --gun 14; 14 dosya),1,426,satir,Mac-M2-16GB
+2026-12-09 15:10,adim-02,Z10 toplu satir sayisi,s3://ham/log/ (--toplu 3000000 --gun 14; 14 dosya),1,3000000,satir,Mac-M2-16GB
+2026-12-09 15:10,adim-02,Z10 JSON olarak cozulemeyen satir,s3://ham/log/ (--toplu 3000000 --gun 14; 14 dosya),1,0,satir,Mac-M2-16GB
+2026-12-09 15:10,adim-02,Z10 en az bir alani kirli satir (eksik/null/bos/tip),s3://ham/log/ (--toplu 3000000 --gun 14; 14 dosya),1,6149,satir,Mac-M2-16GB
+2026-12-09 15:10,adim-02,Z10 kirli satir orani,s3://ham/log/ (--toplu 3000000 --gun 14; 14 dosya),1,0.205,%,Mac-M2-16GB
+2026-12-09 15:10,adim-02,Z10 bayt bayt ayni fazladan kopya,s3://ham/log/ (--toplu 3000000 --gun 14; 14 dosya),1,5942,satir,Mac-M2-16GB
+2026-12-09 15:10,adim-02,Z10 tam kayit (butun alanlar) ayni fazladan kopya,s3://ham/log/ (--toplu 3000000 --gun 14; 14 dosya),1,5942,satir,Mac-M2-16GB
+2026-12-09 15:10,adim-02,Z10 tekrar orani (tam kayit),s3://ham/log/ (--toplu 3000000 --gun 14; 14 dosya),1,0.1981,%,Mac-M2-16GB
+2026-12-09 15:10,adim-02,Z10 tekrar eden olay (grup),s3://ham/log/ (--toplu 3000000 --gun 14; 14 dosya),1,5942,olay,Mac-M2-16GB
+2026-12-09 15:10,adim-02,Z10 kopyasi bir onceki satir olan tekrar,s3://ham/log/ (--toplu 3000000 --gun 14; 14 dosya),1,5942,satir,Mac-M2-16GB
+2026-12-09 15:10,adim-02,Z10 benzersiz olay (tam kayit),s3://ham/log/ (--toplu 3000000 --gun 14; 14 dosya),1,2994058,olay,Mac-M2-16GB
+2026-12-09 15:10,adim-02,Dortlu (olay_zamani+ip+yol+yontem) ayni ama baska alani farkli satir,s3://ham/log/ (--toplu 3000000 --gun 14; 14 dosya),1,12,satir,Mac-M2-16GB
+2026-12-09 15:10,adim-02,"Olay basina ortalama JSON bayt (toplu satir, \n haric)",s3://ham/log/ (--toplu 3000000 --gun 14; 14 dosya); n=3000000,1,179.05,bayt,Mac-M2-16GB
+2026-12-09 15:10,adim-02,"Olay basina bayt (nesne bayti / satir, \n dahil)",s3://ham/log/ (--toplu 3000000 --gun 14; 14 dosya),1,180.05,bayt,Mac-M2-16GB
+2026-12-09 15:10,adim-02,Olay JSON bayt medyan (toplu),s3://ham/log/ (--toplu 3000000 --gun 14; 14 dosya),1,180.0,bayt,Mac-M2-16GB
+2026-12-09 15:10,adim-02,Olay JSON bayt en kucuk (toplu),s3://ham/log/ (--toplu 3000000 --gun 14; 14 dosya),1,138,bayt,Mac-M2-16GB
+2026-12-09 15:10,adim-02,Olay JSON bayt en buyuk (toplu),s3://ham/log/ (--toplu 3000000 --gun 14; 14 dosya),1,200,bayt,Mac-M2-16GB
+2026-12-09 15:11,adim-02,Veri dosyasi sayisi,s3://islenmis/log/; toplu_is.py iskeleti (olduğu gibi; dropna+dropDuplicates; partitionBy tarih; snappy),1,112,dosya,Mac-M2-16GB
+2026-12-09 15:11,adim-02,Veri dosyalari toplam boyut,s3://islenmis/log/; toplu_is.py iskeleti (olduğu gibi; dropna+dropDuplicates; partitionBy tarih; snappy),1,54867857,bayt,Mac-M2-16GB
+2026-12-09 15:11,adim-02,Veri dosyasi ortalama boyut,s3://islenmis/log/; toplu_is.py iskeleti (olduğu gibi; dropna+dropDuplicates; partitionBy tarih; snappy),1,489892,bayt,Mac-M2-16GB
+2026-12-09 15:11,adim-02,Bolum klasoru sayisi,s3://islenmis/log/; toplu_is.py iskeleti (olduğu gibi; dropna+dropDuplicates; partitionBy tarih; snappy),1,14,klasor,Mac-M2-16GB
+2026-12-09 15:11,adim-02,S3 oneki listeleme suresi,s3://islenmis/log/; 113 nesne; 1 LIST istegi; boto3 list_objects_v2; toplu_is.py iskeleti (olduğu gibi; dropna+dropDuplicates; partitionBy tarih; snappy); isinma (sayilmaz),isinma,0.0195,s,Mac-M2-16GB
+2026-12-09 15:11,adim-02,S3 oneki listeleme suresi,s3://islenmis/log/; 113 nesne; 1 LIST istegi; boto3 list_objects_v2; toplu_is.py iskeleti (olduğu gibi; dropna+dropDuplicates; partitionBy tarih; snappy),1,0.0231,s,Mac-M2-16GB
+2026-12-09 15:11,adim-02,S3 oneki listeleme suresi,s3://islenmis/log/; 113 nesne; 1 LIST istegi; boto3 list_objects_v2; toplu_is.py iskeleti (olduğu gibi; dropna+dropDuplicates; partitionBy tarih; snappy),2,0.023,s,Mac-M2-16GB
+2026-12-09 15:11,adim-02,S3 oneki listeleme suresi,s3://islenmis/log/; 113 nesne; 1 LIST istegi; boto3 list_objects_v2; toplu_is.py iskeleti (olduğu gibi; dropna+dropDuplicates; partitionBy tarih; snappy),3,0.024,s,Mac-M2-16GB
+2026-12-09 15:11,adim-02,S3 oneki listeleme suresi,s3://islenmis/log/; 113 nesne; 1 LIST istegi; boto3 list_objects_v2; toplu_is.py iskeleti (olduğu gibi; dropna+dropDuplicates; partitionBy tarih; snappy); 3 tekrarin ortalamasi,ort,0.0234,s,Mac-M2-16GB
+2026-12-09 15:11,adim-02,Veri dosyasi sayisi,s3://tablolar/log/; toplu_is.py iskeleti (olduğu gibi; dropna+dropDuplicates; partitionBy tarih; snappy),1,112,dosya,Mac-M2-16GB
+2026-12-09 15:11,adim-02,Veri dosyalari toplam boyut,s3://tablolar/log/; toplu_is.py iskeleti (olduğu gibi; dropna+dropDuplicates; partitionBy tarih; snappy),1,54867857,bayt,Mac-M2-16GB
+2026-12-09 15:11,adim-02,Veri dosyasi ortalama boyut,s3://tablolar/log/; toplu_is.py iskeleti (olduğu gibi; dropna+dropDuplicates; partitionBy tarih; snappy),1,489892,bayt,Mac-M2-16GB
+2026-12-09 15:11,adim-02,Bolum klasoru sayisi,s3://tablolar/log/; toplu_is.py iskeleti (olduğu gibi; dropna+dropDuplicates; partitionBy tarih; snappy),1,14,klasor,Mac-M2-16GB
+2026-12-09 15:11,adim-02,_delta_log dosya sayisi,s3://tablolar/log/; toplu_is.py iskeleti (olduğu gibi; dropna+dropDuplicates; partitionBy tarih; snappy),1,2,dosya,Mac-M2-16GB
+2026-12-09 15:11,adim-02,S3 oneki listeleme suresi,s3://tablolar/log/; 114 nesne; 1 LIST istegi; boto3 list_objects_v2; toplu_is.py iskeleti (olduğu gibi; dropna+dropDuplicates; partitionBy tarih; snappy); isinma (sayilmaz),isinma,0.0064,s,Mac-M2-16GB
+2026-12-09 15:11,adim-02,S3 oneki listeleme suresi,s3://tablolar/log/; 114 nesne; 1 LIST istegi; boto3 list_objects_v2; toplu_is.py iskeleti (olduğu gibi; dropna+dropDuplicates; partitionBy tarih; snappy),1,0.0063,s,Mac-M2-16GB
+2026-12-09 15:11,adim-02,S3 oneki listeleme suresi,s3://tablolar/log/; 114 nesne; 1 LIST istegi; boto3 list_objects_v2; toplu_is.py iskeleti (olduğu gibi; dropna+dropDuplicates; partitionBy tarih; snappy),2,0.0065,s,Mac-M2-16GB
+2026-12-09 15:11,adim-02,S3 oneki listeleme suresi,s3://tablolar/log/; 114 nesne; 1 LIST istegi; boto3 list_objects_v2; toplu_is.py iskeleti (olduğu gibi; dropna+dropDuplicates; partitionBy tarih; snappy),3,0.0067,s,Mac-M2-16GB
+2026-12-09 15:11,adim-02,S3 oneki listeleme suresi,s3://tablolar/log/; 114 nesne; 1 LIST istegi; boto3 list_objects_v2; toplu_is.py iskeleti (olduğu gibi; dropna+dropDuplicates; partitionBy tarih; snappy); 3 tekrarin ortalamasi,ort,0.0065,s,Mac-M2-16GB
+2026-12-09 15:13,adim-02,Parquet yazma suresi,JSON (semali) -> Parquet snappy; 3000000 satir; repartition(tarih)+partitionBy(tarih); spark local[*] 8 cekirdek; driver 1g; isinma (sayilmaz),isinma,8.672,s,Mac-M2-16GB
+2026-12-09 15:13,adim-02,Parquet yazma suresi,JSON (semali) -> Parquet snappy; 3000000 satir; repartition(tarih)+partitionBy(tarih); spark local[*] 8 cekirdek; driver 1g,1,4.681,s,Mac-M2-16GB
+2026-12-09 15:13,adim-02,Parquet yazma suresi,JSON (semali) -> Parquet snappy; 3000000 satir; repartition(tarih)+partitionBy(tarih); spark local[*] 8 cekirdek; driver 1g,2,4.637,s,Mac-M2-16GB
+2026-12-09 15:13,adim-02,Parquet yazma suresi,JSON (semali) -> Parquet snappy; 3000000 satir; repartition(tarih)+partitionBy(tarih); spark local[*] 8 cekirdek; driver 1g,3,4.718,s,Mac-M2-16GB
+2026-12-09 15:13,adim-02,Parquet yazma suresi,JSON (semali) -> Parquet snappy; 3000000 satir; repartition(tarih)+partitionBy(tarih); spark local[*] 8 cekirdek; driver 1g; 3 tekrarin ortalamasi,ort,4.679,s,Mac-M2-16GB
+2026-12-09 15:14,adim-02,Parquet yazma suresi,JSON (semali) -> Parquet zstd; 3000000 satir; repartition(tarih)+partitionBy(tarih); spark local[*] 8 cekirdek; driver 1g; isinma (sayilmaz),isinma,4.631,s,Mac-M2-16GB
+2026-12-09 15:14,adim-02,Parquet yazma suresi,JSON (semali) -> Parquet zstd; 3000000 satir; repartition(tarih)+partitionBy(tarih); spark local[*] 8 cekirdek; driver 1g,1,4.836,s,Mac-M2-16GB
+2026-12-09 15:14,adim-02,Parquet yazma suresi,JSON (semali) -> Parquet zstd; 3000000 satir; repartition(tarih)+partitionBy(tarih); spark local[*] 8 cekirdek; driver 1g,2,4.572,s,Mac-M2-16GB
+2026-12-09 15:14,adim-02,Parquet yazma suresi,JSON (semali) -> Parquet zstd; 3000000 satir; repartition(tarih)+partitionBy(tarih); spark local[*] 8 cekirdek; driver 1g,3,5.194,s,Mac-M2-16GB
+2026-12-09 15:14,adim-02,Parquet yazma suresi,JSON (semali) -> Parquet zstd; 3000000 satir; repartition(tarih)+partitionBy(tarih); spark local[*] 8 cekirdek; driver 1g; 3 tekrarin ortalamasi,ort,4.867,s,Mac-M2-16GB
+2026-12-09 15:14,adim-02,Parquet yazma suresi,JSON (semali) -> Parquet gzip; 3000000 satir; repartition(tarih)+partitionBy(tarih); spark local[*] 8 cekirdek; driver 1g; isinma (sayilmaz),isinma,4.885,s,Mac-M2-16GB
+2026-12-09 15:14,adim-02,Parquet yazma suresi,JSON (semali) -> Parquet gzip; 3000000 satir; repartition(tarih)+partitionBy(tarih); spark local[*] 8 cekirdek; driver 1g,1,5.193,s,Mac-M2-16GB
+2026-12-09 15:14,adim-02,Parquet yazma suresi,JSON (semali) -> Parquet gzip; 3000000 satir; repartition(tarih)+partitionBy(tarih); spark local[*] 8 cekirdek; driver 1g,2,4.982,s,Mac-M2-16GB
+2026-12-09 15:14,adim-02,Parquet yazma suresi,JSON (semali) -> Parquet gzip; 3000000 satir; repartition(tarih)+partitionBy(tarih); spark local[*] 8 cekirdek; driver 1g,3,5.005,s,Mac-M2-16GB
+2026-12-09 15:14,adim-02,Parquet yazma suresi,JSON (semali) -> Parquet gzip; 3000000 satir; repartition(tarih)+partitionBy(tarih); spark local[*] 8 cekirdek; driver 1g; 3 tekrarin ortalamasi,ort,5.06,s,Mac-M2-16GB
+2026-12-09 15:14,adim-02,Z2 JSON toplam boyut,s3a://ham/log/ (.jsonl); 3000000 satir,1,540158510,bayt,Mac-M2-16GB
+2026-12-09 15:14,adim-02,Z2 Parquet snappy toplam boyut,s3a://islenmis/deney/z2/snappy/ (.parquet); 14 dosya; 3000000 satir,1,48852647,bayt,Mac-M2-16GB
+2026-12-09 15:14,adim-02,Z2 Parquet snappy / JSON boyut orani,ayni 3000000 satir; tarih basina 1 dosya,1,0.0904,oran,Mac-M2-16GB
+2026-12-09 15:14,adim-02,Z2 Parquet zstd toplam boyut,s3a://islenmis/deney/z2/zstd/ (.parquet); 14 dosya; 3000000 satir,1,40683645,bayt,Mac-M2-16GB
+2026-12-09 15:14,adim-02,Z2 Parquet zstd / JSON boyut orani,ayni 3000000 satir; tarih basina 1 dosya,1,0.0753,oran,Mac-M2-16GB
+2026-12-09 15:14,adim-02,Z2 Parquet gzip toplam boyut,s3a://islenmis/deney/z2/gzip/ (.parquet); 14 dosya; 3000000 satir,1,40908672,bayt,Mac-M2-16GB
+2026-12-09 15:14,adim-02,Z2 Parquet gzip / JSON boyut orani,ayni 3000000 satir; tarih basina 1 dosya,1,0.0757,oran,Mac-M2-16GB
+2026-12-09 15:14,adim-02,Z2 sorgu suresi,JSON (semali); 5xx olaylari yol_norm'a gore say (collect); 3000000 satir; spark local[*] 8 cekirdek; isinma (sayilmaz),isinma,1.564,s,Mac-M2-16GB
+2026-12-09 15:14,adim-02,Z2 sorgu suresi,JSON (semali); 5xx olaylari yol_norm'a gore say (collect); 3000000 satir; spark local[*] 8 cekirdek,1,1.018,s,Mac-M2-16GB
+2026-12-09 15:14,adim-02,Z2 sorgu suresi,JSON (semali); 5xx olaylari yol_norm'a gore say (collect); 3000000 satir; spark local[*] 8 cekirdek,2,1.031,s,Mac-M2-16GB
+2026-12-09 15:14,adim-02,Z2 sorgu suresi,JSON (semali); 5xx olaylari yol_norm'a gore say (collect); 3000000 satir; spark local[*] 8 cekirdek,3,0.983,s,Mac-M2-16GB
+2026-12-09 15:14,adim-02,Z2 sorgu suresi,JSON (semali); 5xx olaylari yol_norm'a gore say (collect); 3000000 satir; spark local[*] 8 cekirdek; 3 tekrarin ortalamasi,ort,1.01,s,Mac-M2-16GB
+2026-12-09 15:14,adim-02,Z2 sorgu suresi,JSON (sema cikarimli); 5xx olaylari yol_norm'a gore say (collect); 3000000 satir; spark local[*] 8 cekirdek; isinma (sayilmaz),isinma,2.841,s,Mac-M2-16GB
+2026-12-09 15:14,adim-02,Z2 sorgu suresi,JSON (sema cikarimli); 5xx olaylari yol_norm'a gore say (collect); 3000000 satir; spark local[*] 8 cekirdek,1,2.303,s,Mac-M2-16GB
+2026-12-09 15:14,adim-02,Z2 sorgu suresi,JSON (sema cikarimli); 5xx olaylari yol_norm'a gore say (collect); 3000000 satir; spark local[*] 8 cekirdek,2,2.078,s,Mac-M2-16GB
+2026-12-09 15:14,adim-02,Z2 sorgu suresi,JSON (sema cikarimli); 5xx olaylari yol_norm'a gore say (collect); 3000000 satir; spark local[*] 8 cekirdek,3,2.011,s,Mac-M2-16GB
+2026-12-09 15:14,adim-02,Z2 sorgu suresi,JSON (sema cikarimli); 5xx olaylari yol_norm'a gore say (collect); 3000000 satir; spark local[*] 8 cekirdek; 3 tekrarin ortalamasi,ort,2.131,s,Mac-M2-16GB
+2026-12-09 15:14,adim-02,Z2 sorgu suresi,Parquet snappy; 5xx olaylari yol_norm'a gore say (collect); 3000000 satir; spark local[*] 8 cekirdek; isinma (sayilmaz),isinma,0.637,s,Mac-M2-16GB
+2026-12-09 15:14,adim-02,Z2 sorgu suresi,Parquet snappy; 5xx olaylari yol_norm'a gore say (collect); 3000000 satir; spark local[*] 8 cekirdek,1,0.303,s,Mac-M2-16GB
+2026-12-09 15:14,adim-02,Z2 sorgu suresi,Parquet snappy; 5xx olaylari yol_norm'a gore say (collect); 3000000 satir; spark local[*] 8 cekirdek,2,0.303,s,Mac-M2-16GB
+2026-12-09 15:14,adim-02,Z2 sorgu suresi,Parquet snappy; 5xx olaylari yol_norm'a gore say (collect); 3000000 satir; spark local[*] 8 cekirdek,3,0.323,s,Mac-M2-16GB
+2026-12-09 15:14,adim-02,Z2 sorgu suresi,Parquet snappy; 5xx olaylari yol_norm'a gore say (collect); 3000000 satir; spark local[*] 8 cekirdek; 3 tekrarin ortalamasi,ort,0.31,s,Mac-M2-16GB
+2026-12-09 15:14,adim-02,Z2 sorgu suresi,Parquet zstd; 5xx olaylari yol_norm'a gore say (collect); 3000000 satir; spark local[*] 8 cekirdek; isinma (sayilmaz),isinma,0.276,s,Mac-M2-16GB
+2026-12-09 15:14,adim-02,Z2 sorgu suresi,Parquet zstd; 5xx olaylari yol_norm'a gore say (collect); 3000000 satir; spark local[*] 8 cekirdek,1,0.267,s,Mac-M2-16GB
+2026-12-09 15:14,adim-02,Z2 sorgu suresi,Parquet zstd; 5xx olaylari yol_norm'a gore say (collect); 3000000 satir; spark local[*] 8 cekirdek,2,0.258,s,Mac-M2-16GB
+2026-12-09 15:14,adim-02,Z2 sorgu suresi,Parquet zstd; 5xx olaylari yol_norm'a gore say (collect); 3000000 satir; spark local[*] 8 cekirdek,3,0.282,s,Mac-M2-16GB
+2026-12-09 15:14,adim-02,Z2 sorgu suresi,Parquet zstd; 5xx olaylari yol_norm'a gore say (collect); 3000000 satir; spark local[*] 8 cekirdek; 3 tekrarin ortalamasi,ort,0.269,s,Mac-M2-16GB
+2026-12-09 15:14,adim-02,Z2 sorgu suresi,Parquet gzip; 5xx olaylari yol_norm'a gore say (collect); 3000000 satir; spark local[*] 8 cekirdek; isinma (sayilmaz),isinma,0.246,s,Mac-M2-16GB
+2026-12-09 15:14,adim-02,Z2 sorgu suresi,Parquet gzip; 5xx olaylari yol_norm'a gore say (collect); 3000000 satir; spark local[*] 8 cekirdek,1,0.25,s,Mac-M2-16GB
+2026-12-09 15:14,adim-02,Z2 sorgu suresi,Parquet gzip; 5xx olaylari yol_norm'a gore say (collect); 3000000 satir; spark local[*] 8 cekirdek,2,0.27,s,Mac-M2-16GB
+2026-12-09 15:14,adim-02,Z2 sorgu suresi,Parquet gzip; 5xx olaylari yol_norm'a gore say (collect); 3000000 satir; spark local[*] 8 cekirdek,3,0.227,s,Mac-M2-16GB
+2026-12-09 15:14,adim-02,Z2 sorgu suresi,Parquet gzip; 5xx olaylari yol_norm'a gore say (collect); 3000000 satir; spark local[*] 8 cekirdek; 3 tekrarin ortalamasi,ort,0.249,s,Mac-M2-16GB
+2026-12-09 15:14,adim-02,Z2 bes bicimde sorgu sonucu ayni mi,JSON semali/cikarimli + 3 Parquet,1,1,1=evet,Mac-M2-16GB
+2026-12-09 15:15,adim-02,Z2 kodek okuma suresi (sira dondurmeli),Parquet snappy; S1 5xx/yol_norm (2 sutun); sira dondurmeli 3 tur; once 3 kodek birer kez isinma; isinma (sayilmaz),isinma,3.031,s,Mac-M2-16GB
+2026-12-09 15:15,adim-02,Z2 kodek okuma suresi (sira dondurmeli),Parquet snappy; S1 5xx/yol_norm (2 sutun); sira dondurmeli 3 tur; once 3 kodek birer kez isinma,1,0.358,s,Mac-M2-16GB
+2026-12-09 15:15,adim-02,Z2 kodek okuma suresi (sira dondurmeli),Parquet snappy; S1 5xx/yol_norm (2 sutun); sira dondurmeli 3 tur; once 3 kodek birer kez isinma,2,0.259,s,Mac-M2-16GB
+2026-12-09 15:15,adim-02,Z2 kodek okuma suresi (sira dondurmeli),Parquet snappy; S1 5xx/yol_norm (2 sutun); sira dondurmeli 3 tur; once 3 kodek birer kez isinma,3,0.289,s,Mac-M2-16GB
+2026-12-09 15:15,adim-02,Z2 kodek okuma suresi (sira dondurmeli),Parquet snappy; S1 5xx/yol_norm (2 sutun); sira dondurmeli 3 tur; once 3 kodek birer kez isinma; 3 tekrarin ortalamasi,ort,0.302,s,Mac-M2-16GB
+2026-12-09 15:15,adim-02,Z2 kodek okuma suresi (sira dondurmeli),Parquet zstd; S1 5xx/yol_norm (2 sutun); sira dondurmeli 3 tur; once 3 kodek birer kez isinma; isinma (sayilmaz),isinma,0.461,s,Mac-M2-16GB
+2026-12-09 15:15,adim-02,Z2 kodek okuma suresi (sira dondurmeli),Parquet zstd; S1 5xx/yol_norm (2 sutun); sira dondurmeli 3 tur; once 3 kodek birer kez isinma,1,0.346,s,Mac-M2-16GB
+2026-12-09 15:15,adim-02,Z2 kodek okuma suresi (sira dondurmeli),Parquet zstd; S1 5xx/yol_norm (2 sutun); sira dondurmeli 3 tur; once 3 kodek birer kez isinma,2,0.293,s,Mac-M2-16GB
+2026-12-09 15:15,adim-02,Z2 kodek okuma suresi (sira dondurmeli),Parquet zstd; S1 5xx/yol_norm (2 sutun); sira dondurmeli 3 tur; once 3 kodek birer kez isinma,3,0.25,s,Mac-M2-16GB
+2026-12-09 15:15,adim-02,Z2 kodek okuma suresi (sira dondurmeli),Parquet zstd; S1 5xx/yol_norm (2 sutun); sira dondurmeli 3 tur; once 3 kodek birer kez isinma; 3 tekrarin ortalamasi,ort,0.297,s,Mac-M2-16GB
+2026-12-09 15:15,adim-02,Z2 kodek okuma suresi (sira dondurmeli),Parquet gzip; S1 5xx/yol_norm (2 sutun); sira dondurmeli 3 tur; once 3 kodek birer kez isinma; isinma (sayilmaz),isinma,0.384,s,Mac-M2-16GB
+2026-12-09 15:15,adim-02,Z2 kodek okuma suresi (sira dondurmeli),Parquet gzip; S1 5xx/yol_norm (2 sutun); sira dondurmeli 3 tur; once 3 kodek birer kez isinma,1,0.325,s,Mac-M2-16GB
+2026-12-09 15:15,adim-02,Z2 kodek okuma suresi (sira dondurmeli),Parquet gzip; S1 5xx/yol_norm (2 sutun); sira dondurmeli 3 tur; once 3 kodek birer kez isinma,2,0.283,s,Mac-M2-16GB
+2026-12-09 15:15,adim-02,Z2 kodek okuma suresi (sira dondurmeli),Parquet gzip; S1 5xx/yol_norm (2 sutun); sira dondurmeli 3 tur; once 3 kodek birer kez isinma,3,0.24,s,Mac-M2-16GB
+2026-12-09 15:15,adim-02,Z2 kodek okuma suresi (sira dondurmeli),Parquet gzip; S1 5xx/yol_norm (2 sutun); sira dondurmeli 3 tur; once 3 kodek birer kez isinma; 3 tekrarin ortalamasi,ort,0.283,s,Mac-M2-16GB
+2026-12-09 15:15,adim-02,Z2 kodek okuma suresi (sira dondurmeli),Parquet snappy; S2 butun sutunlar toplama (8 sutun); sira dondurmeli 3 tur; once 3 kodek birer kez isinma; isinma (sayilmaz),isinma,0.77,s,Mac-M2-16GB
+2026-12-09 15:15,adim-02,Z2 kodek okuma suresi (sira dondurmeli),Parquet snappy; S2 butun sutunlar toplama (8 sutun); sira dondurmeli 3 tur; once 3 kodek birer kez isinma,1,0.545,s,Mac-M2-16GB
+2026-12-09 15:15,adim-02,Z2 kodek okuma suresi (sira dondurmeli),Parquet snappy; S2 butun sutunlar toplama (8 sutun); sira dondurmeli 3 tur; once 3 kodek birer kez isinma,2,0.375,s,Mac-M2-16GB
+2026-12-09 15:15,adim-02,Z2 kodek okuma suresi (sira dondurmeli),Parquet snappy; S2 butun sutunlar toplama (8 sutun); sira dondurmeli 3 tur; once 3 kodek birer kez isinma,3,0.396,s,Mac-M2-16GB
+2026-12-09 15:15,adim-02,Z2 kodek okuma suresi (sira dondurmeli),Parquet snappy; S2 butun sutunlar toplama (8 sutun); sira dondurmeli 3 tur; once 3 kodek birer kez isinma; 3 tekrarin ortalamasi,ort,0.439,s,Mac-M2-16GB
+2026-12-09 15:15,adim-02,Z2 kodek okuma suresi (sira dondurmeli),Parquet zstd; S2 butun sutunlar toplama (8 sutun); sira dondurmeli 3 tur; once 3 kodek birer kez isinma; isinma (sayilmaz),isinma,0.457,s,Mac-M2-16GB
+2026-12-09 15:15,adim-02,Z2 kodek okuma suresi (sira dondurmeli),Parquet zstd; S2 butun sutunlar toplama (8 sutun); sira dondurmeli 3 tur; once 3 kodek birer kez isinma,1,0.585,s,Mac-M2-16GB
+2026-12-09 15:15,adim-02,Z2 kodek okuma suresi (sira dondurmeli),Parquet zstd; S2 butun sutunlar toplama (8 sutun); sira dondurmeli 3 tur; once 3 kodek birer kez isinma,2,0.437,s,Mac-M2-16GB
+2026-12-09 15:15,adim-02,Z2 kodek okuma suresi (sira dondurmeli),Parquet zstd; S2 butun sutunlar toplama (8 sutun); sira dondurmeli 3 tur; once 3 kodek birer kez isinma,3,0.392,s,Mac-M2-16GB
+2026-12-09 15:15,adim-02,Z2 kodek okuma suresi (sira dondurmeli),Parquet zstd; S2 butun sutunlar toplama (8 sutun); sira dondurmeli 3 tur; once 3 kodek birer kez isinma; 3 tekrarin ortalamasi,ort,0.471,s,Mac-M2-16GB
+2026-12-09 15:15,adim-02,Z2 kodek okuma suresi (sira dondurmeli),Parquet gzip; S2 butun sutunlar toplama (8 sutun); sira dondurmeli 3 tur; once 3 kodek birer kez isinma; isinma (sayilmaz),isinma,0.532,s,Mac-M2-16GB
+2026-12-09 15:15,adim-02,Z2 kodek okuma suresi (sira dondurmeli),Parquet gzip; S2 butun sutunlar toplama (8 sutun); sira dondurmeli 3 tur; once 3 kodek birer kez isinma,1,0.435,s,Mac-M2-16GB
+2026-12-09 15:15,adim-02,Z2 kodek okuma suresi (sira dondurmeli),Parquet gzip; S2 butun sutunlar toplama (8 sutun); sira dondurmeli 3 tur; once 3 kodek birer kez isinma,2,0.478,s,Mac-M2-16GB
+2026-12-09 15:15,adim-02,Z2 kodek okuma suresi (sira dondurmeli),Parquet gzip; S2 butun sutunlar toplama (8 sutun); sira dondurmeli 3 tur; once 3 kodek birer kez isinma,3,0.416,s,Mac-M2-16GB
+2026-12-09 15:15,adim-02,Z2 kodek okuma suresi (sira dondurmeli),Parquet gzip; S2 butun sutunlar toplama (8 sutun); sira dondurmeli 3 tur; once 3 kodek birer kez isinma; 3 tekrarin ortalamasi,ort,0.443,s,Mac-M2-16GB
+2026-12-09 15:17,adim-02,Z4 duzen yazma suresi,"B birlesik (tarih=, gun basina 1); kaynak s3a://islenmis/log/ (iskelet ciktisi); snappy; isinma (sayilmaz)",isinma,7.973,s,Mac-M2-16GB
+2026-12-09 15:17,adim-02,Z4 duzen yazma suresi,"B birlesik (tarih=, gun basina 1); kaynak s3a://islenmis/log/ (iskelet ciktisi); snappy",1,2.872,s,Mac-M2-16GB
+2026-12-09 15:17,adim-02,Z4 duzen yazma suresi,"B birlesik (tarih=, gun basina 1); kaynak s3a://islenmis/log/ (iskelet ciktisi); snappy",2,2.603,s,Mac-M2-16GB
+2026-12-09 15:17,adim-02,Z4 duzen yazma suresi,"B birlesik (tarih=, gun basina 1); kaynak s3a://islenmis/log/ (iskelet ciktisi); snappy",3,3.24,s,Mac-M2-16GB
+2026-12-09 15:17,adim-02,Z4 duzen yazma suresi,"B birlesik (tarih=, gun basina 1); kaynak s3a://islenmis/log/ (iskelet ciktisi); snappy; 3 tekrarin ortalamasi",ort,2.905,s,Mac-M2-16GB
+2026-12-09 15:17,adim-02,Z4 duzen yazma suresi,C bolumsuz (8 dosya); kaynak s3a://islenmis/log/ (iskelet ciktisi); snappy; isinma (sayilmaz),isinma,4.984,s,Mac-M2-16GB
+2026-12-09 15:17,adim-02,Z4 duzen yazma suresi,C bolumsuz (8 dosya); kaynak s3a://islenmis/log/ (iskelet ciktisi); snappy,1,3.249,s,Mac-M2-16GB
+2026-12-09 15:17,adim-02,Z4 duzen yazma suresi,C bolumsuz (8 dosya); kaynak s3a://islenmis/log/ (iskelet ciktisi); snappy,2,3.232,s,Mac-M2-16GB
+2026-12-09 15:17,adim-02,Z4 duzen yazma suresi,C bolumsuz (8 dosya); kaynak s3a://islenmis/log/ (iskelet ciktisi); snappy,3,3.315,s,Mac-M2-16GB
+2026-12-09 15:17,adim-02,Z4 duzen yazma suresi,C bolumsuz (8 dosya); kaynak s3a://islenmis/log/ (iskelet ciktisi); snappy; 3 tekrarin ortalamasi,ort,3.265,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 duzen yazma suresi,D tarih=/saat= (klasor basina 1); kaynak s3a://islenmis/log/ (iskelet ciktisi); snappy; isinma (sayilmaz),isinma,9.724,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 duzen yazma suresi,D tarih=/saat= (klasor basina 1); kaynak s3a://islenmis/log/ (iskelet ciktisi); snappy,1,11.503,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 duzen yazma suresi,D tarih=/saat= (klasor basina 1); kaynak s3a://islenmis/log/ (iskelet ciktisi); snappy,2,11.338,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 duzen yazma suresi,D tarih=/saat= (klasor basina 1); kaynak s3a://islenmis/log/ (iskelet ciktisi); snappy,3,11.431,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 duzen yazma suresi,D tarih=/saat= (klasor basina 1); kaynak s3a://islenmis/log/ (iskelet ciktisi); snappy; 3 tekrarin ortalamasi,ort,11.424,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 parquet dosya sayisi,"A iskelet (tarih=, 112 dosya); s3a://islenmis/log/",1,112,dosya,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 parquet ortalama dosya boyutu,"A iskelet (tarih=, 112 dosya); s3a://islenmis/log/",1,489892,bayt,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 parquet toplam boyut,"A iskelet (tarih=, 112 dosya); s3a://islenmis/log/",1,54867857,bayt,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 parquet dosya sayisi,"B birlesik (tarih=, gun basina 1); s3a://islenmis/deney/z4/birlesik/",1,14,dosya,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 parquet ortalama dosya boyutu,"B birlesik (tarih=, gun basina 1); s3a://islenmis/deney/z4/birlesik/",1,3281524,bayt,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 parquet toplam boyut,"B birlesik (tarih=, gun basina 1); s3a://islenmis/deney/z4/birlesik/",1,45941337,bayt,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 parquet dosya sayisi,C bolumsuz (8 dosya); s3a://islenmis/deney/z4/bolumsuz/,1,8,dosya,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 parquet ortalama dosya boyutu,C bolumsuz (8 dosya); s3a://islenmis/deney/z4/bolumsuz/,1,6363619,bayt,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 parquet toplam boyut,C bolumsuz (8 dosya); s3a://islenmis/deney/z4/bolumsuz/,1,50908954,bayt,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 parquet dosya sayisi,D tarih=/saat= (klasor basina 1); s3a://islenmis/deney/z4/tarih_saat/,1,336,dosya,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 parquet ortalama dosya boyutu,D tarih=/saat= (klasor basina 1); s3a://islenmis/deney/z4/tarih_saat/,1,179573,bayt,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 parquet toplam boyut,D tarih=/saat= (klasor basina 1); s3a://islenmis/deney/z4/tarih_saat/,1,60336606,bayt,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 sorgu suresi,"A iskelet (tarih=, 112 dosya); Q1 butun gunler: 5xx -> yol_norm sayimi; isinma (sayilmaz)",isinma,0.77,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 sorgu suresi,"A iskelet (tarih=, 112 dosya); Q1 butun gunler: 5xx -> yol_norm sayimi",1,0.418,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 sorgu suresi,"A iskelet (tarih=, 112 dosya); Q1 butun gunler: 5xx -> yol_norm sayimi",2,0.429,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 sorgu suresi,"A iskelet (tarih=, 112 dosya); Q1 butun gunler: 5xx -> yol_norm sayimi",3,0.38,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 sorgu suresi,"A iskelet (tarih=, 112 dosya); Q1 butun gunler: 5xx -> yol_norm sayimi; 3 tekrarin ortalamasi",ort,0.409,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 sorgu suresi,"B birlesik (tarih=, gun basina 1); Q1 butun gunler: 5xx -> yol_norm sayimi; isinma (sayilmaz)",isinma,0.222,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 sorgu suresi,"B birlesik (tarih=, gun basina 1); Q1 butun gunler: 5xx -> yol_norm sayimi",1,0.234,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 sorgu suresi,"B birlesik (tarih=, gun basina 1); Q1 butun gunler: 5xx -> yol_norm sayimi",2,0.231,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 sorgu suresi,"B birlesik (tarih=, gun basina 1); Q1 butun gunler: 5xx -> yol_norm sayimi",3,0.197,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 sorgu suresi,"B birlesik (tarih=, gun basina 1); Q1 butun gunler: 5xx -> yol_norm sayimi; 3 tekrarin ortalamasi",ort,0.221,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 sorgu suresi,C bolumsuz (8 dosya); Q1 butun gunler: 5xx -> yol_norm sayimi; isinma (sayilmaz),isinma,0.355,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 sorgu suresi,C bolumsuz (8 dosya); Q1 butun gunler: 5xx -> yol_norm sayimi,1,0.236,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 sorgu suresi,C bolumsuz (8 dosya); Q1 butun gunler: 5xx -> yol_norm sayimi,2,0.221,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 sorgu suresi,C bolumsuz (8 dosya); Q1 butun gunler: 5xx -> yol_norm sayimi,3,0.171,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 sorgu suresi,C bolumsuz (8 dosya); Q1 butun gunler: 5xx -> yol_norm sayimi; 3 tekrarin ortalamasi,ort,0.209,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 sorgu suresi,D tarih=/saat= (klasor basina 1); Q1 butun gunler: 5xx -> yol_norm sayimi; isinma (sayilmaz),isinma,1.012,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 sorgu suresi,D tarih=/saat= (klasor basina 1); Q1 butun gunler: 5xx -> yol_norm sayimi,1,0.919,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 sorgu suresi,D tarih=/saat= (klasor basina 1); Q1 butun gunler: 5xx -> yol_norm sayimi,2,0.837,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 sorgu suresi,D tarih=/saat= (klasor basina 1); Q1 butun gunler: 5xx -> yol_norm sayimi,3,0.808,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 sorgu suresi,D tarih=/saat= (klasor basina 1); Q1 butun gunler: 5xx -> yol_norm sayimi; 3 tekrarin ortalamasi,ort,0.854,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 sorgu suresi,"A iskelet (tarih=, 112 dosya); Q2 son 3 gun (tarih >= 2026-12-06): 5xx -> yol_norm sayimi; isinma (sayilmaz)",isinma,0.163,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 sorgu suresi,"A iskelet (tarih=, 112 dosya); Q2 son 3 gun (tarih >= 2026-12-06): 5xx -> yol_norm sayimi",1,0.166,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 sorgu suresi,"A iskelet (tarih=, 112 dosya); Q2 son 3 gun (tarih >= 2026-12-06): 5xx -> yol_norm sayimi",2,0.148,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 sorgu suresi,"A iskelet (tarih=, 112 dosya); Q2 son 3 gun (tarih >= 2026-12-06): 5xx -> yol_norm sayimi",3,0.148,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 sorgu suresi,"A iskelet (tarih=, 112 dosya); Q2 son 3 gun (tarih >= 2026-12-06): 5xx -> yol_norm sayimi; 3 tekrarin ortalamasi",ort,0.154,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 sorgu suresi,"B birlesik (tarih=, gun basina 1); Q2 son 3 gun (tarih >= 2026-12-06): 5xx -> yol_norm sayimi; isinma (sayilmaz)",isinma,0.12,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 sorgu suresi,"B birlesik (tarih=, gun basina 1); Q2 son 3 gun (tarih >= 2026-12-06): 5xx -> yol_norm sayimi",1,0.124,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 sorgu suresi,"B birlesik (tarih=, gun basina 1); Q2 son 3 gun (tarih >= 2026-12-06): 5xx -> yol_norm sayimi",2,0.117,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 sorgu suresi,"B birlesik (tarih=, gun basina 1); Q2 son 3 gun (tarih >= 2026-12-06): 5xx -> yol_norm sayimi",3,0.116,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 sorgu suresi,"B birlesik (tarih=, gun basina 1); Q2 son 3 gun (tarih >= 2026-12-06): 5xx -> yol_norm sayimi; 3 tekrarin ortalamasi",ort,0.119,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 sorgu suresi,C bolumsuz (8 dosya); Q2 son 3 gun (tarih >= 2026-12-06): 5xx -> yol_norm sayimi; isinma (sayilmaz),isinma,0.596,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 sorgu suresi,C bolumsuz (8 dosya); Q2 son 3 gun (tarih >= 2026-12-06): 5xx -> yol_norm sayimi,1,0.294,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 sorgu suresi,C bolumsuz (8 dosya); Q2 son 3 gun (tarih >= 2026-12-06): 5xx -> yol_norm sayimi,2,0.18,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 sorgu suresi,C bolumsuz (8 dosya); Q2 son 3 gun (tarih >= 2026-12-06): 5xx -> yol_norm sayimi,3,0.167,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 sorgu suresi,C bolumsuz (8 dosya); Q2 son 3 gun (tarih >= 2026-12-06): 5xx -> yol_norm sayimi; 3 tekrarin ortalamasi,ort,0.214,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 sorgu suresi,D tarih=/saat= (klasor basina 1); Q2 son 3 gun (tarih >= 2026-12-06): 5xx -> yol_norm sayimi; isinma (sayilmaz),isinma,0.392,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 sorgu suresi,D tarih=/saat= (klasor basina 1); Q2 son 3 gun (tarih >= 2026-12-06): 5xx -> yol_norm sayimi,1,0.38,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 sorgu suresi,D tarih=/saat= (klasor basina 1); Q2 son 3 gun (tarih >= 2026-12-06): 5xx -> yol_norm sayimi,2,0.403,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 sorgu suresi,D tarih=/saat= (klasor basina 1); Q2 son 3 gun (tarih >= 2026-12-06): 5xx -> yol_norm sayimi,3,0.383,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Z4 sorgu suresi,D tarih=/saat= (klasor basina 1); Q2 son 3 gun (tarih >= 2026-12-06): 5xx -> yol_norm sayimi; 3 tekrarin ortalamasi,ort,0.389,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Veri dosyasi sayisi,s3://islenmis/deney/z4/birlesik/; adim02 Z2/Z4 deney ciktisi,1,14,dosya,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Veri dosyalari toplam boyut,s3://islenmis/deney/z4/birlesik/; adim02 Z2/Z4 deney ciktisi,1,45941337,bayt,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Veri dosyasi ortalama boyut,s3://islenmis/deney/z4/birlesik/; adim02 Z2/Z4 deney ciktisi,1,3281524,bayt,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Bolum klasoru sayisi,s3://islenmis/deney/z4/birlesik/; adim02 Z2/Z4 deney ciktisi,1,14,klasor,Mac-M2-16GB
+2026-12-09 15:18,adim-02,S3 oneki listeleme suresi,s3://islenmis/deney/z4/birlesik/; 15 nesne; 1 LIST istegi; boto3 list_objects_v2; adim02 Z2/Z4 deney ciktisi; isinma (sayilmaz),isinma,0.0107,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,S3 oneki listeleme suresi,s3://islenmis/deney/z4/birlesik/; 15 nesne; 1 LIST istegi; boto3 list_objects_v2; adim02 Z2/Z4 deney ciktisi,1,0.0129,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,S3 oneki listeleme suresi,s3://islenmis/deney/z4/birlesik/; 15 nesne; 1 LIST istegi; boto3 list_objects_v2; adim02 Z2/Z4 deney ciktisi,2,0.0123,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,S3 oneki listeleme suresi,s3://islenmis/deney/z4/birlesik/; 15 nesne; 1 LIST istegi; boto3 list_objects_v2; adim02 Z2/Z4 deney ciktisi,3,0.0125,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,S3 oneki listeleme suresi,s3://islenmis/deney/z4/birlesik/; 15 nesne; 1 LIST istegi; boto3 list_objects_v2; adim02 Z2/Z4 deney ciktisi; 3 tekrarin ortalamasi,ort,0.0126,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Veri dosyasi sayisi,s3://islenmis/deney/z4/bolumsuz/; adim02 Z2/Z4 deney ciktisi,1,8,dosya,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Veri dosyalari toplam boyut,s3://islenmis/deney/z4/bolumsuz/; adim02 Z2/Z4 deney ciktisi,1,50908954,bayt,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Veri dosyasi ortalama boyut,s3://islenmis/deney/z4/bolumsuz/; adim02 Z2/Z4 deney ciktisi,1,6363619,bayt,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Bolum klasoru sayisi,s3://islenmis/deney/z4/bolumsuz/; adim02 Z2/Z4 deney ciktisi,1,1,klasor,Mac-M2-16GB
+2026-12-09 15:18,adim-02,S3 oneki listeleme suresi,s3://islenmis/deney/z4/bolumsuz/; 9 nesne; 1 LIST istegi; boto3 list_objects_v2; adim02 Z2/Z4 deney ciktisi; isinma (sayilmaz),isinma,0.0069,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,S3 oneki listeleme suresi,s3://islenmis/deney/z4/bolumsuz/; 9 nesne; 1 LIST istegi; boto3 list_objects_v2; adim02 Z2/Z4 deney ciktisi,1,0.0063,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,S3 oneki listeleme suresi,s3://islenmis/deney/z4/bolumsuz/; 9 nesne; 1 LIST istegi; boto3 list_objects_v2; adim02 Z2/Z4 deney ciktisi,2,0.0053,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,S3 oneki listeleme suresi,s3://islenmis/deney/z4/bolumsuz/; 9 nesne; 1 LIST istegi; boto3 list_objects_v2; adim02 Z2/Z4 deney ciktisi,3,0.0085,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,S3 oneki listeleme suresi,s3://islenmis/deney/z4/bolumsuz/; 9 nesne; 1 LIST istegi; boto3 list_objects_v2; adim02 Z2/Z4 deney ciktisi; 3 tekrarin ortalamasi,ort,0.0067,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Veri dosyasi sayisi,s3://islenmis/deney/z4/tarih_saat/; adim02 Z2/Z4 deney ciktisi,1,336,dosya,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Veri dosyalari toplam boyut,s3://islenmis/deney/z4/tarih_saat/; adim02 Z2/Z4 deney ciktisi,1,60336606,bayt,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Veri dosyasi ortalama boyut,s3://islenmis/deney/z4/tarih_saat/; adim02 Z2/Z4 deney ciktisi,1,179573,bayt,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Bolum klasoru sayisi,s3://islenmis/deney/z4/tarih_saat/; adim02 Z2/Z4 deney ciktisi,1,336,klasor,Mac-M2-16GB
+2026-12-09 15:18,adim-02,S3 oneki listeleme suresi,s3://islenmis/deney/z4/tarih_saat/; 337 nesne; 1 LIST istegi; boto3 list_objects_v2; adim02 Z2/Z4 deney ciktisi; isinma (sayilmaz),isinma,0.2639,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,S3 oneki listeleme suresi,s3://islenmis/deney/z4/tarih_saat/; 337 nesne; 1 LIST istegi; boto3 list_objects_v2; adim02 Z2/Z4 deney ciktisi,1,0.2692,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,S3 oneki listeleme suresi,s3://islenmis/deney/z4/tarih_saat/; 337 nesne; 1 LIST istegi; boto3 list_objects_v2; adim02 Z2/Z4 deney ciktisi,2,0.2671,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,S3 oneki listeleme suresi,s3://islenmis/deney/z4/tarih_saat/; 337 nesne; 1 LIST istegi; boto3 list_objects_v2; adim02 Z2/Z4 deney ciktisi,3,0.2585,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,S3 oneki listeleme suresi,s3://islenmis/deney/z4/tarih_saat/; 337 nesne; 1 LIST istegi; boto3 list_objects_v2; adim02 Z2/Z4 deney ciktisi; 3 tekrarin ortalamasi,ort,0.2649,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Veri dosyasi sayisi,s3://islenmis/deney/z2/snappy/; adim02 Z2/Z4 deney ciktisi,1,14,dosya,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Veri dosyalari toplam boyut,s3://islenmis/deney/z2/snappy/; adim02 Z2/Z4 deney ciktisi,1,48852647,bayt,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Veri dosyasi ortalama boyut,s3://islenmis/deney/z2/snappy/; adim02 Z2/Z4 deney ciktisi,1,3489475,bayt,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Bolum klasoru sayisi,s3://islenmis/deney/z2/snappy/; adim02 Z2/Z4 deney ciktisi,1,14,klasor,Mac-M2-16GB
+2026-12-09 15:18,adim-02,S3 oneki listeleme suresi,s3://islenmis/deney/z2/snappy/; 15 nesne; 1 LIST istegi; boto3 list_objects_v2; adim02 Z2/Z4 deney ciktisi; isinma (sayilmaz),isinma,0.0021,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,S3 oneki listeleme suresi,s3://islenmis/deney/z2/snappy/; 15 nesne; 1 LIST istegi; boto3 list_objects_v2; adim02 Z2/Z4 deney ciktisi,1,0.0021,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,S3 oneki listeleme suresi,s3://islenmis/deney/z2/snappy/; 15 nesne; 1 LIST istegi; boto3 list_objects_v2; adim02 Z2/Z4 deney ciktisi,2,0.0021,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,S3 oneki listeleme suresi,s3://islenmis/deney/z2/snappy/; 15 nesne; 1 LIST istegi; boto3 list_objects_v2; adim02 Z2/Z4 deney ciktisi,3,0.002,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,S3 oneki listeleme suresi,s3://islenmis/deney/z2/snappy/; 15 nesne; 1 LIST istegi; boto3 list_objects_v2; adim02 Z2/Z4 deney ciktisi; 3 tekrarin ortalamasi,ort,0.0021,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Veri dosyasi sayisi,s3://islenmis/deney/z2/zstd/; adim02 Z2/Z4 deney ciktisi,1,14,dosya,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Veri dosyalari toplam boyut,s3://islenmis/deney/z2/zstd/; adim02 Z2/Z4 deney ciktisi,1,40683645,bayt,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Veri dosyasi ortalama boyut,s3://islenmis/deney/z2/zstd/; adim02 Z2/Z4 deney ciktisi,1,2905975,bayt,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Bolum klasoru sayisi,s3://islenmis/deney/z2/zstd/; adim02 Z2/Z4 deney ciktisi,1,14,klasor,Mac-M2-16GB
+2026-12-09 15:18,adim-02,S3 oneki listeleme suresi,s3://islenmis/deney/z2/zstd/; 15 nesne; 1 LIST istegi; boto3 list_objects_v2; adim02 Z2/Z4 deney ciktisi; isinma (sayilmaz),isinma,0.0021,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,S3 oneki listeleme suresi,s3://islenmis/deney/z2/zstd/; 15 nesne; 1 LIST istegi; boto3 list_objects_v2; adim02 Z2/Z4 deney ciktisi,1,0.0023,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,S3 oneki listeleme suresi,s3://islenmis/deney/z2/zstd/; 15 nesne; 1 LIST istegi; boto3 list_objects_v2; adim02 Z2/Z4 deney ciktisi,2,0.0024,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,S3 oneki listeleme suresi,s3://islenmis/deney/z2/zstd/; 15 nesne; 1 LIST istegi; boto3 list_objects_v2; adim02 Z2/Z4 deney ciktisi,3,0.0022,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,S3 oneki listeleme suresi,s3://islenmis/deney/z2/zstd/; 15 nesne; 1 LIST istegi; boto3 list_objects_v2; adim02 Z2/Z4 deney ciktisi; 3 tekrarin ortalamasi,ort,0.0023,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Veri dosyasi sayisi,s3://islenmis/deney/z2/gzip/; adim02 Z2/Z4 deney ciktisi,1,14,dosya,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Veri dosyalari toplam boyut,s3://islenmis/deney/z2/gzip/; adim02 Z2/Z4 deney ciktisi,1,40908672,bayt,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Veri dosyasi ortalama boyut,s3://islenmis/deney/z2/gzip/; adim02 Z2/Z4 deney ciktisi,1,2922048,bayt,Mac-M2-16GB
+2026-12-09 15:18,adim-02,Bolum klasoru sayisi,s3://islenmis/deney/z2/gzip/; adim02 Z2/Z4 deney ciktisi,1,14,klasor,Mac-M2-16GB
+2026-12-09 15:18,adim-02,S3 oneki listeleme suresi,s3://islenmis/deney/z2/gzip/; 15 nesne; 1 LIST istegi; boto3 list_objects_v2; adim02 Z2/Z4 deney ciktisi; isinma (sayilmaz),isinma,0.0023,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,S3 oneki listeleme suresi,s3://islenmis/deney/z2/gzip/; 15 nesne; 1 LIST istegi; boto3 list_objects_v2; adim02 Z2/Z4 deney ciktisi,1,0.0021,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,S3 oneki listeleme suresi,s3://islenmis/deney/z2/gzip/; 15 nesne; 1 LIST istegi; boto3 list_objects_v2; adim02 Z2/Z4 deney ciktisi,2,0.002,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,S3 oneki listeleme suresi,s3://islenmis/deney/z2/gzip/; 15 nesne; 1 LIST istegi; boto3 list_objects_v2; adim02 Z2/Z4 deney ciktisi,3,0.0021,s,Mac-M2-16GB
+2026-12-09 15:18,adim-02,S3 oneki listeleme suresi,s3://islenmis/deney/z2/gzip/; 15 nesne; 1 LIST istegi; boto3 list_objects_v2; adim02 Z2/Z4 deney ciktisi; 3 tekrarin ortalamasi,ort,0.0021,s,Mac-M2-16GB
+2026-12-09 15:19,adim-02,Z3 [ip] farkli anahtar,"s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum; pmod(hash,8)",1,2001,anahtar,Mac-M2-16GB
+2026-12-09 15:19,adim-02,Z3 [ip] en buyuk anahtar payi,"s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum; pmod(hash,8); en buyuk: 10.100.56.112",1,27.814,%,Mac-M2-16GB
+2026-12-09 15:19,adim-02,Z3 [ip] en dolu bolum / ortalama,"s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum; pmod(hash,8)",1,2.522,oran,Mac-M2-16GB
+2026-12-09 15:19,adim-02,Z3 [ip] en bos bolum / ortalama,"s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum; pmod(hash,8)",1,0.501,oran,Mac-M2-16GB
+2026-12-09 15:19,adim-02,Z3 [yol] farkli anahtar,"s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum; pmod(hash,8)",1,1012,anahtar,Mac-M2-16GB
+2026-12-09 15:19,adim-02,Z3 [yol] en buyuk anahtar payi,"s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum; pmod(hash,8); en buyuk: /",1,5.151,%,Mac-M2-16GB
+2026-12-09 15:19,adim-02,Z3 [yol] en dolu bolum / ortalama,"s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum; pmod(hash,8)",1,1.66,oran,Mac-M2-16GB
+2026-12-09 15:19,adim-02,Z3 [yol] en bos bolum / ortalama,"s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum; pmod(hash,8)",1,0.468,oran,Mac-M2-16GB
+2026-12-09 15:19,adim-02,Z3 [yol_norm] farkli anahtar,"s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum; pmod(hash,8)",1,14,anahtar,Mac-M2-16GB
+2026-12-09 15:19,adim-02,Z3 [yol_norm] en buyuk anahtar payi,"s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum; pmod(hash,8); en buyuk: /urun/{id}",1,38.461,%,Mac-M2-16GB
+2026-12-09 15:19,adim-02,Z3 [yol_norm] en dolu bolum / ortalama,"s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum; pmod(hash,8)",1,3.897,oran,Mac-M2-16GB
+2026-12-09 15:19,adim-02,Z3 [yol_norm] en bos bolum / ortalama,"s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum; pmod(hash,8)",1,0.0,oran,Mac-M2-16GB
+2026-12-09 15:19,adim-02,Z3 [tarih] farkli anahtar,"s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum; pmod(hash,8)",1,14,anahtar,Mac-M2-16GB
+2026-12-09 15:19,adim-02,Z3 [tarih] en buyuk anahtar payi,"s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum; pmod(hash,8); en buyuk: 2026-12-08",1,7.143,%,Mac-M2-16GB
+2026-12-09 15:19,adim-02,Z3 [tarih] en dolu bolum / ortalama,"s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum; pmod(hash,8)",1,2.286,oran,Mac-M2-16GB
+2026-12-09 15:19,adim-02,Z3 [tarih] en bos bolum / ortalama,"s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum; pmod(hash,8)",1,0.0,oran,Mac-M2-16GB
+2026-12-09 15:19,adim-02,Z3 [ip+yol_norm] farkli anahtar,"s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum; pmod(hash,8)",1,25654,anahtar,Mac-M2-16GB
+2026-12-09 15:19,adim-02,Z3 [ip+yol_norm] en buyuk anahtar payi,"s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum; pmod(hash,8); en buyuk: 10.100.56.112+/urun/{id}",1,10.697,%,Mac-M2-16GB
+2026-12-09 15:19,adim-02,Z3 [ip+yol_norm] en dolu bolum / ortalama,"s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum; pmod(hash,8)",1,1.46,oran,Mac-M2-16GB
+2026-12-09 15:19,adim-02,Z3 [ip+yol_norm] en bos bolum / ortalama,"s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum; pmod(hash,8)",1,0.67,oran,Mac-M2-16GB
+2026-12-09 15:19,adim-02,Z3 tuzlama once: ip: en dolu bolum / ortalama,"s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum; pmod(hash,8); sicak IP esigi pay>1/16 (3 IP)",1,2.522,oran,Mac-M2-16GB
+2026-12-09 15:19,adim-02,Z3 tuzlama once: ip: en bos bolum / ortalama,"s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum; pmod(hash,8)",1,0.501,oran,Mac-M2-16GB
+2026-12-09 15:19,adim-02,"Z3 tuzlama sonra (a): butun IP'ler tuzlu (ip, tuz 0-7): en dolu bolum / ortalama","s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum; pmod(hash,8); sicak IP esigi pay>1/16 (3 IP)",1,1.365,oran,Mac-M2-16GB
+2026-12-09 15:19,adim-02,"Z3 tuzlama sonra (a): butun IP'ler tuzlu (ip, tuz 0-7): en bos bolum / ortalama","s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum; pmod(hash,8)",1,0.702,oran,Mac-M2-16GB
+2026-12-09 15:19,adim-02,Z3 tuzlama sonra (b): yalniz sicak IP'ler tuzlu: en dolu bolum / ortalama,"s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum; pmod(hash,8); sicak IP esigi pay>1/16 (3 IP)",1,1.254,oran,Mac-M2-16GB
+2026-12-09 15:19,adim-02,Z3 tuzlama sonra (b): yalniz sicak IP'ler tuzlu: en bos bolum / ortalama,"s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum; pmod(hash,8)",1,0.657,oran,Mac-M2-16GB
+2026-12-09 15:20,adim-02,Z3 tekrar ayiklama sonrasi satir (dropDuplicates butun alanlar),"s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum; pmod(hash,8)",1,2994058,satir,Mac-M2-16GB
+2026-12-09 15:20,adim-02,Z3 tekrar ayiklamada atilan satir,"s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum; pmod(hash,8)",1,5942,satir,Mac-M2-16GB
+2026-12-09 15:20,adim-02,Z3 tekrar etkisi [gunun saati (TR) istek sayisi] en buyuk mutlak fark,"s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum; pmod(hash,8); grup (19,)",1,480,olay,Mac-M2-16GB
+2026-12-09 15:20,adim-02,Z3 tekrar etkisi [gunun saati (TR) istek sayisi] en buyuk goreli fark,"s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum; pmod(hash,8); grup (4,)",1,0.226,%,Mac-M2-16GB
+2026-12-09 15:20,adim-02,Z3 tekrar etkisi [gunun saati (TR) istek sayisi] ilk 10 sirasi degisti mi,"s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum; pmod(hash,8)",1,0,1=evet,Mac-M2-16GB
+2026-12-09 15:20,adim-02,"Z3 tekrar etkisi [saatlik istek sayisi (tarih+saat, 336 kova)] en buyuk mutlak fark","s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum; pmod(hash,8); grup (datetime.date(2026, 11, 25), 18)",1,43,olay,Mac-M2-16GB
+2026-12-09 15:20,adim-02,"Z3 tekrar etkisi [saatlik istek sayisi (tarih+saat, 336 kova)] en buyuk goreli fark","s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum; pmod(hash,8); grup (datetime.date(2026, 12, 7), 3)",1,0.5098,%,Mac-M2-16GB
+2026-12-09 15:20,adim-02,"Z3 tekrar etkisi [saatlik istek sayisi (tarih+saat, 336 kova)] ilk 10 sirasi degisti mi","s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum; pmod(hash,8)",1,1,1=evet,Mac-M2-16GB
+2026-12-09 15:20,adim-02,Z3 tekrar etkisi [yol_norm basina 5xx] en buyuk mutlak fark,"s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum; pmod(hash,8); grup ('/urun/{id}',)",1,147,olay,Mac-M2-16GB
+2026-12-09 15:20,adim-02,Z3 tekrar etkisi [yol_norm basina 5xx] en buyuk goreli fark,"s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum; pmod(hash,8); grup ('/yardim',)",1,0.289,%,Mac-M2-16GB
+2026-12-09 15:20,adim-02,Z3 tekrar etkisi [yol_norm basina 5xx] ilk 10 sirasi degisti mi,"s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum; pmod(hash,8)",1,1,1=evet,Mac-M2-16GB
+2026-12-09 15:20,adim-02,Z3 tekrar etkisi [yol_norm basina 4xx+5xx] en buyuk mutlak fark,"s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum; pmod(hash,8); grup ('/urun/{id}',)",1,282,olay,Mac-M2-16GB
+2026-12-09 15:20,adim-02,Z3 tekrar etkisi [yol_norm basina 4xx+5xx] en buyuk goreli fark,"s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum; pmod(hash,8); grup ('/urunler',)",1,0.2443,%,Mac-M2-16GB
+2026-12-09 15:20,adim-02,Z3 tekrar etkisi [yol_norm basina 4xx+5xx] ilk 10 sirasi degisti mi,"s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum; pmod(hash,8)",1,1,1=evet,Mac-M2-16GB
+2026-12-09 15:20,adim-02,Z3 genel 5xx orani tekrar ayiklamadan once,"s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum; pmod(hash,8)",1,6.6921,%,Mac-M2-16GB
+2026-12-09 15:20,adim-02,Z3 genel 5xx orani tekrar ayiklamadan sonra,"s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum; pmod(hash,8)",1,6.6909,%,Mac-M2-16GB
+2026-12-09 15:20,adim-02,Iskelet adim 6 pay hesabi (son 3 gun en sik IP / butun tablo),s3a://tablolar/log (iskelet Delta),1,5.97,%,Mac-M2-16GB
+2026-12-09 15:20,adim-02,Ayni filtreyle dogru pay (son 3 gun en sik IP / son 3 gun),s3a://tablolar/log (iskelet Delta),1,27.87,%,Mac-M2-16GB
+2026-12-09 15:21,adim-02,Z3 tuzlu iki asamali IP sayimi dogrudan sayimla ayni mi (null-guvenli join),"s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum",1,1,1=evet,Mac-M2-16GB
+2026-12-09 15:21,adim-02,Z3 tuzlama (c) sicak IP'ler bolum=(hash(ip)+tuz) mod 8: en dolu bolum / ortalama,"s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum; sicak IP pay>1/16 (3 IP)",1,1.231,oran,Mac-M2-16GB
+2026-12-09 15:21,adim-02,Z3 tuzlama (c) sicak IP'ler bolum=(hash(ip)+tuz) mod 8: en bos bolum / ortalama,"s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum",1,0.627,oran,Mac-M2-16GB
+2026-12-09 15:21,adim-02,"Z3 tuzlama (d) sicak IP'ler (ip,tuz 0-63) hash: en dolu bolum / ortalama","s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum; sicak IP pay>1/16 (3 IP)",1,1.328,oran,Mac-M2-16GB
+2026-12-09 15:21,adim-02,"Z3 tuzlama (d) sicak IP'ler (ip,tuz 0-63) hash: en bos bolum / ortalama","s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum",1,0.701,oran,Mac-M2-16GB
+2026-12-09 15:21,adim-02,Z3 tekrar ayiklama sonrasi yeri degisen yol_norm (5xx siralamasi),"s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum",1,3,yol,Mac-M2-16GB
+2026-12-09 15:21,adim-02,Z3 tekrar ayiklama sonrasi yeri degisen yol_norm (4xx+5xx siralamasi),"s3a://islenmis/deney/z2/snappy/ (ham, temizlenmemis, 3000000 satir); 8 bolum",1,2,yol,Mac-M2-16GB
+2026-12-09 15:30,adim-02,Toplu veride farkli yontem degeri (null haric),"s3://islenmis/deney/z2/snappy/ (ham, 3000000 satir); DuckDB count(DISTINCT), null haric",1,2,deger,Mac-M2-16GB
+2026-12-09 15:30,adim-02,Toplu veride farkli ajan degeri (null haric),"s3://islenmis/deney/z2/snappy/ (ham, 3000000 satir); DuckDB count(DISTINCT), null haric",1,6,deger,Mac-M2-16GB
+2026-12-09 15:30,adim-02,Toplu veride farkli yol degeri (null haric),"s3://islenmis/deney/z2/snappy/ (ham, 3000000 satir); DuckDB count(DISTINCT), null haric",1,1011,deger,Mac-M2-16GB
+2026-12-09 15:30,adim-02,Toplu veride farkli durum degeri (null haric),"s3://islenmis/deney/z2/snappy/ (ham, 3000000 satir); DuckDB count(DISTINCT), null haric",1,6,deger,Mac-M2-16GB
+2026-12-09 15:30,adim-02,Toplu veride farkli ip degeri (null haric),"s3://islenmis/deney/z2/snappy/ (ham, 3000000 satir); DuckDB count(DISTINCT), null haric",1,2000,deger,Mac-M2-16GB

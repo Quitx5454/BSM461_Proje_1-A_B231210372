@@ -1,0 +1,41 @@
+1) tuzlu iki aşamalı IP sayımı = doğrudan sayım (null-güvenli join)? EVET · IP grubu 2,001 (null dahil)
+
+2) sıcak IP (pay > %6,25): ['10.59.12.90', '10.100.56.112', '10.155.203.14']
+   once: ip                                       [218514, 284403, 264260, 945579, 263536, 187823, 546216, 289669] · en dolu÷ort 2.522 · en boş÷ort 0.501
+   (a) butun IP'ler (ip,tuz 0-7) hash             [388326, 263247, 270223, 446055, 385530, 378955, 511874, 355790] · en dolu÷ort 1.365 · en boş÷ort 0.702
+   (b) sicak IP'ler (ip,tuz 0-7) hash             [440694, 246469, 325849, 468177, 361658, 470157, 409021, 277975] · en dolu÷ort 1.254 · en boş÷ort 0.657
+   (c) sicak IP'ler bolum=(hash(ip)+tuz) mod 8    [389712, 456515, 234952, 282771, 435546, 359801, 378923, 461780] · en dolu÷ort 1.231 · en boş÷ort 0.627
+   (d) sicak IP'ler (ip,tuz 0-63) hash            [337319, 381421, 349099, 436071, 402134, 498128, 332781, 263047] · en dolu÷ort 1.328 · en boş÷ort 0.701
+   (a/b) 10.59.12.90 alt anahtarlarının bölümü: tuz0→b5, tuz1→b3, tuz2→b7, tuz3→b6, tuz4→b4, tuz5→b7, tuz6→b5, tuz7→b6 · farklı bölüm: 5/8
+
+3) yol_norm başına 5xx sıralaması (önce → sonra)
+    1. /urun/{id}          77,345  →   1.  77,198  (−147)
+    2. /hesabim            10,401  →   2.  10,376  (−25)
+    3. /static/app.js      10,387  →   3.  10,361  (−26)
+    4. /yardim             10,380  →   4.  10,350  (−30)
+    5. /                   10,297  →   7.  10,274  (−23)   ← sıra değişti
+    6. /api/arama          10,297  →   5.  10,276  (−21)   ← sıra değişti
+    7. /odeme              10,291  →   6.  10,275  (−16)   ← sıra değişti
+    8. /giris              10,277  →   8.  10,252  (−25)
+    9. /api/stok/{id}      10,258  →   9.  10,239  (−19)
+   10. /urunler            10,217  →  10.  10,190  (−27)
+   11. /kampanya           10,209  →  11.  10,182  (−27)
+   12. /sepet              10,163  →  12.  10,137  (−26)
+   13. /static/logo.png    10,120  →  13.  10,099  (−21)
+   14. None                    58  →  14.      58  (−0)
+
+3) yol_norm başına 4xx+5xx sıralaması (önce → sonra)
+    1. /urun/{id}         144,149  →   1. 143,867  (−282)
+    2. /static/app.js      19,328  →   2.  19,281  (−47)
+    3. /odeme              19,310  →   3.  19,280  (−30)
+    4. /hesabim            19,275  →   4.  19,232  (−43)
+    5. /                   19,248  →   6.  19,204  (−44)   ← sıra değişti
+    6. /api/stok/{id}      19,240  →   5.  19,207  (−33)   ← sıra değişti
+    7. /urunler            19,239  →   7.  19,192  (−47)
+    8. /kampanya           19,221  →   8.  19,180  (−41)
+    9. /api/arama          19,208  →   9.  19,167  (−41)
+   10. /sepet              19,169  →  10.  19,126  (−43)
+   11. /yardim             19,149  →  11.  19,105  (−44)
+   12. /giris              19,140  →  12.  19,096  (−44)
+   13. /static/logo.png    18,862  →  13.  18,826  (−36)
+   14. None                    93  →  14.      93  (−0)
