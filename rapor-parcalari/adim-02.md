@@ -7,7 +7,7 @@ Kapsam: Z0 taslak, Z1'in kalanı, Z2, Z3, Z4, Z10 kirli veri sayımı.
 
 ## Yapılanlar
 
-0. **Hazırlık.** `kanit/olcumler.csv` dosyasına `makine` sütunu eklendi; mevcut 38 satır `Mac-M2-16GB` ile dolduruldu. CLAUDE.md'ye yeni 10. kural (rapor yalnızca dosyaya, terminale en fazla 8 satır) ve üyelerin onayladığı üç karar eklendi. Kullanıcının koyduğu `kanit/ortam.png` dosyası (`dogrula.sh --tam` ekran görüntüsü, ❌ yok) Adım 1'in eksiğini kapattı. Bunlar `dce311a` ile commit edildi. `yonerge/` altında ders slaytı yok, yalnızca `Proje-Odevi.pdf` var. Yönergede de H1 eşik tablosu ve Tuzak Köşesi tabloları yok. Bu yüzden H1 eşikleri genel kabul gören değerlerle yazıldı ve **"ders slaytıyla karşılaştırılacak"** diye işaretlendi.
+0. **Hazırlık.** `kanit/olcumler.csv` dosyasına `makine` sütunu eklendi; mevcut 38 satır `Mac-M2-16GB` ile dolduruldu. CLAUDE.md'ye yeni 10. kural (rapor yalnızca dosyaya, terminale en fazla 8 satır) ve üyelerin onayladığı üç karar eklendi. Kullanıcının koyduğu `kanit/ortam.png` dosyası (`dogrula.sh --tam` ekran görüntüsü, ❌ yok) Adım 1'in eksiğini kapattı. Bunlar `e43704d` ile commit edildi. `yonerge/` altında ders slaytı yok, yalnızca `Proje-Odevi.pdf` var. Yönergede de H1 eşik tablosu ve Tuzak Köşesi tabloları yok. Bu yüzden H1 eşikleri genel kabul gören değerlerle yazıldı ve **"ders slaytıyla karşılaştırılacak"** diye işaretlendi.
 1. **Z0 taslak** `rapor-parcalari/mimari.md` dosyasına yazıldı: mermaid ve metin şema, bileşen-sürüm tablosu, garanti tablosu (bilinen hücreler dolu, kalanlar "?"), kitin sadeleştirmeleri. Sürümler canlı sistemden okundu.
 2. **Toplu veri üretildi ve iskelet çalıştırıldı.** Üretici 14 günlük JSONL'yi S3'e yazdı. `is/toplu_is.py` olduğu gibi bir kez çalıştı; çıktısı `kanit/adim02-toplu-is-iskelet.txt` dosyasında.
 3. **Z2:** JSON ile üç kodekli Parquet karşılaştırıldı (boyut, yazma süresi, aynı sorgunun süresi). Kodek okuma süresi ayrıca sıra döndürülerek ölçüldü. Kodek kararı Üye A'ya soruldu: **zstd**.
@@ -245,7 +245,7 @@ Doğrusal kaba ölçekleme (ölçüm değil, ölçümden türetilmiş tahmin): Z
 
 ```bash
 # Hazırlık
-python3 (csv) → kanit/olcumler.csv'ye makine sütunu;  git commit dce311a
+python3 (csv) → kanit/olcumler.csv'ye makine sütunu;  git commit e43704d
 pip3 install --target <geçici>/pylib pypdf   # yönerge metnini okumak için (depoya girmez)
 docker compose exec -T araclar python - (boto3: kovaları listele)        # ham/log boştu
 # Toplu veri ve iskelet

@@ -1,0 +1,14 @@
+ÖNCE (güncel sürüm): tarih=2026-12-08 dosya 9 · satır 427,540 || bütün tablo dosya 22 · satır 3,206,125
+OPTIMIZE: numFilesRemoved=9 numFilesAdded=1 numBatches=1 filesRemoved.totalSize=7,066,158 B filesAdded.totalSize=6,083,418 B
+SONRA (güncel sürüm): tarih=2026-12-08 dosya 1 · satır 427,540 || bütün tablo dosya 14 · satır 3,206,125
+satır sayısı değişmedi mi: bölüm EVET · tablo EVET
+
+DESCRIBE HISTORY delta.`s3a://tablolar/log_olay`
+  v0 2026-12-09 12:56:14 WRITE    mode=Overwrite numFiles=14 numOutputRows=2992373
+  v1 2026-12-09 13:04:10 WRITE    mode=Append numFiles=8 numOutputRows=213752
+  v2 2026-12-09 13:20:01 OPTIMIZE numRemovedFiles=9 numAddedFiles=1 predicate=["('tarih = 2026-12-08)"]
+
+zaman yolculuğu (OPTIMIZE eski sürümleri bozmaz):
+  versionAsOf 0: tarih=2026-12-08 dosya 1 · satır 213,788 || bütün tablo dosya 14 · satır 2,992,373
+  versionAsOf 1: tarih=2026-12-08 dosya 9 · satır 427,540 || bütün tablo dosya 22 · satır 3,206,125
+  versionAsOf 2: tarih=2026-12-08 dosya 1 · satır 427,540 || bütün tablo dosya 14 · satır 3,206,125

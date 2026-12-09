@@ -2,7 +2,7 @@
 
 ## Proje bilgileri
 - GRUP_KODU: `B231210372` (dosyalarda ve üretici komutlarında kullanılabilir)
-- Şube: 1-A. Depo ve dosya adlarında şube yazımı teslimden önce kesinleşecek; o zamana kadar depo ya da dosya adında şube kullanılmaz.
+- Şube: **1-A** (yazımı kesinleşti). Depo: **`BSM461_Proje_1-A_B231210372`** (GitHub, açık). Teslim PDF'leri: `BSM461_Proje_1-A_B231210372.pdf` ve `BSM461_Proje_1-A_B231210372_sunum.pdf`. Depodaki öteki dosya adlarında şube kullanılmaz.
 - Üyeler: üç kişi. Ad ve numaralar en sona kadar yazılmaz; her yerde **Üye A, Üye B, Üye C** kullanılır. İsimler en sonda kapak ve katkı beyanına eklenecek.
 - Son teslim: **11 Aralık 2026 Cuma 23.59**. Rapor ve sunum PDF SABIS'e, kod ve kanıtlar açık GitHub deposuna, `teslim` etiketiyle.
 - Yönerge: `yonerge/Proje-Odevi.pdf` (27 sayfa; depoya girmez, `.gitignore`'da).
@@ -35,6 +35,11 @@
 13. **Saat dilimi** (Üye B): T1'deki "günün saati" Europe/Istanbul (UTC+3) saatiyle sayılır; `tarih=` bölümü ham klasörler gibi UTC kalır.
 14. **Z7 ikinci yazma** (Üye B): üretici `--toplu 214285 --gun 1 --ekle`. `--gun 1` yeni bir gün değil, `tarih=2026-12-08`'e ikinci bir dosya ekler ("geç gelen ek parti"). Yalnızca yeni dosya işlenip Delta'ya append edilir; T1/T2 sürüm 0 (14 gün, 3.000.000 satır) üzerindendir. Bundan sonra `s3://ham/log/` 3.214.285 satır içerir.
 15. **Broadcast join açık, varsayılan eşik (10 MB)** (Üye B, Z5). T2 zinciri ortalama 4,271 s (açık) ↔ 4,694 s (kapalı); shuffle Exchange 3 ↔ 5; sonuç aynı. Ölçüm: `kanit/adim03-broadcast-olcum.txt`.
+16. **Küçük dosya birleştirme: Delta OPTIMIZE** (Üye C). Z7 ek partisinin `tarih=2026-12-08`'e yazdığı 8 küçük dosya OPTIMIZE ile birleştirildi (9 → 1 dosya, `log_olay` v2). `VACUUM` çalıştırılmaz; eski sürümler okunabilir kalır.
+
+### Devir (Adım 3 sonu)
+- Kalan adımlar (yönerge Adım 9, 11–18) başka bir üyenin bilgisayarında yapılacak. Devam raporu: `DEVAM.md`. Sıfırdan kurulum: `README.md` (kitin README'si `kit-README.md`).
+- `AGENTS.md` bu dosyanın birebir kopyasıdır (başka yapay zekâ araçları için). Kurallar değişirse ikisi birlikte güncellenir.
 
 ## İş bölümü
 - **Üye A:** Z2, Z3, Z10 ve tepe yük kırılma deneyi
@@ -43,7 +48,7 @@
 - **Ortak:** Z0, Z11'in derlenmesi, Z12, rapor, sunum
 
 ## Kalıcı kurallar (her adımda uyulur)
-1. Ölçülmeyen hiçbir sayı yazılmaz. Her ölçüm `kanit/olcumler.csv` dosyasına eklenir: tarih, adım, ne ölçüldü, koşul, tekrar no, değer, birim, makine. Bu bilgisayar için makine değeri `Mac-M2-16GB`; başka üyenin bilgisayarında alınan ölçümde o makinenin adı yazılır. Başarısız deney de olduğu gibi raporlanır.
+1. Ölçülmeyen hiçbir sayı yazılmaz. Her ölçüm `kanit/olcumler.csv` dosyasına eklenir: tarih, adım, ne ölçüldü, koşul, tekrar no, değer, birim, makine. Bu bilgisayar için makine değeri `Mac-M2-16GB`; başka üyenin bilgisayarında alınan ölçümde o makinenin adı yazılır (kapsayıcıda `docker compose exec -e MAKINE=<ad> …`; `analiz/olcum.py` okur). Farklı makinelerin süreleri birbiriyle karşılaştırılmaz. Başarısız deney de olduğu gibi raporlanır.
 2. Veri desenleri `uretici.py` kodundan çıkarılmaz, veriye sorgu atılarak bulunur. Koda yalnızca parametreleri anlamak için bakılabilir.
 3. Her üretici komutunda `--grup B231210372` kullanılır.
 4. `docker-compose.yml` içindeki JVM ayarları (`JAVA_TOOL_OPTIONS`, `ES_JAVA_OPTS`, `CLI_JAVA_OPTS`, `KAFKA_HEAP_OPTS`) silinmez. Bu dosyada değişiklik gerekirse önce sorulur.

@@ -313,6 +313,19 @@ güncel (sürüm belirtmeden): 3.206.125
 
 `versionAsOf 0` ile T1 ve T2'nin üzerinde hesaplandığı tablo, ek parti geldikten sonra da birebir okunabiliyor. Raporun sayıları bu yüzden yeniden üretilebilir.
 
+#### 8c. Küçük dosyaların birleştirilmesi — OPTIMIZE (Üye C onayı, karar 16; `is/adim03_optimize.py`, `kanit/adim03-optimize.txt`)
+
+Ek parti `tarih=2026-12-08` bölümüne 8 küçük dosya yazmıştı (Sorunlar 2). Bölüm Delta `OPTIMIZE ... WHERE tarih = '2026-12-08'` ile birleştirildi:
+
+| | `tarih=2026-12-08` dosya | Bölüm satırı | Bütün tablo dosya | Bütün tablo satırı |
+|---|---|---|---|---|
+| Önce (v1) | 9 (7.066.158 B) | 427.540 | 22 | 3.206.125 |
+| Sonra (**v2**, `OPTIMIZE`) | **1** (6.083.418 B) | 427.540 | 14 | 3.206.125 |
+
+- `numFilesRemoved=9`, `numFilesAdded=1`; satır sayısı değişmedi, boyut %13,9 küçüldü.
+- OPTIMIZE yeni bir sürüm yazar ve eski dosyaları silmez (`VACUUM` çalıştırılmadı). `versionAsOf 0` (2.992.373 satır), `1` (9 dosya) ve `2` (1 dosya) üçü de okunabiliyor.
+- Karar 6'daki "gün başına tek dosya" düzeni yeniden sağlandı.
+
 ### 9. Z5 yazılı kısım — işin map / shuffle / reduce yapısı
 
 Ana işin (`toplu_hat.py`, temiz tablo yazımı) Spark UI'daki aşamalarla eşlemesi:
@@ -368,6 +381,9 @@ docker compose exec -T araclar python analiz/adim03_grafikler.py
 # Z7 ikinci yazma
 docker compose exec -T araclar python araclar/uretici.py --grup B231210372 --sablon log --toplu 214285 --gun 1 --ekle
 docker compose exec -T spark spark-submit is/adim03_z7_ekle.py | tee kanit/adim03-z7-ekle.txt
+
+# küçük dosyaların birleştirilmesi (Üye C onayından sonra)
+docker compose exec -T spark spark-submit is/adim03_optimize.py | tee kanit/adim03-optimize.txt
 ```
 
 İlk erken kesme çalıştırmasının kanıt dosyaları, betiğe `erken|gorev|commit` tetikleri eklendikten sonra `-erken` sonekiyle yeniden adlandırıldı; içerikleri aynı. Ölçüm betikleri:
@@ -389,6 +405,7 @@ docker compose exec -T spark spark-submit is/adim03_z7_ekle.py | tee kanit/adim0
 | Atomik deney, Parquet | erken ve görev ortası: hata ya da 0 satır (veri kaybı); commit ortası: hatasız 642.855 satır (%21,4) | `delta-atomik-parquet-*.txt` |
 | Ek parti | 214.285 → 126 karantina, 407 tekrar, 0 çakışma → 213.752 eklendi | `adim03-z7-ekle.txt` |
 | versionAsOf 0 / 1 | 2.992.373 / 3.206.125 satır | aynı |
+| OPTIMIZE (`tarih=2026-12-08`) | 9 → 1 dosya; 7.066.158 → 6.083.418 B; satır 427.540 (değişmedi); yeni sürüm v2 | `adim03-optimize.txt` |
 | G1 | tepe 19:00 17.043/saat, dip 03:00 1.311/saat (13,0×); 17–22 payı %35,6 | `adim03-grafik-bulgular.txt` |
 | G2 | `/urun/{id}` 77.141 5xx (%6,70); ilk 10 oran bandı %6,66–%6,77 | aynı |
 
@@ -408,6 +425,7 @@ docker compose exec -T spark spark-submit is/adim03_z7_ekle.py | tee kanit/adim0
     - Alternatifler:
       - kapalı: her zaman sort-merge; tek avantajı sürücü belleğinin boyut tablosunun büyümesinden etkilenmemesi,
       - açık `broadcast()` ipucu: eşik güvenliğini kaldırır.
+16. **Ek partinin küçük dosyaları OPTIMIZE ile birleştirilir** (Üye C, karar 6'nın sorumlusu). Gerekçe: karar 6'daki gün başına tek dosya düzeni. Alternatif: tabloyu v0'a döndürüp (`RESTORE`) ek partiyi `repartition("tarih")` ile yeniden eklemek; geçmişte bir geri alma ve bir yeniden yazma daha bırakırdı, OPTIMIZE ise satırlara dokunmadan yalnızca dosyaları birleştirir.
 - **Uygulama kararları (sorumlu onayı gerekmeyen):**
   - Karantina tablosu ayıklanmaz: kanıt olarak olduğu gibi saklanır.
   - Ek parti tam kayıt anti join ile eklenir; aynı dosyanın ikinci kez eklenmesi `userMetadata` ile engellenir.
@@ -416,7 +434,7 @@ docker compose exec -T spark spark-submit is/adim03_z7_ekle.py | tee kanit/adim0
 ## Sorunlar
 
 1. **Erken kesme "yarım dosya" sorusunu yanıtlamadı.** 2,7 s'deki kesmede S3A henüz hiçbir dosyayı kapatmamıştı; dosya kapanışta yüklenir. Delta'da da Parquet'te de yeni dosya yoktu. Sabit gecikmeyi ayarlamak yerine S3'te dosya görünmesiyle tetiklenen iki kesme anı eklendi; asıl bulgular (yetim dosya, `_temporary` çöpü, sessiz yarım okuma) o deneylerden geldi.
-2. **Ek parti 8 küçük dosya yazdı.** `adim03_z7_ekle.py` ilk (ve tek) çalıştırmada `repartition("tarih")` olmadan append etti; `tarih=2026-12-08` bölümüne 8 küçük dosya yazıldı (`numFiles=8`, karar 6'ya aykırı). Satır içeriği doğru. Betik düzeltildi (yorumla işaretli), v1 geri alınmadı. Bölümde şimdi 9 dosya var.
+2. **Ek parti 8 küçük dosya yazdı.** `adim03_z7_ekle.py` ilk (ve tek) çalıştırmada `repartition("tarih")` olmadan append etti; `tarih=2026-12-08` bölümüne 8 küçük dosya yazıldı (`numFiles=8`, karar 6'ya aykırı). Satır içeriği doğru. Betik düzeltildi (yorumla işaretli), v1 geri alınmadı. Üye C'nin onayıyla bölüm OPTIMIZE ile 9 dosyadan 1'e birleştirildi (v2, §8c).
 3. **Stage 38 ve 41'de spill.** 588,7 ve 496,0 MiB bellek, 131,5 ve 123,6 MiB disk. Neden kitin 1 GiB sürücü belleği ve yerel kip. Adım 2'deki `MemoryManager: Total allocation exceeds 95%` uyarılarıyla aynı kaynaktan geliyor.
 4. **Stage 3'te görev süresi yayılması** (0,51–5,71 s, aynı satır sayısı). Python işçisi başlatma açıklaması bir varsayım, ölçülmedi.
 5. **SIGINT'te py4j hata izleri.** PySpark'ın sinyal işleyicisi `cancelAllJobs()`'u çağırırken JVM de kapanıyor (`reentrant call` ve `Py4JNetworkError`). Zararsız, çıkış kodu 130. Kanıt dosyalarında olduğu gibi duruyor.
@@ -425,7 +443,6 @@ docker compose exec -T spark spark-submit is/adim03_z7_ekle.py | tee kanit/adim0
 
 ## Eksik kalanlar
 
-- **`tarih=2026-12-08` bölümünün birleştirilmesi.** 9 dosya var; `OPTIMIZE log_olay WHERE tarih='2026-12-08'` ile v2 oluşur. Karar 6'nın sorumlusu **Üye C**'ye sorulacak.
 - **Deney klasörleri S3'te duruyor.** `s3://tablolar/deney/` 80 nesne, 209,4 MB; `s3://islenmis/deney/atomik*` 40 nesne, 116,3 MB. Kanıt dosyaları depoda; silmek için onay gerekiyor. Delta'daki 8 + 8 yetim dosya için `VACUUM` çalıştırılmadı.
 - **Maskeleme UDF'inin maliyeti** ayrıca ölçülmedi. Python UDF ↔ yerleşik `sha2`/`hmac` alternatifi Z5 için ikinci bir aday olabilir; ama "tek karar" kuralı gereği yapılmadı.
 - **Ders slaytı.** H1 eşikleri hâlâ "ders slaytıyla karşılaştırılacak".

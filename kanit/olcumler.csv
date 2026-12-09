@@ -486,3 +486,10 @@ tarih,adim,ne_olculdu,kosul,tekrar_no,deger,birim,makine
 2026-12-09 16:04,adim-03,Z7 log_olay versionAsOf 0 tarih=2026-12-08 satir,Delta zaman yolculugu,1,213788,satir,Mac-M2-16GB
 2026-12-09 16:04,adim-03,Z7 log_olay versionAsOf 1 satir,Delta zaman yolculugu,1,3206125,satir,Mac-M2-16GB
 2026-12-09 16:04,adim-03,Z7 log_olay versionAsOf 1 tarih=2026-12-08 satir,Delta zaman yolculugu,1,427540,satir,Mac-M2-16GB
+2026-12-09 16:20,adim-03,OPTIMIZE oncesi tarih=2026-12-08 veri dosyasi,Delta OPTIMIZE log_olay WHERE tarih='2026-12-08'; Uye C onayi,1,9,dosya,Mac-M2-16GB
+2026-12-09 16:20,adim-03,OPTIMIZE sonrasi tarih=2026-12-08 veri dosyasi,Delta OPTIMIZE log_olay WHERE tarih='2026-12-08'; Uye C onayi,1,1,dosya,Mac-M2-16GB
+2026-12-09 16:20,adim-03,OPTIMIZE oncesi log_olay veri dosyasi (butun tablo),Delta OPTIMIZE log_olay WHERE tarih='2026-12-08'; Uye C onayi,1,22,dosya,Mac-M2-16GB
+2026-12-09 16:20,adim-03,OPTIMIZE sonrasi log_olay veri dosyasi (butun tablo),Delta OPTIMIZE log_olay WHERE tarih='2026-12-08'; Uye C onayi,1,14,dosya,Mac-M2-16GB
+2026-12-09 16:20,adim-03,OPTIMIZE ile olusan log_olay surumu,Delta OPTIMIZE log_olay WHERE tarih='2026-12-08'; Uye C onayi,1,2,surum,Mac-M2-16GB
+2026-12-09 16:20,adim-03,OPTIMIZE sonrasi tarih=2026-12-08 satir (once ile ayni olmali),Delta OPTIMIZE log_olay WHERE tarih='2026-12-08'; Uye C onayi,1,427540,satir,Mac-M2-16GB
+2026-12-09 16:22,adim-03,analiz/adim03_grafikler.py duvar saati (docker compose exec dahil),G1+G2 PNG; matplotlib 3.11.2; tek calistirma,1,0.88,s,Mac-M2-16GB

@@ -3,7 +3,8 @@
 
 Önce (ana makinede): docker compose exec -T araclar python araclar/uretici.py --grup B231210372 --sablon log \
                      --toplu 214285 --gun 1 --ekle
-  → s3://ham/log/tarih=2026-12-08/ altına ikinci bir dosya ("geç gelen ek parti").
+  → s3://ham/log/tarih=<üretimden bir önceki gün>/ altına ikinci bir dosya ("geç gelen ek parti"; bizde 2026-12-08).
+Ek partinin günü veriden bulunur (GUN); başka bir gün üretilen veride de çalışır.
 Bu iş: yalnızca toplu_hat.py'nin (sürüm 0) görmediği yeni dosyaları bulur, aynı zinciri uygular
 (kirli ayırma → parti içinde tam kayıt ayıklama → yol_norm → join → maskeleme) ve
   log_karantina'ya ekler (append) · log_olay'a, tabloda TAM KAYIT olarak zaten bulunan satırları dışarıda
@@ -58,6 +59,7 @@ N = ham.count()
 print(f"\nyeni parti: {N:,} satır · tarih dağılımı (UTC, olay_zamani'ndan): " + ", ".join(
     f"{r['t']}: {r['count']:,}" for r in ham.groupBy(F.to_date(F.to_timestamp("olay_zamani")).alias("t")).count().orderBy("t").collect()))
 olcum.ekle(ADIM, "Z7 ek parti ham satir", yeni_dosya, 1, N, "satir")
+GUN = str(ham.select(F.max(F.to_date(F.to_timestamp("olay_zamani")))).first()[0])   # ek partinin günü (bizde 2026-12-08)
 
 # ── Karantina eki
 kar = H.karantina(ham, maske)
@@ -99,10 +101,10 @@ son = spark.sql(f"DESCRIBE HISTORY delta.`{H.TABLO_OLAY}`").agg(F.max("version")
 for v in range(son + 1):
     t = spark.read.format("delta").option("versionAsOf", v).load(H.TABLO_OLAY)
     n = t.count()
-    g = t.filter(F.col("tarih") == "2026-12-08").count()
-    print(f"  versionAsOf {v}: {n:,} satır · tarih=2026-12-08: {g:,} · veri dosyası {len(t.inputFiles())}")
+    g = t.filter(F.col("tarih") == GUN).count()
+    print(f"  versionAsOf {v}: {n:,} satır · tarih={GUN}: {g:,} · veri dosyası {len(t.inputFiles())}")
     olcum.ekle(ADIM, f"Z7 log_olay versionAsOf {v} satir", "Delta zaman yolculugu", 1, n, "satir")
-    olcum.ekle(ADIM, f"Z7 log_olay versionAsOf {v} tarih=2026-12-08 satir", "Delta zaman yolculugu", 1, g, "satir")
+    olcum.ekle(ADIM, f"Z7 log_olay versionAsOf {v} tarih={GUN} satir", "Delta zaman yolculugu", 1, g, "satir")
 guncel = spark.read.format("delta").load(H.TABLO_OLAY).count()
 print(f"  güncel (sürüm belirtmeden): {guncel:,}")
 spark.stop()
