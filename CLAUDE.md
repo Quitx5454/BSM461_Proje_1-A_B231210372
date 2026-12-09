@@ -15,6 +15,11 @@
 - Toplu sorular: (1) Günün saatine göre trafik nasıl değişiyor? (2) En çok hata üreten yollar hangileri?
 - İstekleri karşılayan en sade çözüm. Yönergede olmayan bileşen eklenmez.
 
+### Üyelerin onayladığı kararlar (Adım 2 başında)
+1. **Tekrar ayıklama tam kayıt üzerinden yapılır** (bütün alanlar). Gerekçe: olay kimliği yok; `(olay_zamani, ip, yol, yontem)` tekil değil (Adım 1'de 64 çift).
+2. **Yol normalleştirme:** sayısal kimlik içeren yol parçaları `{id}` olur (`/urun/12` → `/urun/{id}`, `/api/stok/32` → `/api/stok/{id}`). Analizler `yol_norm` üzerinden yapılır; toplu hatta ham `yol` düzeyinde aykırı tek bir yol var mı diye ayrıca bakılır.
+3. **Kapasite:** Kafka ve akış katmanı tepeye (100.000 olay/s), depolama ortalamaya göre planlanır. Gerekçe: 600 sn uyarı sınırı; ortalamaya göre planlanırsa tepe saatte gecikme birikir.
+
 ## İş bölümü
 - **Üye A:** Z2, Z3, Z10 ve tepe yük kırılma deneyi
 - **Üye B:** Z5, Z6, Z7 ve S3'ü durdurma deneyi
@@ -22,7 +27,7 @@
 - **Ortak:** Z0, Z11'in derlenmesi, Z12, rapor, sunum
 
 ## Kalıcı kurallar (her adımda uyulur)
-1. Ölçülmeyen hiçbir sayı yazılmaz. Her ölçüm `kanit/olcumler.csv` dosyasına eklenir: tarih, adım, ne ölçüldü, koşul, tekrar no, değer, birim. Başarısız deney de olduğu gibi raporlanır.
+1. Ölçülmeyen hiçbir sayı yazılmaz. Her ölçüm `kanit/olcumler.csv` dosyasına eklenir: tarih, adım, ne ölçüldü, koşul, tekrar no, değer, birim, makine. Bu bilgisayar için makine değeri `Mac-M2-16GB`; başka üyenin bilgisayarında alınan ölçümde o makinenin adı yazılır. Başarısız deney de olduğu gibi raporlanır.
 2. Veri desenleri `uretici.py` kodundan çıkarılmaz, veriye sorgu atılarak bulunur. Koda yalnızca parametreleri anlamak için bakılabilir.
 3. Her üretici komutunda `--grup B231210372` kullanılır.
 4. `docker-compose.yml` içindeki JVM ayarları (`JAVA_TOOL_OPTIONS`, `ES_JAVA_OPTS`, `CLI_JAVA_OPTS`, `KAFKA_HEAP_OPTS`) silinmez. Bu dosyada değişiklik gerekirse önce sorulur.
@@ -31,7 +36,7 @@
 7. Önemli bir kararda (bölüm anahtarı, pencere, watermark gibi) seçenekler ve ölçümler kısaca gösterilir, karar o bileşenin sorumlusuna sorulur.
 8. Üye adları ve numaraları şimdilik yok. Dosyalarda Üye A, B, C denir. GRUP_KODU kullanılabilir.
 9. Yalnızca istenen adım yapılır, sonra durulur. Adım sonunda yerel commit atılır.
-10. Her adımın sonunda `rapor-parcalari/adim-NN.md` yazılır ve aynısı ekrana basılır. Başlıklar: Yapılanlar / Sorumlu üye / Çalıştırılan komutlar / Ölçümler / Kararlar, gerekçeleri ve alternatifleri / Sorunlar / Eksik kalanlar / Hocanın sorabileceği 3 soru ve kısa cevapları.
+10. Her adımın sonunda `rapor-parcalari/adim-NN.md` yazılır. Adım raporunun tamamı yalnızca bu dosyaya yazılır; terminale en fazla 8 satır özet verilir. Başlıklar: Yapılanlar / Sorumlu üye / Çalıştırılan komutlar / Ölçümler / Kararlar, gerekçeleri ve alternatifleri / Sorunlar / Eksik kalanlar / Hocanın sorabileceği 3 soru ve kısa cevapları.
 
 ## Klasör düzeni (yönerge Bölüm 7)
 - `README.md`, `docker-compose.yml` (kitten; değişiklik README'de yazılır), `is/` Spark işleri, `analiz/` Python analiz betikleri, `kanit/` (ortam.png, senaryo.txt, spark-ui-*.png, explain-*.txt, olcumler.csv, kirilma-deneyi.*), `rapor-parcalari/` adım raporları.
