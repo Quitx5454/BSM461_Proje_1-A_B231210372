@@ -3,6 +3,10 @@
 BSM 461 Büyük Veriye Giriş dönem projesi · grup kodu **B231210372** · şube 1-A · şablon 1 (web sunucu logu).
 Sistem: bir e-ticaret sitesinin istek logları → Kafka → Spark (toplu ve akış) → S3 + Delta Lake → Elasticsearch.
 
+Güncel mimari ve gerçekleşen garanti sınırları [mimari.md](rapor-parcalari/mimari.md), KVKK değerlendirmesi ve Delta v2 grafikleri [adim-07.md](rapor-parcalari/adim-07.md) içindedir. Mimari için üç üyenin onayı henüz bekleniyor. Z10 grafikleri mevcut Windows Python ortamında üretildi; Spark veri özetini Docker içinde hesapladı. 365 gün saklama ve ham verinin şifrelenmesi/erişim kısıtı üretim hedefidir, yerel uygulama değildir.
+
+Z10 özeti yeni ve kullanılmamış bir önekle `docker compose exec -T -e MAKINE=Windows-Yerel spark spark-submit is/adim07_guncel_ozet.py --onek <yeni-onek>` komutuyla tekrar üretilebilir; betik mevcut kanıtların üzerine yazmaz. Son 5xx tanımı 500–599'dur; önceki 600+ sayımı ve karşılaştırma `kanit/adim07-durum-kontrol.json` ve `kanit/adim07-dogrulama-karsilastirma.json` içindedir.
+
 | Dosya | Ne |
 |---|---|
 | **README.md** (bu dosya) | Sıfırdan kurulum ve çalıştırma, kitten farklar |

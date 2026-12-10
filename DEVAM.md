@@ -1,5 +1,7 @@
 # DEVAM — devralan üye ve yapay zekâ aracı için devam raporu
 
+> **Güncelleme 2026-12-11, Windows-Yerel:** Z11 bağımsız `_refresh` ve karşılaştırma kontrolü tamamlandı, yerel commit `b060586`; düzeltilmiş kesinti otomasyonu uçtan uca tekrar çalıştırılmadı ve toplam toparlanma süresi bilinmiyor. Z10 raporu/güncel v2 grafikleri `rapor-parcalari/adim-07.md`; Z0 şeması ve garanti tablosu `rapor-parcalari/mimari.md`, çalışma raporu `adim-08.md`. Z0 için üç üyenin onayı **bekliyor**. Ham verinin 365 gün saklanması, erişim kısıtı ve şifreleme üretim hedefidir; yerelde uygulanmış sayılmaz. Kalanlar: Z0 üye onayları, Z12, rapor, sunum ve teslim. Bu aşamalarda OpenAI Codex kullanımı YZ beyanına eklenmeli. GitHub'a gönderim için ayrıca onay gerekir.
+
 > **Güncelleme 2026-12-10, Windows-Yerel:** Aşağıdaki 9 Aralık devir metni tarihsel bağlamdır; çelişkide `adim-04.md`–`adim-06.md` geçerlidir. Z8 yerel commit `9cf0f10`, Z6/Z9 `3de3986` ile kaydedildi. Z11'de beş kırılma noktası değerlendirildi ve kullanıcının onayıyla ES yazım aşamasında gerçek kesinti/aynı checkpoint ile tekrar denendi: 15 oran ve 155 yol belgesi referansla eşleşti. Deneyin zaman ölçümünde kontrol betiği hatası oluştuğu için toplam toparlanma süresi bilinmiyor. Ayrıntı ve kanıt `rapor-parcalari/adim-06.md`, `kanit/kirilma-deneyi-elasticsearch.txt`. Gerçek 100.000 olay/s kapasite ve uçtan uca tam bir kez garanti doğrulanmadı. Zaman durumu sorgusu `analiz/servis_sorgu.py` ile sunulur. Devam: Z10 KVKK, Z0, Z12 ve sunum/teslim; hiçbir şeyi silmeden veya GitHub'a göndermeden önce proje onay kuralına uyun. Bu aşamalarda OpenAI Codex kullanımı YZ beyanına eklenmeli.
 
 Yazıldığı an: **2026-12-09, Adım 3 sonu** (yönerge Adım 1–8 ve 10 bitti). Bu dosya tek başına yeterli olacak biçimde yazıldı: bu depoyu ilk kez açan biri önceki sohbetleri görmeden devam edebilmeli.
@@ -84,7 +86,7 @@ Hepsi onaylandı. Kaynak: CLAUDE.md'deki numaralı kararlar ve adım raporları.
 
 | Bileşen | Puan | Durum | Sorumlu | Önemli sayılar | Kanıt |
 |---|---|---|---|---|---|
-| **Z0** Mimari şema + garanti tablosu | 8 | **kısmi** | Ortak | Adım 2 taslağı; sürümler canlı sistemden. Hâlâ "?" var: bölüm sayısı, pencere ve watermark, ES eşlemesi, garanti tablosunun akış ve ES satırları. Adım 3 sonuçları (Delta tablo adları `log_olay` vb., matplotlib 3.11.2, atomik deney) henüz işlenmedi. Üç üyenin onayı yok | `rapor-parcalari/mimari.md` |
+| **Z0** Mimari şema + garanti tablosu | 8 | **teknik içerik hazır; onay bekliyor** | Ortak | Sürümler, veri akışları, garantiler ve üretim farkları güncellendi; Üye A/B/C onayı alınmadı | `rapor-parcalari/mimari.md`, `adim-08.md` |
 | **Z1** Ölçek ve eşik | 3 | **bitti** | Üye C | Tepe 100.000 olay/s = 17,91 MB/s; 179,05 B/olay; 365 gün JSON 141,16 TB, Parquet zstd 10,63 TB; karar dağıtık. H1 eşikleri genel kabulle, "ders slaytıyla karşılaştırılacak" | `kanit/olcek-hesabi-v2.txt`, adim-02 §8 |
 | **Z2** Dosya biçimi | 5 | **bitti** | Üye A | 540,16 MB JSON → 40,68 MB Parquet zstd (0,0753); sorgu JSON 1,010 s, şema çıkarımlı 2,131 s, Parquet zstd 0,269 s; PushedFilters ve ReadSchema explain'de | `kanit/adim02-z2-*.txt`, `adim02-explain-z2.txt` |
 | **Z3** Bölümleme, çoğaltma, tutarlılık | 7 | **bitti** (Kafka anahtarının uygulanması Adım 11'de) | Üye A | En dolu ÷ ortalama: ip 2,522 → `ip+yol_norm` 1,460 (tuzlama c 1,231); 5.942 tekrar; alım C / sunum A; PACELC | `kanit/adim02-z3-*.txt`, `adim02-cogaltma-kit.txt` |
@@ -94,12 +96,12 @@ Hepsi onaylandı. Kaynak: CLAUDE.md'deki numaralı kararlar ve adım raporları.
 | **Z7** Tablo biçimi | 5 | **bitti** | Üye B | 10 kesme deneyi: Delta hep 3.000.000 satır `surum=0`; çıplak Parquet ya veri kaybı ya hatasız %21,4 yarım okuma; `versionAsOf` 0/1/2 = 2.992.373 / 3.206.125 / 3.206.125 | `kanit/delta-atomik-*.txt`, `adim03-z7-ekle.txt`, `adim03-optimize.txt` |
 | **Z8** Akış hattı | 10 | **deneyler yapıldı; tepe kapasite doğrulanmadı** | Üye C | 71 bölümde sıcak nokta; watermark ve S3 yeniden başlatma deneyleri | `adim-04.md`, `z11-on-notlar.md` |
 | **Z9** Arama | 3 | **temel gereksinimler tamamlandı** | Üye C | Strict mapping, standard alt alan, yol araması ve toplama | `adim-05.md`, `kanit/adim05-servis-arama.json` |
-| **Z10** Veri kalitesi ve bulgular | 7 | **kısmi** | Üye A | Kirli veri tablosu (karantina 1.690, tekrar 5.942; Adım 2 ile tutarlı) ve G1/G2 bulgularıyla bitti. **KVKK notunun son hâli yok** (ham katmanda IP sorunu) | adim-03 §5, §7; `kanit/g1-saatlik-trafik.png`, `g2-hata-yollari.png`, `adim03-grafik-bulgular.txt` |
+| **Z10** Veri kalitesi ve bulgular | 7 | **rapor parçası ve güncel kanıt hazır** | Üye A | KVKK, tek kirli veri tablosu ve v2 grafikleri; 600+ durum 0; üretim gizlilik kontrolleri öneri | `adim-07.md`, `kanit/adim07-*` |
 | **Z11** Nerede kırılır? | **20** | **temel gereksinimler tamamlandı; sınırlar raporda** | Deneyler A/B/C, derleme ortak | Beş kırılma noktası; gerçek ES kesintisi ve tekrar; toparlanma süresi kaydedilemedi | `rapor-parcalari/adim-06.md`, `kanit/kirilma-deneyi-elasticsearch.txt` |
 | **Z12** YZ beyanı + rapor düzeni + çalıştırılabilirlik | 5 | **yapılmadı** | Ortak | README sıfırdan rehber olarak yazıldı; başka makinede **denenmedi** | `README.md` |
 | **Sunum** ve sorulara cevap | 10 | **yapılmadı** | Ortak | — | — |
 
-Toplam 100 puan. Z6/Z9'un temel kanıtları, Z8 deneyleri ve Z11'in temel kırılma değerlendirmesi eklendi. Z0, Z10, Z12 ve sunum/teslim işleri sürüyor; Z8 tepe yük kapasitesi doğrulanmadı.
+Toplam 100 puan. Z10 rapor parçası ve Z0 teknik içeriği hazır; Z0 üç üyenin onayını bekliyor. Z12, nihai rapor, sunum ve teslim sürüyor; Z8 tepe yük kapasitesi doğrulanmadı.
 
 ## d. Yeni makinede kurulum ve mevcut duruma gelme
 

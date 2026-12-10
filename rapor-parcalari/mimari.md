@@ -1,80 +1,66 @@
-# Mimari — Z0 taslağı (yönerge Adım 5; son hâli Adım 15'te)
+# Z0 — Mimari ve garanti tablosu
 
-Grup kodu B231210372 · Şablon 1 (web sunucu log analizi) · Taslak tarihi 2026-12-09 (Adım 2)
-Sorumlu: **Ortak** (üç üyenin onayı bekleniyor; bkz. "Onay")
+Grup B231210372 · Şube 1-A · Ortak · 11 Aralık 2026
 
-"?" = henüz işlenmemiş ya da ölçülmemiş; ilgili adımda doldurulacak. Sürümler canlı sistemden okundu
-(`docker-compose.yml`, `spark-defaults.conf`, `/opt/ivy/jars`, `pip list`, `confluent_kafka.libversion()`).
-
-## 1. Omurga şeması (bizim sistemimiz)
+Bu şema mevcut yerel uygulamayı gösterir. **Üye A, Üye B ve Üye C onayları henüz alınmadı**; şema teknik olarak güncellendi, grup onayı tamamlanmış sayılmaz.
 
 ```mermaid
 flowchart LR
-  K["Olay kaynağı<br/>e-ticaret web sunucuları<br/>(kitte: araclar/uretici.py, Python 3.12.16)"]
-  T["Toplama<br/>confluent-kafka 2.6.1 / librdkafka 2.6.1 üretici<br/>acks=all · idempotent<br/>(kitte üreticinin içinde)"]
-  Q["Günlük / Kuyruk<br/>Apache Kafka 4.0.0 (KRaft)<br/>konu web-loglari · anahtar ip → karar ip+yol_norm<br/>bölüm sayısı ? (Z8)"]
-  A["Akış işleme<br/>Spark 3.5.3 Structured Streaming<br/>(spark-sql-kafka 3.5.3, kafka-clients 3.4.1)<br/>pencere ? · watermark ? (Z8)"]
-  S["Servis deposu<br/>Elasticsearch 8.15.3 (tek düğüm)<br/>indeks / eşleme ? (Z6, Z9)"]
-  P["Sunum<br/>Python grafikleri (kütüphane ?) + ES sorguları<br/>Kibana yok"]
-  H["Ham depolama<br/>SeaweedFS 4.48 (S3 API)<br/>s3://ham/log/tarih=YYYY-MM-DD/*.jsonl"]
-  B["Toplu işleme<br/>Spark 3.5.3 + Delta Lake 3.2.1 (hadoop-aws 3.3.4)<br/>s3://islenmis/log/ Parquet zstd, tarih=/ gün başına 1 dosya<br/>s3://tablolar/log Delta"]
-  K --> T --> Q --> A --> S --> P
-  K -- "kitte: üretici --toplu" --> H
-  Q -. "üretimde: Kafka → S3 yazan iş ?" .-> H
-  H --> B
-  B -- "toplu sonuçlar ? (Z6)" --> S
-  B -- "grafikler" --> P
+  U["Sentetik web log kaynağı<br/>Python 3.12.16"] --> T["Toplama: confluent-kafka 2.6.1<br/>librdkafka 2.6.1"]
+  T -->|"ip+yol_norm anahtarı"| K["Kafka 4.0.0 web-loglari<br/>71 bölüm · RF 1"]
+  K --> C["Spark 3.5.3 akış temizleme<br/>tam kayıt tekrar ayıklama<br/>HMAC ile IP maskeleme"]
+  C -->|"checkpoint"| S["SeaweedFS 4.48 S3<br/>temiz akış Parquet"]
+  S --> A["Spark 3.5.3 akış analizi<br/>5 dk pencere · 1 dk kayma<br/>10 dk watermark"]
+  A -->|"belirli kimlikle güncelle"| E["Elasticsearch 8.15.3<br/>oran ve yol özetleri"]
+  E --> P["Python 3.12.16 sorguları<br/>uyarı ve yavaş yollar"]
+  U -->|"ayrı toplu üretim"| H["SeaweedFS 4.48 S3<br/>ham JSONL"]
+  H --> B["Spark 3.5.3 toplu işleme<br/>temizleme ve karantina"]
+  B --> D["Delta Lake 3.2.1 tabloları<br/>log_olay, log_karantina<br/>T1/T2 özetleri"]
+  D --> G["Windows Python 3.12<br/>Matplotlib 3.10.0 grafikleri"]
 ```
 
-Metin hâli (yönerge Bölüm 1'deki omurga):
+Kafka'dan ham S3'e çalışan bir köprü veya toplu Delta tablolarından ES'e otomatik aktarım gösterilmemiştir; bunlar mevcut uygulamada doğrulanmış bağlantılar değildir. ES'e akış yazımı ilgili seçenekle çalıştırılır. Üretici ve uygulama ayrıntıları `adim-04.md` ve `adim-05.md` içindedir.
 
-```
-[Web sunucuları]──▶[Üretici: librdkafka 2.6.1]──▶[Kafka 4.0.0 · web-loglari]──▶[Spark 3.5.3 Structured Streaming ?]──▶[Elasticsearch 8.15.3]──▶[Python grafikleri ? + ES sorguları]
-       │  (kitte uretici.py)       acks=all, idempotent     │  anahtar ip+yol_norm (karar)        │                                          ▲
-       │                                                     │  bölüm sayısı ?                     │                                          │
-       └────▶[SeaweedFS 4.48 · s3://ham/log/tarih=…/]───────┴──▶[Spark 3.5.3 + Delta 3.2.1 · s3://islenmis (Parquet zstd) · s3://tablolar (Delta)]─┘
-```
+## Garanti tablosu
 
-## 2. Bileşenler ve sürümler
-
-| Kutu | Bileşen | Sürüm | Durum / kaynak |
+| Bağlantı | Yerelde kopya ve sıralama | Kesintide gerçekleşen veya beklenen davranış | Sınır / üretim hedefi |
 |---|---|---|---|
-| Olay kaynağı | `araclar/uretici.py` (kitin sahte veri üreticisi) | kit `main` bf6b716 · Python 3.12.16 | kitte web sunucularının yerine geçer |
-| Toplama | üreticinin içindeki Kafka üreticisi | confluent-kafka 2.6.1, librdkafka 2.6.1 | `acks=all`, `enable.idempotence=true` (üretici çıktısı, Adım 1) |
-| Günlük / Kuyruk | Apache Kafka (KRaft, ZooKeeper yok) | 4.0.0 | 1 broker, 1 KRaft denetleyici (kanıt: `kanit/adim02-cogaltma-kit.txt`) |
-| Akış işleme | Spark Structured Streaming | Spark 3.5.3 (Scala 2.12, Java 17), spark-sql-kafka 3.5.3 | pencere, watermark, çıktı ? (Adım 11, Z8) |
-| Servis deposu | Elasticsearch | 8.15.3 | karar (Adım 1); indeks, eşleme, analizör ? (Adım 9, 12) |
-| Sunum | Python grafikleri + ES arama/toplama sorguları | Python 3.12.16; grafik kütüphanesi ? (araclar imajında matplotlib yok — denetlendi) | Kibana kullanılmıyor (karar) |
-| Ham depolama | SeaweedFS (S3 uyumlu nesne deposu) | 4.48 | `s3://ham/log/tarih=YYYY-MM-DD/parca-*.jsonl`, gün başına 1 nesne (ölçüldü) |
-| Toplu işleme | Spark + Delta Lake | Spark 3.5.3, Delta 3.2.1, hadoop-aws 3.3.4, parquet-hadoop 1.13.1, zstd-jni 1.5.5-4 | Parquet kodeği zstd, `tarih=/` gün başına 1 dosya (Adım 2 kararları); iş ? (Adım 8) |
+| Kaynak → toplama | Aynı süreçte bellek; kaynak üretim sırası, olay zamanı sırası garanti değil | Süreç kesilirse bellekteki üretilmemiş veya gönderilmemiş kayıtların devamı garanti değil | Üretimde kalıcı yerel log/toplayıcı ayrı tasarlanmalı |
+| Üretici → Kafka | RF=1; aynı `ip+yol_norm` anahtarı aynı bölümde, sıra bölüm içinde; bölümler arasında küresel sıra yok | Broker yokken üretici hata verebilir; veri kaybı koşula bağlıdır | `acks=all` tek kopyayı çoğaltmaz. RF=3, ISR≥2 tasarım hedefi; yerelde uygulanmadı |
+| Kafka → Spark temizleme | Kafka tek kopya; bölüm içinde ofset sırası, olay zamanı sırası değil | Kafka'ya erişim kesilirse tüketim ilerlemez, gecikme birikebilir | Eksik alanlar filtrelenir, tekrar ayıklama watermark ile sınırlıdır |
+| Spark temizleme → S3 | S3 tek kopya; çıktıda küresel sıra garantisi yok | Checkpoint ile yeniden başlatma belirli kesme senaryosunda denendi | 14.987 geçerli tekil olay eşleşti; her arızada tam bir kez garantisi değil |
+| S3 → Spark pencere analizi | S3 tek kopya; olay zamanı sırası garanti değil | S3 okunamazsa analiz ilerlemez; servis durdurma deneyi yapılmadı | 5 dk/1 dk pencere, 10 dk watermark; geç olaylar eksik kalabilir |
+| Spark pencere analizi → ES | ES tek düğüm, replika 0; belgeler pencere/yol kimliğiyle güncellenir, çıktı sırası garanti değil | ES durduğunda yazma hata verdi; kontrollü yeniden başlatmada 15 ve 155 özet referansla eşleşti | Kısmi bulk, uzun kesinti ve tüm hata anları denenmedi |
+| ES → sorgu | ES'in mevcut verisi okunur; bayatlık ve geçicilik bilgisi istemcide işaretlenir | ES yokken istemci yanıt veremez | Son sonucu önbellekten sunan erişilebilirlik hedefi uygulanmadı |
+| Üretici → ham S3 | SeaweedFS `replication=000`; JSONL nesnesi içinde yazılan satır sırası, nesneler arası garanti yok | Depoya erişim yoksa yazma tamamlanamaz; S3 servis kesintisi denenmedi | Tek kopya; üretimde çoğaltma hedefi |
+| Ham S3 → Spark toplu | S3'te tek kopya; Spark dosyalar arası sıra garanti etmez | Okuma erişim hatası nedeniyle iş başarısız olabilir; servis durdurma deneyi yapılmadı | Tek depoya bağımlılık |
+| Spark toplu → Delta | SeaweedFS tek kopya; sonuç sırasız | Önceki atomiklik deneyinde Delta eski tutarlı sürümü korudu; düz Parquet kısmi sonuç gösterdi | Tek makine ve belirli kesme anları; S3 servis durdurma deneyi yapılmadı |
+| Delta → Python grafik | Delta/S3 tek kopya; toplulaştırma sırasız, grafik sonuçta sıralanır | S3 erişilemezse yeni okuma başarısız olabilir; önce üretilmiş yerel grafik dosyası ayrıca bulunabilir | Önceden üretilmiş grafik canlılık garantisi vermez |
 
-## 3. Garanti tablosu (bildiğimiz kadarı)
+Alım için tutarlılık, sunum için erişilebilirlik bir **üretim hedefidir**; kararın PACELC gösterimi alım PC/EC, sunum PA/EL'dir. Tek düğümlü yerel kurulum ağ bölünmesine dayanıklılık veya sonucun önbellekten sunulmasını kanıtlamaz. 71 bölüm tek bölümlü ön ölçümden doğrusal kapasite tahminidir, 100.000 olay/s tam hat kapasitesi doğrulanmadı. Sıcak bölüm 20.038 mesajlık deneyde ortalamanın 8,21 katıdır; `adim-06.md` kırılma değerlendirmesine bakınız.
 
-① Kaç kopya? (kitte → üretimde) · ② Sıra garantisi var mı? · ③ Ağ bölünürse ne olur?
-Ağ bölünmesi kararı (Üye A, Adım 2): **alım tarafı C, sunum tarafı A**.
+## Güvenlik ve onay
 
-| Ok | ① Kaç kopya | ② Sıra garantisi | ③ Ağ bölünürse | Kanıt / durum |
-|---|---|---|---|---|
-| Kaynak → Toplama | kitte 1 (aynı süreç, bellek) → üretimde sunucuda yerel log dosyası + toplayıcı ? | üretim sırası; **olay zamanına göre sıra yok**: akış örneğinde 135/3.008 olay (%4,49) 0,54–9,99 dk geç | kitte yok (aynı süreç); üretimde ? | Adım 1 ölçümü |
-| Toplama → Kafka | kitte RF=1, `min.insync.replicas=1` → üretimde RF=3, `min.insync.replicas=2` | bölüm içinde var. Aynı anahtar aynı bölüme gider: kitte anahtar `ip`, kararla `ip+yol_norm`. İdempotent üretici yeniden denemede tekrar ve sıra bozulmasını önler. Bölümler arasında sıra yok | **C**: üretimde ISR 2'nin altına düşerse yazma reddedilir. Üretici tamponlar ve yeniden dener; zaman aşımında olay kaybolur (kayıp %1 sınırına sayılır) — davranış ? (Z11 Kafka durdurma deneyi, Üye C) | `kanit/adim02-cogaltma-kit.txt` |
-| Kafka → Akış | okuma, Kafka'daki kopya sayısı geçerli | bölüm içinde ofset sırası; olay zamanına göre yok (geç veri → watermark ?) | tüketici ilerleyemez, gecikme birikir; checkpoint'ten devam ? | ? (Adım 11) |
-| Akış → Servis deposu | kitte ES tek düğüm, replika atanamaz → üretimde 3 düğüm, birincil + 1 replika | yok; idempotent yazma (belge kimliği = pencere + anahtar) ? | yazma tarafında C (azınlık tarafına yazma reddedilir); akış işi yeniden dener ? | ? (Adım 9, 11) |
-| Servis deposu → Sunum | — | — | **A**: son bilinen sonuç "bayat" işaretiyle gösterilir | karar (Adım 2) |
-| Kaynak → Ham depolama | kitte SeaweedFS `replication=000` (tek kopya, 1 düğüm) → üretimde bulut S3 (çok AZ) ya da ≥3 düğüm SeaweedFS çoğaltma | dosya içinde yazma sırası; dosyalar `tarih=` önekine göre | kitte tek PUT; üretimde ? | `kanit/adim02-cogaltma-kit.txt`, `kanit/adim02-s3-ham.txt` |
-| Ham → Toplu işleme | okuma | yok (Spark sırasız okur) | iş başarısız olur ya da yeniden dener ? (Z11 S3 durdurma deneyi, Üye B) | ? |
-| Toplu → Parquet / Delta | S3 ile aynı | yok | çıplak Parquet'te yarım çıktı kalabilir (atomik rename yok, Z4); Delta'da commit yazılmazsa tablo eski sürümde kalır ? | ? (Adım 10, Z7) |
-| Toplu → Servis deposu / Sunum | ? | ? | ? | ? (Adım 9) |
+Yerelde Kafka PLAINTEXT, Elasticsearch güvenliği kapalı ve ham S3 erişim/şifreleme kontrolleri üretim düzeyinde değildir. Çok düğüm, TLS, kimlik doğrulama, yetkilendirme ve şifreleme üretim hedefleridir; uygulanmış gibi değerlendirilmez. Kişisel veri sınırları `adim-07.md` dosyasındadır. Üç üyenin onayı ve üretim topolojisi doğrulaması bekliyor.
 
-## 4. Kitin tek bilgisayar sadeleştirmeleri (Adım 15'te "üretimde" sütunu kesinleşecek)
+## Ayrıntılı bileşenler ve veri katmanları
 
-| Sadeleştirme (kitte, kanıtlı) | Üretimde olması gereken (taslak) |
+| Bileşen ve yerel sürüm | Gerçek yapılandırma / görev |
 |---|---|
-| Kafka tek broker, tek KRaft oylayıcısı (`CurrentVoters: [1]`), RF=1, `min.insync.replicas=1` | ≥3 broker (ayrı raf/AZ), 3 KRaft denetleyici, RF=3, `min.insync.replicas=2`, `unclean.leader.election.enable=false` (kitte de false) |
-| SeaweedFS tek düğüm, bütün koleksiyonlarda `replication=000` | bulut S3 ya da çok düğümlü SeaweedFS (çoğaltma ya da silme kodlaması) |
-| Elasticsearch `discovery.type=single-node`, `xpack.security.enabled=false` | 3 master-eligible düğüm, ≥1 replika, güvenlik açık |
-| Kafka dinleyicileri PLAINTEXT (şifreleme, kimlik doğrulama yok) | TLS + SASL; IP kişisel veri (KVKK, Z10) |
-| Spark yerel kip (tek JVM, `spark.driver.memory 1g`, `spark.sql.shuffle.partitions 8`) | Spark kümesi; bu makinede basit bir sorgu 1× ölçekte 1 günlük veride ~194 s, 365 günde ~19,6 saat sürerdi (Parquet zstd, doğrusal tahmin, `kanit/olcek-hesabi-v2.txt`) |
+| Kafka 4.0.0, confluent-kafka/librdkafka 2.6.1 | Tek broker, KRaft; `web-loglari` 71 bölüm, RF=1. Anahtar `ip+yol_norm`, üretici `acks=all` ve idempotent. Bölüm içi sıra var, bölümler arası yok. |
+| Spark 3.5.3 / Java 17, Delta Lake 3.2.1, hadoop-aws 3.3.4 | Yerel `local[*]`, sürücü 1 GiB, shuffle 8; tek makinenin CPU, bellek ve diski sınırlayıcıdır. Akışta tekrar ayıklama watermark ile sınırlıdır. |
+| SeaweedFS 4.48, S3 API | Ham: `s3a://ham/log/tarih=.../` ve boyut tablosu `s3a://ham/boyut/log/`; işlenmiş: `s3a://islenmis/` ve `s3a://islenmis/z8/<deney>/olaylar`; tablolar: `s3a://tablolar/`. Yerel çoğaltma `000`. |
+| Delta tabloları | `s3a://tablolar/log_olay`, `s3a://tablolar/log_karantina`, `s3a://tablolar/log_t1_saat`, `s3a://tablolar/log_t2_hata_yol`; toplu veri Delta v2'ye ulaşmıştır. |
+| Elasticsearch 8.15.3 | `z6z9-es01-oran` ve `z6z9-es01-yollar` özetleri; `dynamic: strict`, tarih `date`, yol `keyword`, sayı `long`, oran/süre `double`, eşik `boolean`. `yol_norm` metin alt alanında `standard` analizör; kesin eşleşme ve toplama ana `keyword` alanında. |
+| Python | Üretici/araçlar Python 3.12.16; güncel Z10 grafikleri Windows Python 3.12 ve Matplotlib 3.10.0 ile. |
 
-## Onay
+## Yerel kurulum ve üretim hedefi
 
-Yönerge Adım 5: "şemanın taslağı depoda duruyor ve grubun üç üyesi de üzerinde anlaşmış". Taslak depoda; **Üye A, Üye B, Üye C onayı alınmadı** (bekliyor).
+| Yerel sınırlama | Önerilen üretim hedefi; doğrulanmış uygulama değil |
+|---|---|
+| Tek Kafka broker, RF=1 | En az 3 broker, RF=3, `min.insync.replicas=2`, `acks=all`; ISR yetersizse yazmayı reddetme |
+| Tek SeaweedFS düğümü ve `replication=000` | Çok düğümlü çoğaltma veya çok bölgeli nesne deposu; TLS ve yetki denetimi |
+| Tek ES düğümü, replika 0 ve güvenlik kapalı | Çok düğüm, replika, kimlik doğrulama ve TLS; arama önbelleği ve bayatlık davranışı ayrıca tasarlanır |
+| Spark yerel 1 GiB sürücü | Dağıtık Spark kaynakları ve durum deposu, gerçek iş yüküyle kapasite ölçümü |
+
+Bu öneriler tek makinedeki deney sonuçlarından çıkarılmış tasarım hedefleridir; çoğaltma, ağ bölünmesi ve üretim gecikmesi ayrıca doğrulanmalıdır. Akıştaki iki checkpoint ve deterministik ES belge kimliği belirli tekrar denemelerini destekler, tüm hata anlarında uçtan uca exactly-once garantisi kanıtlanmış değildir.
