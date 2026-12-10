@@ -1,5 +1,7 @@
 # DEVAM — devralan üye ve yapay zekâ aracı için devam raporu
 
+> **Güncelleme 2026-12-10, Windows-Yerel:** Aşağıdaki 9 Aralık devir metni tarihsel bağlamdır; çelişkide bu güncelleme ve `adim-04.md`/`adim-05.md` geçerlidir. Z8 yapıldı ve yerel commit `9cf0f10` oluşturuldu; gerçek tepe kapasitesi ve uçtan uca çökme garantisi doğrulanmadı. Z6/Z9 için pencere özetleri, strict Elasticsearch eşlemesi, arama/toplama ve üç sorguda p99 ölçümü tamamlandı. Kanıtlar `kanit/adim05-*`, rapor `rapor-parcalari/adim-05.md`. Sıcak Kafka bölümü riski Z11'e `rapor-parcalari/z11-on-notlar.md` ile aktarıldı; Z11'in gerçek arıza deneyi henüz yapılmadı. Devam: Z10 KVKK, Z11 deneyleri, Z0, Z12 ve sunum/teslim; hiçbir şeyi silmeden veya GitHub'a göndermeden önce proje onay kuralına uyun. Bu aşamalarda OpenAI Codex kullanımı YZ beyanına eklenmeli.
+
 Yazıldığı an: **2026-12-09, Adım 3 sonu** (yönerge Adım 1–8 ve 10 bitti). Bu dosya tek başına yeterli olacak biçimde yazıldı: bu depoyu ilk kez açan biri önceki sohbetleri görmeden devam edebilmeli.
 Önceki işlerin hepsi tek bir makinede yapıldı: **Mac-M2-16GB** (macOS, 8 CPU, ana makine 16 GiB, Docker'a 7,75 GiB; adim-01). Kullanılan yapay zekâ aracı Claude Code'du (§a.6).
 
@@ -88,16 +90,16 @@ Hepsi onaylandı. Kaynak: CLAUDE.md'deki numaralı kararlar ve adım raporları.
 | **Z3** Bölümleme, çoğaltma, tutarlılık | 7 | **bitti** (Kafka anahtarının uygulanması Adım 11'de) | Üye A | En dolu ÷ ortalama: ip 2,522 → `ip+yol_norm` 1,460 (tuzlama c 1,231); 5.942 tekrar; alım C / sunum A; PACELC | `kanit/adim02-z3-*.txt`, `adim02-cogaltma-kit.txt` |
 | **Z4** Nesne deposu ve dosya düzeni | 3 | **bitti** | Üye C | 112 → 14 dosya, sorgu 0,409 → 0,221 s; OPTIMIZE 9 → 1; atomik rename yok (Z7 deneyi) | `kanit/adim02-z4-dosya.txt`, `adim03-optimize.txt` |
 | **Z5** Toplu işleme | 10 | **bitti** | Üye B | explain-1/2 yorumu; Spark UI (stage 38: 6,8 s, en çok ÷ medyan 1,014); broadcast 4,271 ↔ 4,694 s; map/shuffle/reduce yazısı | `kanit/explain-1.txt`, `explain-2.txt`, `spark-ui-1.png`, `spark-ui-2.png`, `adim03-broadcast-olcum.txt` |
-| **Z6** Servis deposu | 4 | **yapılmadı** | Üye B | Karar var: Elasticsearch. Erişim deseni tablosu, veri modeli, p99 ölçümü yok | — |
+| **Z6** Servis deposu | 4 | **temel gereksinimler tamamlandı** | Üye B | Pencere özeti; 3 sorgu p99 20,66 / 8,88 / 15,33 ms; küçük veri ve tek istemci | `adim-05.md`, `kanit/adim05-servis-arama.json` |
 | **Z7** Tablo biçimi | 5 | **bitti** | Üye B | 10 kesme deneyi: Delta hep 3.000.000 satır `surum=0`; çıplak Parquet ya veri kaybı ya hatasız %21,4 yarım okuma; `versionAsOf` 0/1/2 = 2.992.373 / 3.206.125 / 3.206.125 | `kanit/delta-atomik-*.txt`, `adim03-z7-ekle.txt`, `adim03-optimize.txt` |
-| **Z8** Akış hattı | 10 | **yapılmadı** | Üye C | — | — |
-| **Z9** Arama | 3 | **yapılmadı** | Üye C | — | — |
+| **Z8** Akış hattı | 10 | **deneyler yapıldı; tepe kapasite doğrulanmadı** | Üye C | 71 bölümde sıcak nokta; watermark ve S3 yeniden başlatma deneyleri | `adim-04.md`, `z11-on-notlar.md` |
+| **Z9** Arama | 3 | **temel gereksinimler tamamlandı** | Üye C | Strict mapping, standard alt alan, yol araması ve toplama | `adim-05.md`, `kanit/adim05-servis-arama.json` |
 | **Z10** Veri kalitesi ve bulgular | 7 | **kısmi** | Üye A | Kirli veri tablosu (karantina 1.690, tekrar 5.942; Adım 2 ile tutarlı) ve G1/G2 bulgularıyla bitti. **KVKK notunun son hâli yok** (ham katmanda IP sorunu) | adim-03 §5, §7; `kanit/g1-saatlik-trafik.png`, `g2-hata-yollari.png`, `adim03-grafik-bulgular.txt` |
-| **Z11** Nerede kırılır? | **20** | **yapılmadı** | Deneyler A/B/C, derleme ortak | Hazır malzeme: Adım 1'deki S3 sağlık denetimi arızası; Z7 atomik deneyi (S3'te atomik rename yok → sessiz yarım okuma) | `kanit/delta-atomik-parquet-*.txt`, adim-01 Sorun 4 |
+| **Z11** Nerede kırılır? | **20** | **ön not var; arıza deneyi eksik** | Deneyler A/B/C, derleme ortak | Kafka sıcak bölümü ve kapasite riski; önceki S3 ve Z7 kanıtları | `rapor-parcalari/z11-on-notlar.md`, `kanit/delta-atomik-parquet-*.txt` |
 | **Z12** YZ beyanı + rapor düzeni + çalıştırılabilirlik | 5 | **yapılmadı** | Ortak | README sıfırdan rehber olarak yazıldı; başka makinede **denenmedi** | `README.md` |
 | **Sunum** ve sorulara cevap | 10 | **yapılmadı** | Ortak | — | — |
 
-Toplam 100 puan. Bitenler: Z1, Z2, Z3, Z4, Z5, Z7 (33 puan). Kısmi: Z0, Z10 (15 puan). Kalanlar: Z6, Z8, Z9, Z11, Z12, sunum (52 puan).
+Toplam 100 puan. Z6/Z9'un temel kanıtları ve Z8 deneyleri eklendi. Z0, Z10, Z11, Z12 ve sunum/teslim işleri sürüyor; Z8 tepe yük kapasitesi doğrulanmadı.
 
 ## d. Yeni makinede kurulum ve mevcut duruma gelme
 
@@ -126,7 +128,7 @@ Kurulum [README.md](README.md) §1–§4'te. Kontrol listesi:
 
 Rapor bölüm numaraları yönerge Bölüm 6'ya göredir. Her adım bitince `rapor-parcalari/adim-NN.md` yazılır (sıradaki `adim-04.md`), yerel commit atılır, terminale en fazla 8 satır özet verilir.
 
-### 1) Yönerge Adım 11 — Akış hattı · Z8 (10 puan) · Üye C
+### 1) Yönerge Adım 11 — Akış hattı · Z8 (tarihsel plan; sonuçlar adim-04.md)
 
 **Ne yapılacak:**
 
@@ -174,7 +176,7 @@ Rapor bölüm numaraları yönerge Bölüm 6'ya göredir. Her adım bitince `rap
 **Bitti sayılır:** iki geç veri oranının ölçümü ve yeniden başlatma deneyinin sonucu raporda.
 **Bu adımda yapılabilir:** Z11 Kafka durdurma deneyi (Üye C, §4).
 
-### 2) Yönerge Adım 9 + 12 — Elasticsearch: servis deposu ve arama · Z6 (4) Üye B · Z9 (3) Üye C
+### 2) Yönerge Adım 9 + 12 — Z6/Z9 (tarihsel plan; sonuçlar adim-05.md)
 
 - `docker compose --profile arama up -d`; örnek: `docker compose exec araclar python araclar/arama_ornek.py`.
   - `araclar` kapsayıcısında `elasticsearch` Python istemcisi var.

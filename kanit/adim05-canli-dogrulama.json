@@ -1,0 +1,16 @@
+{
+  "oran": {
+    "belge": 15,
+    "dynamic": "strict",
+    "ham_ip_var": false
+  },
+  "yollar": {
+    "belge": 155,
+    "dynamic": "strict",
+    "ham_ip_var": false
+  },
+  "strict_test": {
+    "http": 400,
+    "hata_turu": "strict_dynamic_mapping_exception"
+  }
+}

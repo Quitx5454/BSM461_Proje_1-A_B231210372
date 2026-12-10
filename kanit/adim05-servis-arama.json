@@ -1,0 +1,362 @@
+{
+  "belge_sayilari": {
+    "oran": 15,
+    "yollar": 155
+  },
+  "son_pencere_sonu": "2026-12-10T19:40:00.000Z",
+  "mappings": {
+    "oran": {
+      "window": {
+        "properties": {
+          "start": {
+            "type": "date"
+          },
+          "end": {
+            "type": "date"
+          }
+        }
+      },
+      "yayin_zamani_utc": {
+        "type": "date"
+      },
+      "durumlu": {
+        "type": "long"
+      },
+      "hata": {
+        "type": "long"
+      },
+      "oran": {
+        "type": "double"
+      },
+      "esik_asildi": {
+        "type": "boolean"
+      }
+    },
+    "yollar": {
+      "window": {
+        "properties": {
+          "start": {
+            "type": "date"
+          },
+          "end": {
+            "type": "date"
+          }
+        }
+      },
+      "yayin_zamani_utc": {
+        "type": "date"
+      },
+      "yol_norm": {
+        "type": "keyword",
+        "fields": {
+          "metin": {
+            "type": "text",
+            "analyzer": "standard"
+          }
+        }
+      },
+      "istek": {
+        "type": "long"
+      },
+      "ortalama_ms": {
+        "type": "double"
+      },
+      "p95_ms": {
+        "type": "double"
+      }
+    }
+  },
+  "analizor": {
+    "tokens": [
+      {
+        "token": "api",
+        "start_offset": 1,
+        "end_offset": 4,
+        "type": "<ALPHANUM>",
+        "position": 0
+      },
+      {
+        "token": "arama",
+        "start_offset": 5,
+        "end_offset": 10,
+        "type": "<ALPHANUM>",
+        "position": 1
+      }
+    ]
+  },
+  "sorgular": {
+    "son_hata": {
+      "index": "z6z9-es01-oran",
+      "sorgu": {
+        "size": 1,
+        "sort": [
+          {
+            "window.end": "desc"
+          }
+        ]
+      },
+      "sonuc": {
+        "took": 1,
+        "timed_out": false,
+        "_shards": {
+          "total": 1,
+          "successful": 1,
+          "skipped": 0,
+          "failed": 0
+        },
+        "hits": {
+          "total": {
+            "value": 15,
+            "relation": "eq"
+          },
+          "max_score": null,
+          "hits": [
+            {
+              "_index": "z6z9-es01-oran",
+              "_id": "2fd32a7617df46e672fe7bb823921334f95be4910fc1a8cb1635ee23486b15bc",
+              "_score": null,
+              "_source": {
+                "window": {
+                  "start": "2026-12-10T19:35:00.000Z",
+                  "end": "2026-12-10T19:40:00.000Z"
+                },
+                "durumlu": 949,
+                "hata": 36,
+                "oran": 0.037934668071654375,
+                "esik_asildi": false,
+                "yayin_zamani_utc": "2026-12-10T19:40:28.143276+00:00"
+              },
+              "sort": [
+                1796931600000
+              ]
+            }
+          ]
+        }
+      },
+      "istatistik": {
+        "p50_ms": 5.896425000173622,
+        "p95_ms": 13.042103000771021,
+        "p99_ms": 20.657811000091897,
+        "es_took_p99_ms": 9,
+        "tekrar": 300
+      }
+    },
+    "yol_arama": {
+      "index": "z6z9-es01-yollar",
+      "sorgu": {
+        "size": 10,
+        "query": {
+          "bool": {
+            "filter": [
+              {
+                "term": {
+                  "yol_norm": "/api/arama"
+                }
+              },
+              {
+                "term": {
+                  "window.end": "2026-12-10T19:40:00.000Z"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "sonuc": {
+        "took": 1,
+        "timed_out": false,
+        "_shards": {
+          "total": 1,
+          "successful": 1,
+          "skipped": 0,
+          "failed": 0
+        },
+        "hits": {
+          "total": {
+            "value": 1,
+            "relation": "eq"
+          },
+          "max_score": 0.0,
+          "hits": [
+            {
+              "_index": "z6z9-es01-yollar",
+              "_id": "3e265de197a6d45d1569960087a0e4d696db6f2cecb0803420be1b9e0b09cc32",
+              "_score": 0.0,
+              "_source": {
+                "window": {
+                  "start": "2026-12-10T19:35:00.000Z",
+                  "end": "2026-12-10T19:40:00.000Z"
+                },
+                "yol_norm": "/api/arama",
+                "istek": 59,
+                "ortalama_ms": 185.45084745762713,
+                "p95_ms": 675.7,
+                "yayin_zamani_utc": "2026-12-10T19:40:29.360122+00:00"
+              }
+            }
+          ]
+        }
+      },
+      "istatistik": {
+        "p50_ms": 4.37243899978057,
+        "p95_ms": 6.62746999933006,
+        "p99_ms": 8.881851000296592,
+        "es_took_p99_ms": 4,
+        "tekrar": 300
+      }
+    },
+    "yol_toplama": {
+      "index": "z6z9-es01-yollar",
+      "sorgu": {
+        "size": 0,
+        "query": {
+          "term": {
+            "window.end": "2026-12-10T19:40:00.000Z"
+          }
+        },
+        "aggs": {
+          "yollar": {
+            "terms": {
+              "field": "yol_norm",
+              "size": 20,
+              "order": {
+                "ortalama_sure": "desc"
+              }
+            },
+            "aggs": {
+              "ortalama_sure": {
+                "avg": {
+                  "field": "ortalama_ms"
+                }
+              }
+            }
+          }
+        }
+      },
+      "sonuc": {
+        "took": 1,
+        "timed_out": false,
+        "_shards": {
+          "total": 1,
+          "successful": 1,
+          "skipped": 0,
+          "failed": 0
+        },
+        "hits": {
+          "total": {
+            "value": 13,
+            "relation": "eq"
+          },
+          "max_score": null,
+          "hits": []
+        },
+        "aggregations": {
+          "yollar": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": [
+              {
+                "key": "/api/arama",
+                "doc_count": 1,
+                "ortalama_sure": {
+                  "value": 185.45084745762713
+                }
+              },
+              {
+                "key": "/hesabim",
+                "doc_count": 1,
+                "ortalama_sure": {
+                  "value": 117.11999999999999
+                }
+              },
+              {
+                "key": "/urun/{id}",
+                "doc_count": 1,
+                "ortalama_sure": {
+                  "value": 54.131594202898555
+                }
+              },
+              {
+                "key": "/giris",
+                "doc_count": 1,
+                "ortalama_sure": {
+                  "value": 53.604000000000006
+                }
+              },
+              {
+                "key": "/",
+                "doc_count": 1,
+                "ortalama_sure": {
+                  "value": 48.92115384615385
+                }
+              },
+              {
+                "key": "/static/logo.png",
+                "doc_count": 1,
+                "ortalama_sure": {
+                  "value": 47.665454545454544
+                }
+              },
+              {
+                "key": "/sepet",
+                "doc_count": 1,
+                "ortalama_sure": {
+                  "value": 43.20454545454545
+                }
+              },
+              {
+                "key": "/yardim",
+                "doc_count": 1,
+                "ortalama_sure": {
+                  "value": 41.63518518518518
+                }
+              },
+              {
+                "key": "/kampanya",
+                "doc_count": 1,
+                "ortalama_sure": {
+                  "value": 41.03214285714286
+                }
+              },
+              {
+                "key": "/urunler",
+                "doc_count": 1,
+                "ortalama_sure": {
+                  "value": 40.557894736842115
+                }
+              },
+              {
+                "key": "/odeme",
+                "doc_count": 1,
+                "ortalama_sure": {
+                  "value": 39.990196078431374
+                }
+              },
+              {
+                "key": "/static/app.js",
+                "doc_count": 1,
+                "ortalama_sure": {
+                  "value": 38.261818181818185
+                }
+              },
+              {
+                "key": "/api/stok/{id}",
+                "doc_count": 1,
+                "ortalama_sure": {
+                  "value": 34.26222222222221
+                }
+              }
+            ]
+          }
+        }
+      },
+      "istatistik": {
+        "p50_ms": 4.232880999552435,
+        "p95_ms": 9.13890799984074,
+        "p99_ms": 15.327854000133811,
+        "es_took_p99_ms": 6,
+        "tekrar": 300
+      }
+    }
+  }
+}

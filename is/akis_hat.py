@@ -22,9 +22,12 @@ ap.add_argument("--esik", type=float, required=True)
 ap.add_argument("--available-now", action="store_true")
 ap.add_argument("--max-offsets", type=int, default=0)
 ap.add_argument("--es-cikti", action="store_true", help="pencere güncellemelerini Elasticsearch'e yaz")
+ap.add_argument("--es-on-ek", help="Elasticsearch indeks öneki; varsayılan z8-<deney>")
 args = ap.parse_args()
 if not re.fullmatch(r"[a-z0-9-]+", args.deney):
     ap.error("deney adı yalnızca küçük harf, rakam ve tire içermeli")
+if args.es_on_ek and not re.fullmatch(r"[a-z0-9][a-z0-9-]*", args.es_on_ek):
+    ap.error("ES öneki küçük harf, rakam ve tire içermeli")
 if not 0 <= args.esik <= 1:
     ap.error("eşik 0 ile 1 arasında olmalı")
 
@@ -86,7 +89,8 @@ else:
                     identity = [record["window"]["start"], record["window"]["end"], record.get("yol_norm")]
                     doc_id = hashlib.sha256(json.dumps(identity, ensure_ascii=True).encode("utf-8")).hexdigest()
                     record["yayin_zamani_utc"] = yayin_zamani
-                    operations.append(json.dumps({"index": {"_index": "z8-" + args.deney + "-" + name, "_id": doc_id}}))
+                    prefix = args.es_on_ek or "z8-" + args.deney
+                    operations.append(json.dumps({"index": {"_index": prefix + "-" + name, "_id": doc_id}}))
                     operations.append(json.dumps(record, ensure_ascii=False))
                 payload = ("\n".join(operations) + "\n").encode("utf-8")
                 request = urllib.request.Request("http://elasticsearch:9200/_bulk", data=payload,

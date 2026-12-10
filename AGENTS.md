@@ -41,6 +41,7 @@
 17. **Z8 bölüm sayısı ve eşik** (2026-12-10, kullanıcı onayı): `web-loglari` 71 bölüm; 5xx uyarı eşiği %15. 71, tek bölümlü temizleme deneyinin üç tekrar ortalamasından yapılan doğrusal planlama tahminidir; tepe yükün karşılandığı gösterilmemiştir. Yerel Kafka tek broker ve RF=1 kullanır.
 18. **Z8 pencere ve watermark** (2026-12-10, kullanıcı onayı): 5 dakika pencere, 1 dakika kayma, 10 dakika watermark; sonuçlar update ile geç veriye göre değişebilir. İki dakikalık watermark %5 geç veri deneyinde geçerli tekil kayıtların %2,38'ini kaçırdı; 10 dakikalık deneyde eksik görülmedi. Ayrıntı ve sınırlar `rapor-parcalari/adim-04.md` içindedir.
 19. **Z8 bölüm anahtarı korunur** (2026-12-10, kullanıcı onayı): `ip+yol_norm` ve anahtar bazında bölüm içi sıralama korunur. 71 bölümde 20.038 mesajlık deneyde en dolu/ortalama 8,21 bulundu; sıcak bölüm riski ve tepe kapasitesinin doğrulanmadığı raporda belirtilir.
+20. **Z6/Z9 servis modeli** (2026-12-10, kullanıcı onayı): Elasticsearch'te pencere bazlı hata oranı ve yol özetleri tutulur; olay düzeyinde arama bu kapsamda yoktur. Ham IP servis indeksine yazılmaz. Ayrıntı ve ölçümler `rapor-parcalari/adim-05.md` içindedir.
 
 ### Devir (Adım 3 sonu)
 - Kalan adımlar (yönerge Adım 9, 11–18) başka bir üyenin bilgisayarında yapılacak. Devam raporu: `DEVAM.md`. Sıfırdan kurulum: `README.md` (kitin README'si `kit-README.md`).

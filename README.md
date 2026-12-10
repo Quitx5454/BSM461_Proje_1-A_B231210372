@@ -141,3 +141,14 @@ docker compose exec -T araclar python uretici/uretici.py --grup B231210372 --sab
 ```
 
 İlk iş S3'e maskelenmiş ve ayıklanmış olayları yazar; S3 yolu oluşunca ikinci iş başlatılır. İkinci iş pencere sonuçlarını gösterir, `--es-cikti` ile deney adına özgü Elasticsearch indekslerine yazar ve deney kanıtını `kanit/` altına ekler. Elasticsearch'ün çalışıyor olması gerekir. Her iki Spark işi için de ayrı terminal gerekir; üretici üçüncü terminalde çalışır. `--available-now` mevcut Kafka kayıtlarını işleyip çıkmak için kullanılır. Yeniden başlatmada aynı deney adı checkpoint'i korur; yeni deney bağımsız bir ad kullanmalıdır. Onaylanan seçim 10 dakikalık watermark ve bir dakikalık kaymadır. Elasticsearch eşlemesi ve uçtan uca garanti daha kapsamlı doğrulama gerektirir.
+
+## 8. Z6/Z9 servis indeksleri ve sorgu ölçümü
+
+Onaylanan model olayları değil, beş dakikalık pencere özetlerini sunar. `z6z9-es01-oran` ve `z6z9-es01-yollar` açık eşlemeli indekslerdir; tam yol filtresi `yol_norm` keyword alanından, kelime araması isteğe bağlı `yol_norm.metin` alanından yapılır. Deneylerde kullanılan 170 belge `z8-es01-*` özetlerinden kopyalandı. Sıfırdan oluşturma ve p99 ölçümü:
+
+```powershell
+docker compose exec -T -e MAKINE=Windows-Yerel araclar python analiz/adim05_servis.py
+docker compose exec -T -e MAKINE=Windows-Yerel araclar python analiz/adim05_dogrula.py
+```
+
+İlk komut yalnızca ilgili hedef indeksler henüz yoksa çalışır; mevcut servis sonuçlarını eski özetlerle ezmemek için var olan indekste durur. Önce Z8'in `z8-es01-*` indeksleri ve Elasticsearch çalışır durumda olmalıdır. Sonraki akış güncellemeleri için §7'deki analiz komutuna `--es-on-ek z6z9-es01` eklenir; temizleme ve analiz aynı `--deney` adını paylaşmalıdır. `adim05_servis.py` her sorgu için 20 ısınma ve 300 ölçüm yapar; bütün tekrarları `olcumler.csv` dosyasına ekler. Ölçülen küçük veri ve tek istemcili p99 değerleri gerçek tepe yük garantisi değildir. Model, sorgular ve sınırlar [adim-05.md](rapor-parcalari/adim-05.md) içinde.
