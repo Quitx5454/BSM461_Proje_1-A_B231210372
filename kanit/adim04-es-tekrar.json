@@ -1,0 +1,12 @@
+{
+  "oran": {
+    "once": 15,
+    "sonra": 15,
+    "tekrar_yazilan": 15
+  },
+  "yollar": {
+    "once": 155,
+    "sonra": 155,
+    "tekrar_yazilan": 155
+  }
+}

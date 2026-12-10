@@ -1,0 +1,26 @@
+{
+  "oran": {
+    "belge_sayisi": 15,
+    "alanlar": [
+      "durumlu",
+      "esik_asildi",
+      "hata",
+      "oran",
+      "window",
+      "yayin_zamani_utc"
+    ],
+    "ham_ip_alani_var": false
+  },
+  "yollar": {
+    "belge_sayisi": 155,
+    "alanlar": [
+      "istek",
+      "ortalama_ms",
+      "p95_ms",
+      "window",
+      "yayin_zamani_utc",
+      "yol_norm"
+    ],
+    "ham_ip_alani_var": false
+  }
+}

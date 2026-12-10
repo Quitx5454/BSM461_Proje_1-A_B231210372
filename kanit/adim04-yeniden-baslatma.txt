@@ -1,0 +1,7 @@
+Z8 yeniden başlatma deneyi — Windows-Yerel
+Konu z8-gec05; deney yeniden01; 10 dakika watermark; en fazla 3000 offset/parti.
+İlk çalışma kapsayıcı içinde timeout -s TERM 25 ile kesildi; docker komutu 1 ile bitti.
+Kesme sonrası S3 listesinde checkpoint-temiz/offsets/0 vardı; commits/ altında tamamlanmış parti kaydı ve _spark_metadata altında tamamlanmış parti kaydı görünmedi.
+Aynı komut ve aynı checkpoint ile yeniden başlatıldı ve iş sonlandı.
+adim04-yeniden01-sayim.json: 15030 Kafka mesajı; 13 kusurlu mesaj; geçerli mesajlarda 30 tekrar; 14987 geçerli tekil kayıt; S3'te 14987 kayıt; exceptAll karşılaştırmasında eksik 0, fazla 0.
+Bu deney tek bir kesme anını kapsar; bütün arıza koşullarına veya pencere çıktısına genellenemez.

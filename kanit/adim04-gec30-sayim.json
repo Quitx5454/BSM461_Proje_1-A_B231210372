@@ -1,0 +1,10 @@
+{
+  "kafka_mesaj": 15025,
+  "gecerli_mesaj": 15015,
+  "tekil_gecerli": 14990,
+  "s3_temiz": 14990,
+  "kirli_mesaj": 10,
+  "tekrar": 25,
+  "eksik_veya_fazla": 0,
+  "gecikme_p80_s": 203.2300000190735
+}

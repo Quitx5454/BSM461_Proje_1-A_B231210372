@@ -127,3 +127,17 @@ analiz/               Python analiz betikleri: olcum.py (ölçüm yazıcı), adi
 kanit/                ölçümler (olcumler.csv), günlükler, explain-*.txt, spark-ui-*.png, grafikler, senaryo.txt, ortam.png
 rapor-parcalari/      adim-01.md … adim-03.md, mimari.md
 ```
+
+## 7. Z8 akış denemesi (geliştirme aşaması)
+
+`uretici/uretici.py`, kit üreticisinin kopyasıdır. Yalnızca log akışının Kafka anahtarı, IP ve normalleştirilmiş yolun JSON dizisi olacak şekilde değiştirilmiştir; kit dosyasına dokunulmamıştır. Tek brokerli yerel `web-loglari` konusu 71 bölüm ve RF=1 ile oluşturulmuştur. Bu bölüm sayısı kapasite garantisi değildir; bk. `rapor-parcalari/adim-04.md`.
+
+İki ayrı PowerShell penceresinde, kullanılmamış bir deney adıyla aşağıdaki işler çalıştırılabilir (örnek, sürekli çalışma; durdurmak için Ctrl+C):
+
+```powershell
+docker compose exec -T -e MAKINE=Windows-Yerel spark spark-submit is/akis_hat.py --asama temizle --deney ornek1 --konu web-loglari --esik 0.15
+docker compose exec -T -e MAKINE=Windows-Yerel spark spark-submit is/akis_hat.py --asama analiz --deney ornek1 --esik 0.15 --es-cikti
+docker compose exec -T araclar python uretici/uretici.py --grup B231210372 --sablon log --konu web-loglari --hiz 50 --sure 60
+```
+
+İlk iş S3'e maskelenmiş ve ayıklanmış olayları yazar; S3 yolu oluşunca ikinci iş başlatılır. İkinci iş pencere sonuçlarını gösterir, `--es-cikti` ile deney adına özgü Elasticsearch indekslerine yazar ve deney kanıtını `kanit/` altına ekler. Elasticsearch'ün çalışıyor olması gerekir. Her iki Spark işi için de ayrı terminal gerekir; üretici üçüncü terminalde çalışır. `--available-now` mevcut Kafka kayıtlarını işleyip çıkmak için kullanılır. Yeniden başlatmada aynı deney adı checkpoint'i korur; yeni deney bağımsız bir ad kullanmalıdır. Onaylanan seçim 10 dakikalık watermark ve bir dakikalık kaymadır. Elasticsearch eşlemesi ve uçtan uca garanti daha kapsamlı doğrulama gerektirir.

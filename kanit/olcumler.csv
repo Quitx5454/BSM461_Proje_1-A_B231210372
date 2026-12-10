@@ -493,3 +493,153 @@ tarih,adim,ne_olculdu,kosul,tekrar_no,deger,birim,makine
 2026-12-09 16:20,adim-03,OPTIMIZE ile olusan log_olay surumu,Delta OPTIMIZE log_olay WHERE tarih='2026-12-08'; Uye C onayi,1,2,surum,Mac-M2-16GB
 2026-12-09 16:20,adim-03,OPTIMIZE sonrasi tarih=2026-12-08 satir (once ile ayni olmali),Delta OPTIMIZE log_olay WHERE tarih='2026-12-08'; Uye C onayi,1,427540,satir,Mac-M2-16GB
 2026-12-09 16:22,adim-03,analiz/adim03_grafikler.py duvar saati (docker compose exec dahil),G1+G2 PNG; matplotlib 3.11.2; tek calistirma,1,0.88,s,Mac-M2-16GB
+2026-12-09 21:24,adim-03,"Z10 olay_zamani eksik ya da null (Spark, semali okuma)",toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,0,satir,Windows-Yerel
+2026-12-09 21:24,adim-03,"Z10 ip eksik ya da null (Spark, semali okuma)",toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,872,satir,Windows-Yerel
+2026-12-09 21:24,adim-03,"Z10 yontem eksik ya da null (Spark, semali okuma)",toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,818,satir,Windows-Yerel
+2026-12-09 21:24,adim-03,"Z10 yol eksik ya da null (Spark, semali okuma)",toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,889,satir,Windows-Yerel
+2026-12-09 21:24,adim-03,"Z10 durum eksik ya da null (Spark, semali okuma)",toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,928,satir,Windows-Yerel
+2026-12-09 21:24,adim-03,"Z10 bayt eksik ya da null (Spark, semali okuma)",toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,875,satir,Windows-Yerel
+2026-12-09 21:24,adim-03,"Z10 sure_ms eksik ya da null (Spark, semali okuma)",toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,876,satir,Windows-Yerel
+2026-12-09 21:24,adim-03,"Z10 ajan eksik ya da null (Spark, semali okuma)",toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,891,satir,Windows-Yerel
+2026-12-09 21:24,adim-03,Ham satir (toplu_hat okudu),toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,3000000,satir,Windows-Yerel
+2026-12-09 21:24,adim-03,Z10 karantina kusur=ip,toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,872,satir,Windows-Yerel
+2026-12-09 21:24,adim-03,Z10 karantina kusur=yontem,toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,818,satir,Windows-Yerel
+2026-12-09 21:24,adim-03,Z10 karantina toplam,toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,1690,satir,Windows-Yerel
+2026-12-09 21:24,adim-03,Z10 karantinada fazladan kopya (ayiklanmadi),toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,5,satir,Windows-Yerel
+2026-12-09 21:25,adim-03,Z10 temiz satir tekrar ayiklamadan once,toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,2998310,satir,Windows-Yerel
+2026-12-09 21:25,adim-03,Z10 ayiklanan tekrar (tam kayit),toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,5937,satir,Windows-Yerel
+2026-12-09 21:25,adim-03,Temiz olay tablosu satir,toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,2992373,satir,Windows-Yerel
+2026-12-09 21:25,adim-03,Z10 ana tabloda null yol,toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,885,satir,Windows-Yerel
+2026-12-09 21:25,adim-03,Z10 ana tabloda null durum,toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,927,satir,Windows-Yerel
+2026-12-09 21:25,adim-03,Z10 ana tabloda null sure_ms,toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,876,satir,Windows-Yerel
+2026-12-09 21:25,adim-03,Z10 ana tabloda null bayt,toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,871,satir,Windows-Yerel
+2026-12-09 21:25,adim-03,Z10 ana tabloda null ajan,toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,890,satir,Windows-Yerel
+2026-12-09 21:25,adim-03,Z10 ana tabloda null ulke,toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,0,satir,Windows-Yerel
+2026-12-09 21:25,adim-03,Z10 ana tabloda null kurum_turu,toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,0,satir,Windows-Yerel
+2026-12-09 21:25,adim-03,Z10 ana tabloda null ip_maskeli,toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,0,satir,Windows-Yerel
+2026-12-09 21:25,adim-03,Temiz olay tablosu veri dosyasi,toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik; repartition(tarih),1,14,dosya,Windows-Yerel
+2026-12-09 21:25,adim-03,T2 toplam istek = temiz olay satiri mi,toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,1,1=evet,Windows-Yerel
+2026-12-09 21:25,adim-03,Ham yol duzeyi en buyuk z (5xx),toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik; 1000 ham yol ({id} gruplari),1,3.666,z,Windows-Yerel
+2026-12-09 21:25,adim-03,Ham yol duzeyi en buyuk z (ortalama sure_ms),toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik; 1000 ham yol,1,3.895,z,Windows-Yerel
+2026-12-09 21:25,adim-03,En sik IP payi (duzeltilmis) bütün tablo,toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,27.82,%,Windows-Yerel
+2026-12-09 21:25,adim-03,En sik IP payi (duzeltilmis) son 3 gün (tarih >= 2026-12-06),toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik,1,27.88,%,Windows-Yerel
+2026-12-09 21:25,adim-03,toplu_hat asama suresi: 0. ham veri ve kirli sayımı,"toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik; tek calistirma; bilgi amacli, karsilastirmada kullanilmaz",1,11.5,s,Windows-Yerel
+2026-12-09 21:25,adim-03,toplu_hat asama suresi: 1. karantina tablosu,"toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik; tek calistirma; bilgi amacli, karsilastirmada kullanilmaz",1,32.3,s,Windows-Yerel
+2026-12-09 21:25,adim-03,toplu_hat asama suresi: 2. temiz olay tablosu,"toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik; tek calistirma; bilgi amacli, karsilastirmada kullanilmaz",1,31.0,s,Windows-Yerel
+2026-12-09 21:25,adim-03,toplu_hat asama suresi: 3. T2: en çok hata üreten yollar,"toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik; tek calistirma; bilgi amacli, karsilastirmada kullanilmaz",1,13.5,s,Windows-Yerel
+2026-12-09 21:25,adim-03,toplu_hat asama suresi: 4. T1: günün saatine göre trafik,"toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik; tek calistirma; bilgi amacli, karsilastirmada kullanilmaz",1,4.1,s,Windows-Yerel
+2026-12-09 21:25,adim-03,toplu_hat asama suresi: 6. T2 analizi,"toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik; tek calistirma; bilgi amacli, karsilastirmada kullanilmaz",1,12.4,s,Windows-Yerel
+2026-12-09 21:25,adim-03,toplu_hat asama suresi: 7. çarpıklık (düzeltilmiş pay),"toplu_hat.py; s3://ham/log/ 14 gun; broadcast acik; tek calistirma; bilgi amacli, karsilastirmada kullanilmaz",1,2.9,s,Windows-Yerel
+2026-12-09 21:31,adim-03,Z7 ek parti ham satir,s3a://ham/log/tarih=2026-12-08/parca-5e4e2346.jsonl,1,214285,satir,Windows-Yerel
+2026-12-09 21:32,adim-03,Z7 ek parti karantina,s3a://ham/log/tarih=2026-12-08/parca-5e4e2346.jsonl,1,126,satir,Windows-Yerel
+2026-12-09 21:32,adim-03,Z7 ek parti temiz (parti ici ayiklamadan sonra),s3a://ham/log/tarih=2026-12-08/parca-5e4e2346.jsonl,1,213752,satir,Windows-Yerel
+2026-12-09 21:32,adim-03,Z7 ek partide tabloda zaten var olan (tam kayit),s3a://ham/log/tarih=2026-12-08/parca-5e4e2346.jsonl,1,0,satir,Windows-Yerel
+2026-12-09 21:32,adim-03,Z7 log_olay versionAsOf 0 satir,Delta zaman yolculugu,1,2992373,satir,Windows-Yerel
+2026-12-09 21:32,adim-03,Z7 log_olay versionAsOf 0 tarih=2026-12-08 satir,Delta zaman yolculugu,1,213788,satir,Windows-Yerel
+2026-12-09 21:32,adim-03,Z7 log_olay versionAsOf 1 satir,Delta zaman yolculugu,1,3206125,satir,Windows-Yerel
+2026-12-09 21:32,adim-03,Z7 log_olay versionAsOf 1 tarih=2026-12-08 satir,Delta zaman yolculugu,1,427540,satir,Windows-Yerel
+2026-12-09 21:34,adim-03,OPTIMIZE oncesi tarih=2026-12-08 veri dosyasi,Delta OPTIMIZE log_olay WHERE tarih='2026-12-08'; Uye C onayi,1,2,dosya,Windows-Yerel
+2026-12-09 21:34,adim-03,OPTIMIZE sonrasi tarih=2026-12-08 veri dosyasi,Delta OPTIMIZE log_olay WHERE tarih='2026-12-08'; Uye C onayi,1,1,dosya,Windows-Yerel
+2026-12-09 21:34,adim-03,OPTIMIZE oncesi log_olay veri dosyasi (butun tablo),Delta OPTIMIZE log_olay WHERE tarih='2026-12-08'; Uye C onayi,1,15,dosya,Windows-Yerel
+2026-12-09 21:34,adim-03,OPTIMIZE sonrasi log_olay veri dosyasi (butun tablo),Delta OPTIMIZE log_olay WHERE tarih='2026-12-08'; Uye C onayi,1,14,dosya,Windows-Yerel
+2026-12-09 21:34,adim-03,OPTIMIZE ile olusan log_olay surumu,Delta OPTIMIZE log_olay WHERE tarih='2026-12-08'; Uye C onayi,1,2,surum,Windows-Yerel
+2026-12-09 21:34,adim-03,OPTIMIZE sonrasi tarih=2026-12-08 satir (once ile ayni olmali),Delta OPTIMIZE log_olay WHERE tarih='2026-12-08'; Uye C onayi,1,427540,satir,Windows-Yerel
+2026-12-10 21:54,adim-04,Kafka okunan mesaj,z8-hiz-deneyi; tek bolum; availableNow; memory sink; sadece Kafka okuma; on deneme,1,20038,mesaj,Windows-Yerel
+2026-12-10 21:54,adim-04,Spark islenen mesaj hizi,z8-hiz-deneyi; tek bolum; availableNow; memory sink; sadece Kafka okuma; on deneme,1,5743.192891946117,mesaj/s,Windows-Yerel
+2026-12-10 21:54,adim-04,Ureticinin bildirdigi olay,z8-hiz-deneyi; tek bolum; availableNow; memory sink; sadece Kafka okuma; on deneme,1,20000,olay,Windows-Yerel
+2026-12-10 22:04,adim-04,Kafka mesaj,ondeneme01; tek Kafka bolumu; 10 dk watermark; S3 Parquet; tek olcum; tam akisin kapasitesi degil,1,20038,mesaj,Windows-Yerel
+2026-12-10 22:04,adim-04,Tekrar ayiklanan,ondeneme01; tek Kafka bolumu; 10 dk watermark; S3 Parquet; tek olcum; tam akisin kapasitesi degil,1,38,kayit,Windows-Yerel
+2026-12-10 22:04,adim-04,Temiz cikti,ondeneme01; tek Kafka bolumu; 10 dk watermark; S3 Parquet; tek olcum; tam akisin kapasitesi degil,1,19986,kayit,Windows-Yerel
+2026-12-10 22:04,adim-04,Temizleme isleme hizi,ondeneme01; tek Kafka bolumu; 10 dk watermark; S3 Parquet; tek olcum; tam akisin kapasitesi degil,1,1659.324279562769,mesaj/s,Windows-Yerel
+2026-12-10 22:04,adim-04,Hata orani sorgusu isleme hizi,ondeneme01; tek Kafka bolumu; 10 dk watermark; S3 Parquet; tek olcum; tam akisin kapasitesi degil,1,1567.1606680780992,kayit/s,Windows-Yerel
+2026-12-10 22:04,adim-04,Yol sorgusu isleme hizi,ondeneme01; tek Kafka bolumu; 10 dk watermark; S3 Parquet; tek olcum; tam akisin kapasitesi degil,1,1472.6991378675116,kayit/s,Windows-Yerel
+2026-12-10 22:10,adim-04,Z8 kafka_mesaj,konu=z8-gec05; deney=gec05; watermark 10 dk; 3000 offset/parti,1,15030,kayit,Windows-Yerel
+2026-12-10 22:10,adim-04,Z8 gecerli_mesaj,konu=z8-gec05; deney=gec05; watermark 10 dk; 3000 offset/parti,1,15017,kayit,Windows-Yerel
+2026-12-10 22:10,adim-04,Z8 tekil_gecerli,konu=z8-gec05; deney=gec05; watermark 10 dk; 3000 offset/parti,1,14987,kayit,Windows-Yerel
+2026-12-10 22:10,adim-04,Z8 s3_temiz,konu=z8-gec05; deney=gec05; watermark 10 dk; 3000 offset/parti,1,14987,kayit,Windows-Yerel
+2026-12-10 22:10,adim-04,Z8 kirli_mesaj,konu=z8-gec05; deney=gec05; watermark 10 dk; 3000 offset/parti,1,13,kayit,Windows-Yerel
+2026-12-10 22:10,adim-04,Z8 tekrar,konu=z8-gec05; deney=gec05; watermark 10 dk; 3000 offset/parti,1,30,kayit,Windows-Yerel
+2026-12-10 22:10,adim-04,Z8 eksik_veya_fazla,konu=z8-gec05; deney=gec05; watermark 10 dk; 3000 offset/parti,1,0,kayit,Windows-Yerel
+2026-12-10 22:10,adim-04,Z8 gecikme_p80_s,konu=z8-gec05; deney=gec05; watermark 10 dk; 3000 offset/parti,1,0.0,s,Windows-Yerel
+2026-12-10 22:11,adim-04,Z8 kafka_mesaj,konu=z8-gec30; deney=gec30; watermark 10 dk; 3000 offset/parti,1,15025,kayit,Windows-Yerel
+2026-12-10 22:11,adim-04,Z8 gecerli_mesaj,konu=z8-gec30; deney=gec30; watermark 10 dk; 3000 offset/parti,1,15015,kayit,Windows-Yerel
+2026-12-10 22:11,adim-04,Z8 tekil_gecerli,konu=z8-gec30; deney=gec30; watermark 10 dk; 3000 offset/parti,1,14990,kayit,Windows-Yerel
+2026-12-10 22:11,adim-04,Z8 s3_temiz,konu=z8-gec30; deney=gec30; watermark 10 dk; 3000 offset/parti,1,14990,kayit,Windows-Yerel
+2026-12-10 22:11,adim-04,Z8 kirli_mesaj,konu=z8-gec30; deney=gec30; watermark 10 dk; 3000 offset/parti,1,10,kayit,Windows-Yerel
+2026-12-10 22:11,adim-04,Z8 tekrar,konu=z8-gec30; deney=gec30; watermark 10 dk; 3000 offset/parti,1,25,kayit,Windows-Yerel
+2026-12-10 22:11,adim-04,Z8 eksik_veya_fazla,konu=z8-gec30; deney=gec30; watermark 10 dk; 3000 offset/parti,1,0,kayit,Windows-Yerel
+2026-12-10 22:11,adim-04,Z8 gecikme_p80_s,konu=z8-gec30; deney=gec30; watermark 10 dk; 3000 offset/parti,1,203.2300000190735,s,Windows-Yerel
+2026-12-10 22:14,adim-04,Z8 kafka_mesaj,konu=z8-gec05; deney=yeniden01; watermark 10 dk; 3000 offset/parti,1,15030,kayit,Windows-Yerel
+2026-12-10 22:14,adim-04,Z8 gecerli_mesaj,konu=z8-gec05; deney=yeniden01; watermark 10 dk; 3000 offset/parti,1,15017,kayit,Windows-Yerel
+2026-12-10 22:14,adim-04,Z8 tekil_gecerli,konu=z8-gec05; deney=yeniden01; watermark 10 dk; 3000 offset/parti,1,14987,kayit,Windows-Yerel
+2026-12-10 22:14,adim-04,Z8 s3_temiz,konu=z8-gec05; deney=yeniden01; watermark 10 dk; 3000 offset/parti,1,14987,kayit,Windows-Yerel
+2026-12-10 22:14,adim-04,Z8 kirli_mesaj,konu=z8-gec05; deney=yeniden01; watermark 10 dk; 3000 offset/parti,1,13,kayit,Windows-Yerel
+2026-12-10 22:14,adim-04,Z8 tekrar,konu=z8-gec05; deney=yeniden01; watermark 10 dk; 3000 offset/parti,1,30,kayit,Windows-Yerel
+2026-12-10 22:14,adim-04,Z8 eksik_veya_fazla,konu=z8-gec05; deney=yeniden01; watermark 10 dk; 3000 offset/parti,1,0,kayit,Windows-Yerel
+2026-12-10 22:14,adim-04,Z8 eksik_kayit,konu=z8-gec05; deney=yeniden01; watermark 10 dk; 3000 offset/parti,1,0,kayit,Windows-Yerel
+2026-12-10 22:14,adim-04,Z8 fazla_kayit,konu=z8-gec05; deney=yeniden01; watermark 10 dk; 3000 offset/parti,1,0,kayit,Windows-Yerel
+2026-12-10 22:14,adim-04,Z8 gecikme_p80_s,konu=z8-gec05; deney=yeniden01; watermark 10 dk; 3000 offset/parti,1,0.0,s,Windows-Yerel
+2026-12-10 22:18,adim-04,Z8 temizleme hizi,tek bolum; 20038 mesaj; 10 dk watermark; S3; adim04-kapasite-1-temizle-progress.jsonl,1,1424.6711695698543,mesaj/s,Windows-Yerel
+2026-12-10 22:18,adim-04,Z8 temizleme hizi,tek bolum; 20038 mesaj; 10 dk watermark; S3; adim04-kapasite-2-temizle-progress.jsonl,2,1457.733158737087,mesaj/s,Windows-Yerel
+2026-12-10 22:18,adim-04,Z8 temizleme hizi,tek bolum; 20038 mesaj; 10 dk watermark; S3; adim04-kapasite-3-temizle-progress.jsonl,3,1356.0262570210464,mesaj/s,Windows-Yerel
+2026-12-10 22:18,adim-04,Z8 temizleme hizi,tek bolum; 20038 mesaj; 10 dk watermark; S3; adim04-kapasite-isinma-temizle-progress.jsonl,isinma,1600.0958236844208,mesaj/s,Windows-Yerel
+2026-12-10 22:18,adim-04,Z8 temizleme hizi ortalamasi,tek bolum; uc tekrar; tam hat degil,ort,1412.8101951093292,mesaj/s,Windows-Yerel
+2026-12-10 22:18,adim-04,Z8 uretici bildirilen olay,30 sn; 500 olay/s; gec oran 0.05,1,15000,olay,Windows-Yerel
+2026-12-10 22:18,adim-04,Z8 uretici bildirilen olay,30 sn; 500 olay/s; gec oran 0.3,1,15000,olay,Windows-Yerel
+2026-12-10 22:28,adim-04,Kafka bolum sayisi,web-loglari; 71 bolum; 1000 uretici olayi; tek parti; 10 dk watermark; S3,1,71,bolum,Windows-Yerel
+2026-12-10 22:28,adim-04,Uretici bildirilen olay,web-loglari; 71 bolum; 1000 uretici olayi; tek parti; 10 dk watermark; S3,1,1000,olay,Windows-Yerel
+2026-12-10 22:28,adim-04,Kafka okunan mesaj,web-loglari; 71 bolum; 1000 uretici olayi; tek parti; 10 dk watermark; S3,1,1001,mesaj,Windows-Yerel
+2026-12-10 22:28,adim-04,71 bolum kucuk veri isleme hizi,web-loglari; 71 bolum; 1000 uretici olayi; tek parti; 10 dk watermark; S3,1,52.66203703703704,mesaj/s,Windows-Yerel
+2026-12-10 22:28,adim-04,71 bolum ayiklanan tekrar,web-loglari; 71 bolum; 1000 uretici olayi; tek parti; 10 dk watermark; S3,1,1,kayit,Windows-Yerel
+2026-12-10 22:28,adim-04,Z8 analiz sorgusu isleme hizi,gec05; iki sorgu ayni anda; foreachBatch kanit yazma,1,727.3124332718625,kayit/s,Windows-Yerel
+2026-12-10 22:28,adim-04,Z8 analiz sorgusu isleme hizi,gec05; iki sorgu ayni anda; foreachBatch kanit yazma,2,727.3830324208892,kayit/s,Windows-Yerel
+2026-12-10 22:28,adim-04,Watermark nedeniyle atilan olay,10 dk watermark; konu=z8-gec05; 3000 offset/parti,1,0,kayit,Windows-Yerel
+2026-12-10 22:28,adim-04,Watermark nedeniyle atilan olay,10 dk watermark; konu=z8-gec30; 3000 offset/parti,1,0,kayit,Windows-Yerel
+2026-12-10 22:33,adim-04,Z8 kisa uzun_watermark_tekil,gec oran 05; 2 dk watermark; 3000 offset/parti,1,14987,kayit,Windows-Yerel
+2026-12-10 22:33,adim-04,Z8 kisa kisa_s3,gec oran 05; 2 dk watermark; 3000 offset/parti,1,14631,kayit,Windows-Yerel
+2026-12-10 22:33,adim-04,Z8 kisa fark,gec oran 05; 2 dk watermark; 3000 offset/parti,1,356,kayit,Windows-Yerel
+2026-12-10 22:33,adim-04,Z8 kisa fark_yuzde,gec oran 05; 2 dk watermark; 3000 offset/parti,1,2.3753920064055514,%,Windows-Yerel
+2026-12-10 22:33,adim-04,Z8 kisa watermark_atilan_mesaj,gec oran 05; 2 dk watermark; 3000 offset/parti,1,358,kayit,Windows-Yerel
+2026-12-10 22:33,adim-04,Z8 kisa uzun_watermark_tekil,gec oran 30; 2 dk watermark; 3000 offset/parti,1,14990,kayit,Windows-Yerel
+2026-12-10 22:33,adim-04,Z8 kisa kisa_s3,gec oran 30; 2 dk watermark; 3000 offset/parti,1,12806,kayit,Windows-Yerel
+2026-12-10 22:33,adim-04,Z8 kisa fark,gec oran 30; 2 dk watermark; 3000 offset/parti,1,2184,kayit,Windows-Yerel
+2026-12-10 22:33,adim-04,Z8 kisa fark_yuzde,gec oran 30; 2 dk watermark; 3000 offset/parti,1,14.569713142094729,%,Windows-Yerel
+2026-12-10 22:33,adim-04,Z8 kisa watermark_atilan_mesaj,gec oran 30; 2 dk watermark; 3000 offset/parti,1,2187,kayit,Windows-Yerel
+2026-12-10 22:37,adim-04,Pencere sonundan sonuc kanitina gecen sure,uyari01; 5 dk pencere 19:31-19:36 UTC; 10 dk watermark; availableNow; 1000 olaylik uretim; ilk update; hafif tek deneme,1,36.850792,s,Windows-Yerel
+2026-12-10 22:37,adim-04,Pencerede durumlu istek,uyari01; 5 dk pencere 19:31-19:36 UTC; 10 dk watermark; availableNow; 1000 olaylik uretim; ilk update; hafif tek deneme,1,972,kayit,Windows-Yerel
+2026-12-10 22:37,adim-04,Pencerede 5xx,uyari01; 5 dk pencere 19:31-19:36 UTC; 10 dk watermark; availableNow; 1000 olaylik uretim; ilk update; hafif tek deneme,1,37,kayit,Windows-Yerel
+2026-12-10 22:37,adim-04,Pencerede 5xx orani,uyari01; 5 dk pencere 19:31-19:36 UTC; 10 dk watermark; availableNow; 1000 olaylik uretim; ilk update; hafif tek deneme,1,3.806584362139918,%,Windows-Yerel
+2026-12-10 22:37,adim-04,Uyari deneyinde uretici bildirilen olay,uyari01; 5 dk pencere 19:31-19:36 UTC; 10 dk watermark; availableNow; 1000 olaylik uretim; ilk update; hafif tek deneme,1,1000,olay,Windows-Yerel
+2026-12-10 22:41,adim-04,Z8 ES oran belge,deney es01; pencere guncellemesi; tek calistirma,1,15,belge,Windows-Yerel
+2026-12-10 22:41,adim-04,Z8 ES oran ham ip alani,deney es01; mapping kontrolu,1,0,1=var,Windows-Yerel
+2026-12-10 22:41,adim-04,Z8 ES yollar belge,deney es01; pencere guncellemesi; tek calistirma,1,155,belge,Windows-Yerel
+2026-12-10 22:41,adim-04,Z8 ES yollar ham ip alani,deney es01; mapping kontrolu,1,0,1=var,Windows-Yerel
+2026-12-10 22:41,adim-04,Z8 ES tekrar oran once,aynı belge kimligiyle tekrar yazma,1,15,belge,Windows-Yerel
+2026-12-10 22:41,adim-04,Z8 ES tekrar oran sonra,aynı belge kimligiyle tekrar yazma,1,15,belge,Windows-Yerel
+2026-12-10 22:41,adim-04,Z8 ES tekrar oran tekrar_yazilan,aynı belge kimligiyle tekrar yazma,1,15,belge,Windows-Yerel
+2026-12-10 22:41,adim-04,Z8 ES tekrar yollar once,aynı belge kimligiyle tekrar yazma,1,155,belge,Windows-Yerel
+2026-12-10 22:41,adim-04,Z8 ES tekrar yollar sonra,aynı belge kimligiyle tekrar yazma,1,155,belge,Windows-Yerel
+2026-12-10 22:41,adim-04,Z8 ES tekrar yollar tekrar_yazilan,aynı belge kimligiyle tekrar yazma,1,155,belge,Windows-Yerel
+2026-12-10 22:46,adim-04,Z8 oran sorgu hizi,iki sorgu paralel; S3 kaynak; ES ve kanit cikti; adim04-kapasite-1-analiz-progress.jsonl,1,1060.2652519893898,kayit/s,Windows-Yerel
+2026-12-10 22:46,adim-04,Z8 yol sorgu hizi,iki sorgu paralel; S3 kaynak; ES ve kanit cikti; adim04-kapasite-1-analiz-progress.jsonl,1,998.5011990407675,kayit/s,Windows-Yerel
+2026-12-10 22:46,adim-04,Z8 oran sorgu hizi,iki sorgu paralel; S3 kaynak; ES ve kanit cikti; adim04-kapasite-2-analiz-progress.jsonl,2,1092.7282668124658,kayit/s,Windows-Yerel
+2026-12-10 22:46,adim-04,Z8 yol sorgu hizi,iki sorgu paralel; S3 kaynak; ES ve kanit cikti; adim04-kapasite-2-analiz-progress.jsonl,2,1102.980132450331,kayit/s,Windows-Yerel
+2026-12-10 22:46,adim-04,Z8 oran sorgu hizi,iki sorgu paralel; S3 kaynak; ES ve kanit cikti; adim04-kapasite-3-analiz-progress.jsonl,3,944.875189107413,kayit/s,Windows-Yerel
+2026-12-10 22:46,adim-04,Z8 yol sorgu hizi,iki sorgu paralel; S3 kaynak; ES ve kanit cikti; adim04-kapasite-3-analiz-progress.jsonl,3,1134.601192165768,kayit/s,Windows-Yerel
+2026-12-10 22:46,adim-04,Z8 oran sorgu hizi,iki sorgu paralel; S3 kaynak; ES ve kanit cikti; adim04-kapasite-isinma-analiz-progress.jsonl,isinma,1086.1366230096191,kayit/s,Windows-Yerel
+2026-12-10 22:46,adim-04,Z8 yol sorgu hizi,iki sorgu paralel; S3 kaynak; ES ve kanit cikti; adim04-kapasite-isinma-analiz-progress.jsonl,isinma,1098.675169039635,kayit/s,Windows-Yerel
+2026-12-10 22:46,adim-04,Z8 oran sorgu ortalama hizi,iki sorgu paralel; S3 kaynak; ES ve kanit cikti; uc tekrar,ort,1032.6229026364229,kayit/s,Windows-Yerel
+2026-12-10 22:46,adim-04,Z8 yol sorgu ortalama hizi,iki sorgu paralel; S3 kaynak; ES ve kanit cikti; uc tekrar,ort,1078.6941745522888,kayit/s,Windows-Yerel
+2026-12-10 22:46,adim-04,api arama istek sayisi,uyari01; 19:35-19:40 UTC; ilk update; henuz kesinlesmemis pencere,1,59,istek,Windows-Yerel
+2026-12-10 22:46,adim-04,api arama ortalama sure,uyari01; 19:35-19:40 UTC; ilk update; henuz kesinlesmemis pencere,1,185.45084745762713,ms,Windows-Yerel
+2026-12-10 22:46,adim-04,api arama p95 sure,uyari01; 19:35-19:40 UTC; ilk update; henuz kesinlesmemis pencere,1,675.7,ms,Windows-Yerel
+2026-12-10 22:46,adim-04,hesabim istek sayisi,uyari01; 19:35-19:40 UTC; ilk update; henuz kesinlesmemis pencere,1,45,istek,Windows-Yerel
+2026-12-10 22:46,adim-04,hesabim ortalama sure,uyari01; 19:35-19:40 UTC; ilk update; henuz kesinlesmemis pencere,1,117.12,ms,Windows-Yerel
+2026-12-10 22:46,adim-04,hesabim p95 sure,uyari01; 19:35-19:40 UTC; ilk update; henuz kesinlesmemis pencere,1,373.1,ms,Windows-Yerel
+2026-12-10 22:47,adim-04,En dolu Kafka bolumu mesaj,web-loglari; 71 bolum; 1000 olaylik tek kucuk deneme; 1001 Kafka mesaji; sadece ilk gozlem,1,118,mesaj,Windows-Yerel
+2026-12-10 22:47,adim-04,Kafka en dolu bolum bolu ortalama,web-loglari; 71 bolum; 1000 olaylik tek kucuk deneme; 1001 Kafka mesaji; sadece ilk gozlem,1,8.36963036963037,oran,Windows-Yerel
+2026-12-10 22:49,adim-04,Z8 dagilim bolumler,71 bolum; uretici hiz 1000; sure 20; offset farki; ayni anahtar,1,71,adet,Windows-Yerel
+2026-12-10 22:49,adim-04,Z8 dagilim toplam_mesaj,71 bolum; uretici hiz 1000; sure 20; offset farki; ayni anahtar,1,20038,adet,Windows-Yerel
+2026-12-10 22:49,adim-04,Z8 dagilim en_dolu,71 bolum; uretici hiz 1000; sure 20; offset farki; ayni anahtar,1,2317,adet,Windows-Yerel
+2026-12-10 22:49,adim-04,Z8 dagilim en_dolu_bolu_ortalama,71 bolum; uretici hiz 1000; sure 20; offset farki; ayni anahtar,1,8.209751472202814,oran,Windows-Yerel
+2026-12-10 22:49,adim-04,Z8 dagilim en_dolu_yuzde,71 bolum; uretici hiz 1000; sure 20; offset farki; ayni anahtar,1,11.563030242539176,%,Windows-Yerel

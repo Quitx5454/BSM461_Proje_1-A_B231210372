@@ -38,6 +38,9 @@
 14. **Z7 ikinci yazma** (Üye B): üretici `--toplu 214285 --gun 1 --ekle`. `--gun 1` yeni bir gün değil, `tarih=2026-12-08`'e ikinci bir dosya ekler ("geç gelen ek parti"). Yalnızca yeni dosya işlenip Delta'ya append edilir; T1/T2 sürüm 0 (14 gün, 3.000.000 satır) üzerindendir. Bundan sonra `s3://ham/log/` 3.214.285 satır içerir.
 15. **Broadcast join açık, varsayılan eşik (10 MB)** (Üye B, Z5). T2 zinciri ortalama 4,271 s (açık) ↔ 4,694 s (kapalı); shuffle Exchange 3 ↔ 5; sonuç aynı. Ölçüm: `kanit/adim03-broadcast-olcum.txt`.
 16. **Küçük dosya birleştirme: Delta OPTIMIZE** (Üye C). Z7 ek partisinin `tarih=2026-12-08`'e yazdığı 8 küçük dosya OPTIMIZE ile birleştirildi (9 → 1 dosya, `log_olay` v2). `VACUUM` çalıştırılmaz; eski sürümler okunabilir kalır.
+17. **Z8 bölüm sayısı ve eşik** (2026-12-10, kullanıcı onayı): `web-loglari` 71 bölüm; 5xx uyarı eşiği %15. 71, tek bölümlü temizleme deneyinin üç tekrar ortalamasından yapılan doğrusal planlama tahminidir; tepe yükün karşılandığı gösterilmemiştir. Yerel Kafka tek broker ve RF=1 kullanır.
+18. **Z8 pencere ve watermark** (2026-12-10, kullanıcı onayı): 5 dakika pencere, 1 dakika kayma, 10 dakika watermark; sonuçlar update ile geç veriye göre değişebilir. İki dakikalık watermark %5 geç veri deneyinde geçerli tekil kayıtların %2,38'ini kaçırdı; 10 dakikalık deneyde eksik görülmedi. Ayrıntı ve sınırlar `rapor-parcalari/adim-04.md` içindedir.
+19. **Z8 bölüm anahtarı korunur** (2026-12-10, kullanıcı onayı): `ip+yol_norm` ve anahtar bazında bölüm içi sıralama korunur. 71 bölümde 20.038 mesajlık deneyde en dolu/ortalama 8,21 bulundu; sıcak bölüm riski ve tepe kapasitesinin doğrulanmadığı raporda belirtilir.
 
 ### Devir (Adım 3 sonu)
 - Kalan adımlar (yönerge Adım 9, 11–18) başka bir üyenin bilgisayarında yapılacak. Devam raporu: `DEVAM.md`. Sıfırdan kurulum: `README.md` (kitin README'si `kit-README.md`).
