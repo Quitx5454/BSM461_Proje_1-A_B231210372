@@ -179,9 +179,9 @@ for kir in ("ulke", "kurum_turu"):
 # Ham yol düzeyi: {id} içeren gruplarda her ham yolun 5xx sayısı, grubun oranına göre beklenenle karşılaştırılır.
 g = olay.filter(F.col("yol").isNotNull() & F.col("durum").isNotNull())
 yol = g.groupBy("yol_norm", "yol").agg(F.count(F.lit(1)).alias("istek"),
-                                       F.sum(F.when(F.col("durum") >= 500, 1).otherwise(0)).alias("h"),
+                                       F.sum(F.when(F.col("durum").between(500, 599), 1).otherwise(0)).alias("h"),
                                        F.avg("sure_ms").alias("sure_ort"))
-grp = g.groupBy("yol_norm").agg(F.countDistinct("yol").alias("ham_yol"), (F.sum(F.when(F.col("durum") >= 500, 1).otherwise(0)) / F.count(F.lit(1))).alias("p"),
+grp = g.groupBy("yol_norm").agg(F.countDistinct("yol").alias("ham_yol"), (F.sum(F.when(F.col("durum").between(500, 599), 1).otherwise(0)) / F.count(F.lit(1))).alias("p"),
                                 F.avg("sure_ms").alias("s_ort"), F.stddev("sure_ms").alias("s_std"))
 yz = (yol.join(grp.filter("ham_yol > 1"), "yol_norm")
          .withColumn("beklenen", F.col("istek") * F.col("p"))
@@ -202,11 +202,11 @@ for r in (olay.groupBy("yol_norm").agg(F.avg("sure_ms").alias("o"), F.percentile
               .orderBy(F.desc("o")).collect()):
     print(f"     {str(r['yol_norm']):16s} ort {r['o']:7.1f} ms · p95 {r['p95']:7.1f} ms")
 print("   gün başına (UTC tarih) istek ve 5xx oranı:")
-for r in (olay.groupBy("tarih").agg(F.count(F.lit(1)).alias("istek"), F.avg((F.col("durum") >= 500).cast("int")).alias("o"),
+for r in (olay.groupBy("tarih").agg(F.count(F.lit(1)).alias("istek"), F.avg(F.col("durum").between(500, 599).cast("int")).alias("o"),
                                     F.avg("sure_ms").alias("s")).orderBy("tarih").collect()):
     print(f"     {r['tarih']} istek {r['istek']:>7,} · 5xx %{100 * r['o']:.3f} · sure_ms ort {r['s']:.1f}")
 print("   5xx oranı en yüksek 5 (TR günü, saat) kovası:")
-for r in (olay.groupBy("gun_tr", "saat_tr").agg(F.count(F.lit(1)).alias("istek"), F.avg((F.col("durum") >= 500).cast("int")).alias("o"))
+for r in (olay.groupBy("gun_tr", "saat_tr").agg(F.count(F.lit(1)).alias("istek"), F.avg(F.col("durum").between(500, 599).cast("int")).alias("o"))
               .orderBy(F.desc("o")).limit(5).collect()):
     print(f"     {r['gun_tr']} {r['saat_tr']:02d}:00 istek {r['istek']:>6,} · 5xx %{100 * r['o']:.2f}")
 bitti("6. T2 analizi")

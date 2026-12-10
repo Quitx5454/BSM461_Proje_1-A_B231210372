@@ -1,0 +1,13 @@
+{
+  "durumlar": [
+    499,
+    500,
+    599,
+    600,
+    null
+  ],
+  "toplu_5xx": 2,
+  "akis_5xx": 2,
+  "durumlu": 4,
+  "sonuc": "basarili"
+}

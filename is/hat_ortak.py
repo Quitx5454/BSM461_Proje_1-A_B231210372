@@ -111,7 +111,7 @@ def t2_sorgu(temiz):
                  .groupBy("yol_norm", "ulke", "kurum_turu")
                  .agg(F.count(F.lit(1)).alias("istek"),
                       F.count("durum").alias("durumlu_istek"),
-                      F.sum(F.when(F.col("durum") >= 500, 1).otherwise(0)).alias("hata_5xx"))
+                      F.sum(F.when(F.col("durum").between(500, 599), 1).otherwise(0)).alias("hata_5xx"))
                  .withColumn("oran_5xx", F.col("hata_5xx") / F.col("durumlu_istek"))
                  .orderBy(F.desc("hata_5xx"), "yol_norm", "ulke", "kurum_turu"))
 

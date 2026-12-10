@@ -1,0 +1,13 @@
+{
+  "surum": 2,
+  "temiz_olay": 3206125,
+  "tepe_saat": 19,
+  "tepe_ortalama": 18258.42857142857,
+  "dip_saat": 3,
+  "dip_ortalama": 1404.071428571429,
+  "tepe_dip_orani": 13.003917179630662,
+  "en_cok_5xx_yolu": "/urun/{id}",
+  "en_cok_5xx": 82552,
+  "en_cok_5xx_yolu_orani_yuzde": 6.697007309336644,
+  "genel_5xx_yuzde": 6.681056134524677
+}
