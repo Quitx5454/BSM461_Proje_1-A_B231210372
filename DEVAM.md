@@ -1,6 +1,6 @@
 # DEVAM — devralan üye ve yapay zekâ aracı için devam raporu
 
-> **Güncelleme 2026-12-10, Windows-Yerel:** Aşağıdaki 9 Aralık devir metni tarihsel bağlamdır; çelişkide bu güncelleme ve `adim-04.md`/`adim-05.md` geçerlidir. Z8 yapıldı ve yerel commit `9cf0f10` oluşturuldu; gerçek tepe kapasitesi ve uçtan uca çökme garantisi doğrulanmadı. Z6/Z9 için pencere özetleri, strict Elasticsearch eşlemesi, arama/toplama ve üç sorguda p99 ölçümü tamamlandı. Kanıtlar `kanit/adim05-*`, rapor `rapor-parcalari/adim-05.md`. Sıcak Kafka bölümü riski Z11'e `rapor-parcalari/z11-on-notlar.md` ile aktarıldı; Z11'in gerçek arıza deneyi henüz yapılmadı. Devam: Z10 KVKK, Z11 deneyleri, Z0, Z12 ve sunum/teslim; hiçbir şeyi silmeden veya GitHub'a göndermeden önce proje onay kuralına uyun. Bu aşamalarda OpenAI Codex kullanımı YZ beyanına eklenmeli.
+> **Güncelleme 2026-12-10, Windows-Yerel:** Aşağıdaki 9 Aralık devir metni tarihsel bağlamdır; çelişkide `adim-04.md`–`adim-06.md` geçerlidir. Z8 yerel commit `9cf0f10`, Z6/Z9 `3de3986` ile kaydedildi. Z11'de beş kırılma noktası değerlendirildi ve kullanıcının onayıyla ES yazım aşamasında gerçek kesinti/aynı checkpoint ile tekrar denendi: 15 oran ve 155 yol belgesi referansla eşleşti. Deneyin zaman ölçümünde kontrol betiği hatası oluştuğu için toplam toparlanma süresi bilinmiyor. Ayrıntı ve kanıt `rapor-parcalari/adim-06.md`, `kanit/kirilma-deneyi-elasticsearch.txt`. Gerçek 100.000 olay/s kapasite ve uçtan uca tam bir kez garanti doğrulanmadı. Zaman durumu sorgusu `analiz/servis_sorgu.py` ile sunulur. Devam: Z10 KVKK, Z0, Z12 ve sunum/teslim; hiçbir şeyi silmeden veya GitHub'a göndermeden önce proje onay kuralına uyun. Bu aşamalarda OpenAI Codex kullanımı YZ beyanına eklenmeli.
 
 Yazıldığı an: **2026-12-09, Adım 3 sonu** (yönerge Adım 1–8 ve 10 bitti). Bu dosya tek başına yeterli olacak biçimde yazıldı: bu depoyu ilk kez açan biri önceki sohbetleri görmeden devam edebilmeli.
 Önceki işlerin hepsi tek bir makinede yapıldı: **Mac-M2-16GB** (macOS, 8 CPU, ana makine 16 GiB, Docker'a 7,75 GiB; adim-01). Kullanılan yapay zekâ aracı Claude Code'du (§a.6).
@@ -95,11 +95,11 @@ Hepsi onaylandı. Kaynak: CLAUDE.md'deki numaralı kararlar ve adım raporları.
 | **Z8** Akış hattı | 10 | **deneyler yapıldı; tepe kapasite doğrulanmadı** | Üye C | 71 bölümde sıcak nokta; watermark ve S3 yeniden başlatma deneyleri | `adim-04.md`, `z11-on-notlar.md` |
 | **Z9** Arama | 3 | **temel gereksinimler tamamlandı** | Üye C | Strict mapping, standard alt alan, yol araması ve toplama | `adim-05.md`, `kanit/adim05-servis-arama.json` |
 | **Z10** Veri kalitesi ve bulgular | 7 | **kısmi** | Üye A | Kirli veri tablosu (karantina 1.690, tekrar 5.942; Adım 2 ile tutarlı) ve G1/G2 bulgularıyla bitti. **KVKK notunun son hâli yok** (ham katmanda IP sorunu) | adim-03 §5, §7; `kanit/g1-saatlik-trafik.png`, `g2-hata-yollari.png`, `adim03-grafik-bulgular.txt` |
-| **Z11** Nerede kırılır? | **20** | **ön not var; arıza deneyi eksik** | Deneyler A/B/C, derleme ortak | Kafka sıcak bölümü ve kapasite riski; önceki S3 ve Z7 kanıtları | `rapor-parcalari/z11-on-notlar.md`, `kanit/delta-atomik-parquet-*.txt` |
+| **Z11** Nerede kırılır? | **20** | **temel gereksinimler tamamlandı; sınırlar raporda** | Deneyler A/B/C, derleme ortak | Beş kırılma noktası; gerçek ES kesintisi ve tekrar; toparlanma süresi kaydedilemedi | `rapor-parcalari/adim-06.md`, `kanit/kirilma-deneyi-elasticsearch.txt` |
 | **Z12** YZ beyanı + rapor düzeni + çalıştırılabilirlik | 5 | **yapılmadı** | Ortak | README sıfırdan rehber olarak yazıldı; başka makinede **denenmedi** | `README.md` |
 | **Sunum** ve sorulara cevap | 10 | **yapılmadı** | Ortak | — | — |
 
-Toplam 100 puan. Z6/Z9'un temel kanıtları ve Z8 deneyleri eklendi. Z0, Z10, Z11, Z12 ve sunum/teslim işleri sürüyor; Z8 tepe yük kapasitesi doğrulanmadı.
+Toplam 100 puan. Z6/Z9'un temel kanıtları, Z8 deneyleri ve Z11'in temel kırılma değerlendirmesi eklendi. Z0, Z10, Z12 ve sunum/teslim işleri sürüyor; Z8 tepe yük kapasitesi doğrulanmadı.
 
 ## d. Yeni makinede kurulum ve mevcut duruma gelme
 
@@ -222,7 +222,7 @@ Rapor bölüm numaraları yönerge Bölüm 6'ya göredir. Her adım bitince `rap
 
 **Rapora girer:** bölüm 10. **Bitti sayılır:** KVKK notu, kirli veri tablosu ve iki grafik bulgularıyla raporda.
 
-### 4) Yönerge Adım 14 — Kırılma · **Z11 (20 puan)** · deneyler A/B/C, derleme ortak
+### 4) Yönerge Adım 14 — Z11 (tarihsel plan; sonuçlar adim-06.md)
 
 - **Tablo:** en az 3 kırılma noktası. Sütunlar: kırılma noktası / tetikleyen ne / belirtisi, neye bakınca görülür / ne yaparsınız. "Hiçbir yerde kırılmaz" sıfır puan alır.
 - **Denenecekler.** Her biri için kanıt `kanit/kirilma-deneyi-<ad>.txt` (ve ekran görüntüsü). Her deneyde üç şey yazılır: ne görüldü (hata iletisi, gecikme, eksik sonuç), neye bakınca görüldü, gerçek sistemde ne yapılırdı.

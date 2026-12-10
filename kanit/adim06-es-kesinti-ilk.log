@@ -1,0 +1,397 @@
+20:40:43 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+20:40:43 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+Z8_SONUC yollar parti=0
+Z8_SONUC oran parti=0
++------------------------------------------+-------+----+--------------------+-----------+
+|window                                    |durumlu|hata|oran                |esik_asildi|
++------------------------------------------+-------+----+--------------------+-----------+
+|{2026-12-10 19:35:00, 2026-12-10 19:40:00}|949    |36  |0.037934668071654375|false      |
+|{2026-12-10 19:34:00, 2026-12-10 19:39:00}|950    |36  |0.037894736842105266|false      |
+|{2026-12-10 19:33:00, 2026-12-10 19:38:00}|958    |37  |0.038622129436325675|false      |
+|{2026-12-10 19:32:00, 2026-12-10 19:37:00}|965    |37  |0.0383419689119171  |false      |
+|{2026-12-10 19:31:00, 2026-12-10 19:36:00}|972    |37  |0.03806584362139918 |false      |
+|{2026-12-10 19:30:00, 2026-12-10 19:35:00}|27     |3   |0.1111111111111111  |false      |
+|{2026-12-10 19:29:00, 2026-12-10 19:34:00}|30     |4   |0.13333333333333333 |false      |
+|{2026-12-10 19:28:00, 2026-12-10 19:33:00}|26     |3   |0.11538461538461539 |false      |
+|{2026-12-10 19:27:00, 2026-12-10 19:32:00}|20     |3   |0.15                |false      |
+|{2026-12-10 19:26:00, 2026-12-10 19:31:00}|16     |3   |0.1875              |true       |
+|{2026-12-10 19:25:00, 2026-12-10 19:30:00}|23     |2   |0.08695652173913043 |false      |
+|{2026-12-10 19:24:00, 2026-12-10 19:29:00}|19     |1   |0.05263157894736842 |false      |
+|{2026-12-10 19:23:00, 2026-12-10 19:28:00}|15     |1   |0.06666666666666667 |false      |
+|{2026-12-10 19:22:00, 2026-12-10 19:27:00}|14     |1   |0.07142857142857142 |false      |
+|{2026-12-10 19:21:00, 2026-12-10 19:26:00}|11     |1   |0.09090909090909091 |false      |
++------------------------------------------+-------+----+--------------------+-----------+
+
++------------------------------------------+----------------+-----+------------------+------+
+|window                                    |yol_norm        |istek|ortalama_ms       |p95_ms|
++------------------------------------------+----------------+-----+------------------+------+
+|{2026-12-10 19:35:00, 2026-12-10 19:40:00}|/api/arama      |59   |185.45084745762713|675.7 |
+|{2026-12-10 19:35:00, 2026-12-10 19:40:00}|/hesabim        |45   |117.11999999999999|373.1 |
+|{2026-12-10 19:35:00, 2026-12-10 19:40:00}|/urun/{id}      |345  |54.131594202898555|157.0 |
+|{2026-12-10 19:35:00, 2026-12-10 19:40:00}|/giris          |50   |53.604000000000006|189.7 |
+|{2026-12-10 19:35:00, 2026-12-10 19:40:00}|/               |52   |48.92115384615385 |148.9 |
+|{2026-12-10 19:35:00, 2026-12-10 19:40:00}|/static/logo.png|55   |47.665454545454544|135.5 |
+|{2026-12-10 19:35:00, 2026-12-10 19:40:00}|/sepet          |44   |43.20454545454545 |101.9 |
+|{2026-12-10 19:35:00, 2026-12-10 19:40:00}|/yardim         |54   |41.63518518518518 |99.9  |
+|{2026-12-10 19:35:00, 2026-12-10 19:40:00}|/kampanya       |56   |41.03214285714286 |120.3 |
+|{2026-12-10 19:35:00, 2026-12-10 19:40:00}|/urunler        |38   |40.557894736842115|135.3 |
+|{2026-12-10 19:35:00, 2026-12-10 19:40:00}|/odeme          |51   |39.990196078431374|96.7  |
+|{2026-12-10 19:35:00, 2026-12-10 19:40:00}|/static/app.js  |55   |38.261818181818185|94.3  |
+|{2026-12-10 19:35:00, 2026-12-10 19:40:00}|/api/stok/{id}  |45   |34.26222222222221 |65.0  |
+|{2026-12-10 19:34:00, 2026-12-10 19:39:00}|/api/arama      |59   |185.45084745762713|675.7 |
+|{2026-12-10 19:34:00, 2026-12-10 19:39:00}|/hesabim        |45   |117.11999999999999|373.1 |
+|{2026-12-10 19:34:00, 2026-12-10 19:39:00}|/urun/{id}      |346  |54.49508670520232 |157.3 |
+|{2026-12-10 19:34:00, 2026-12-10 19:39:00}|/giris          |50   |53.604000000000006|189.7 |
+|{2026-12-10 19:34:00, 2026-12-10 19:39:00}|/               |52   |48.92115384615385 |148.9 |
+|{2026-12-10 19:34:00, 2026-12-10 19:39:00}|/static/logo.png|55   |47.665454545454544|135.5 |
+|{2026-12-10 19:34:00, 2026-12-10 19:39:00}|/sepet          |44   |43.20454545454545 |101.9 |
+|{2026-12-10 19:34:00, 2026-12-10 19:39:00}|/yardim         |54   |41.63518518518518 |99.9  |
+|{2026-12-10 19:34:00, 2026-12-10 19:39:00}|/kampanya       |56   |41.03214285714286 |120.3 |
+|{2026-12-10 19:34:00, 2026-12-10 19:39:00}|/urunler        |38   |40.557894736842115|135.3 |
+|{2026-12-10 19:34:00, 2026-12-10 19:39:00}|/odeme          |51   |39.990196078431374|96.7  |
+|{2026-12-10 19:34:00, 2026-12-10 19:39:00}|/static/app.js  |55   |38.261818181818185|94.3  |
+|{2026-12-10 19:34:00, 2026-12-10 19:39:00}|/api/stok/{id}  |45   |34.26222222222221 |65.0  |
+|{2026-12-10 19:33:00, 2026-12-10 19:38:00}|/api/arama      |59   |185.45084745762713|675.7 |
+|{2026-12-10 19:33:00, 2026-12-10 19:38:00}|/hesabim        |45   |117.11999999999999|373.1 |
+|{2026-12-10 19:33:00, 2026-12-10 19:38:00}|/urun/{id}      |346  |54.49508670520232 |157.3 |
+|{2026-12-10 19:33:00, 2026-12-10 19:38:00}|/giris          |50   |53.604000000000006|189.7 |
+|{2026-12-10 19:33:00, 2026-12-10 19:38:00}|/static/logo.png|56   |48.932142857142864|135.5 |
+|{2026-12-10 19:33:00, 2026-12-10 19:38:00}|/               |52   |48.92115384615385 |148.9 |
+|{2026-12-10 19:33:00, 2026-12-10 19:38:00}|/sepet          |45   |43.68666666666667 |101.9 |
+|{2026-12-10 19:33:00, 2026-12-10 19:38:00}|/urunler        |40   |42.385000000000005|127.1 |
+|{2026-12-10 19:33:00, 2026-12-10 19:38:00}|/yardim         |54   |41.63518518518518 |99.9  |
+|{2026-12-10 19:33:00, 2026-12-10 19:38:00}|/kampanya       |56   |41.03214285714286 |120.3 |
+|{2026-12-10 19:33:00, 2026-12-10 19:38:00}|/odeme          |52   |39.925            |96.7  |
+|{2026-12-10 19:33:00, 2026-12-10 19:38:00}|/static/app.js  |58   |39.39655172413793 |99.4  |
+|{2026-12-10 19:33:00, 2026-12-10 19:38:00}|/api/stok/{id}  |45   |34.26222222222221 |65.0  |
+|{2026-12-10 19:32:00, 2026-12-10 19:37:00}|/api/arama      |59   |185.45084745762713|675.7 |
+|{2026-12-10 19:32:00, 2026-12-10 19:37:00}|/hesabim        |45   |117.11999999999999|373.1 |
+|{2026-12-10 19:32:00, 2026-12-10 19:37:00}|/urun/{id}      |349  |54.27220630372493 |157.3 |
+|{2026-12-10 19:32:00, 2026-12-10 19:37:00}|/giris          |50   |53.604000000000006|189.7 |
+|{2026-12-10 19:32:00, 2026-12-10 19:37:00}|/static/logo.png|56   |48.932142857142864|135.5 |
+|{2026-12-10 19:32:00, 2026-12-10 19:37:00}|/               |52   |48.92115384615385 |148.9 |
+|{2026-12-10 19:32:00, 2026-12-10 19:37:00}|/sepet          |45   |43.68666666666667 |101.9 |
+|{2026-12-10 19:32:00, 2026-12-10 19:37:00}|/urunler        |40   |42.385000000000005|127.1 |
+|{2026-12-10 19:32:00, 2026-12-10 19:37:00}|/yardim         |54   |41.63518518518518 |99.9  |
+|{2026-12-10 19:32:00, 2026-12-10 19:37:00}|/kampanya       |56   |41.03214285714286 |120.3 |
+|{2026-12-10 19:32:00, 2026-12-10 19:37:00}|/odeme          |53   |39.91509433962264 |96.7  |
+|{2026-12-10 19:32:00, 2026-12-10 19:37:00}|/static/app.js  |58   |39.39655172413793 |99.4  |
+|{2026-12-10 19:32:00, 2026-12-10 19:37:00}|/api/stok/{id}  |48   |34.418749999999996|79.7  |
+|{2026-12-10 19:31:00, 2026-12-10 19:36:00}|/api/arama      |59   |185.45084745762713|675.7 |
+|{2026-12-10 19:31:00, 2026-12-10 19:36:00}|/hesabim        |45   |117.11999999999999|373.1 |
+|{2026-12-10 19:31:00, 2026-12-10 19:36:00}|/urun/{id}      |352  |54.121875         |157.3 |
+|{2026-12-10 19:31:00, 2026-12-10 19:36:00}|/giris          |51   |53.04117647058823 |189.7 |
+|{2026-12-10 19:31:00, 2026-12-10 19:36:00}|/static/logo.png|56   |48.932142857142864|135.5 |
+|{2026-12-10 19:31:00, 2026-12-10 19:36:00}|/               |53   |48.35849056603774 |148.9 |
+|{2026-12-10 19:31:00, 2026-12-10 19:36:00}|/sepet          |45   |43.68666666666667 |101.9 |
+|{2026-12-10 19:31:00, 2026-12-10 19:36:00}|/urunler        |40   |42.385000000000005|127.1 |
+|{2026-12-10 19:31:00, 2026-12-10 19:36:00}|/yardim         |54   |41.63518518518518 |99.9  |
+|{2026-12-10 19:31:00, 2026-12-10 19:36:00}|/kampanya       |57   |40.589473684210525|120.3 |
+|{2026-12-10 19:31:00, 2026-12-10 19:36:00}|/odeme          |53   |39.91509433962264 |96.7  |
+|{2026-12-10 19:31:00, 2026-12-10 19:36:00}|/static/app.js  |58   |39.39655172413793 |99.4  |
+|{2026-12-10 19:31:00, 2026-12-10 19:36:00}|/api/stok/{id}  |49   |34.74489795918367 |79.7  |
+|{2026-12-10 19:30:00, 2026-12-10 19:35:00}|/static/logo.png|1    |118.6             |118.6 |
+|{2026-12-10 19:30:00, 2026-12-10 19:35:00}|/urunler        |2    |77.1              |102.8 |
+|{2026-12-10 19:30:00, 2026-12-10 19:35:00}|/sepet          |1    |64.9              |64.9  |
+|{2026-12-10 19:30:00, 2026-12-10 19:35:00}|/urun/{id}      |10   |63.55000000000001 |224.3 |
+|{2026-12-10 19:30:00, 2026-12-10 19:35:00}|/kampanya       |2    |63.15             |110.5 |
+|{2026-12-10 19:30:00, 2026-12-10 19:35:00}|/static/app.js  |3    |60.199999999999996|125.1 |
+|{2026-12-10 19:30:00, 2026-12-10 19:35:00}|/api/stok/{id}  |4    |40.175            |79.7  |
+|{2026-12-10 19:30:00, 2026-12-10 19:35:00}|/odeme          |2    |38.0              |39.4  |
+|{2026-12-10 19:30:00, 2026-12-10 19:35:00}|/giris          |1    |24.9              |24.9  |
+|{2026-12-10 19:30:00, 2026-12-10 19:35:00}|/               |1    |19.1              |19.1  |
+|{2026-12-10 19:29:00, 2026-12-10 19:34:00}|/static/logo.png|2    |93.3              |118.6 |
+|{2026-12-10 19:29:00, 2026-12-10 19:34:00}|/urunler        |2    |77.1              |102.8 |
+|{2026-12-10 19:29:00, 2026-12-10 19:34:00}|/sepet          |1    |64.9              |64.9  |
+|{2026-12-10 19:29:00, 2026-12-10 19:34:00}|/kampanya       |2    |63.15             |110.5 |
+|{2026-12-10 19:29:00, 2026-12-10 19:34:00}|/static/app.js  |4    |53.75             |125.1 |
+|{2026-12-10 19:29:00, 2026-12-10 19:34:00}|/urun/{id}      |10   |46.47             |224.3 |
+|{2026-12-10 19:29:00, 2026-12-10 19:34:00}|/api/stok/{id}  |4    |40.175            |79.7  |
+|{2026-12-10 19:29:00, 2026-12-10 19:34:00}|/odeme          |2    |38.0              |39.4  |
+|{2026-12-10 19:29:00, 2026-12-10 19:34:00}|/giris          |2    |24.6              |24.9  |
+|{2026-12-10 19:29:00, 2026-12-10 19:34:00}|/               |1    |19.1              |19.1  |
+|{2026-12-10 19:28:00, 2026-12-10 19:33:00}|/static/logo.png|1    |68.0              |68.0  |
+|{2026-12-10 19:28:00, 2026-12-10 19:33:00}|/kampanya       |2    |63.15             |110.5 |
+|{2026-12-10 19:28:00, 2026-12-10 19:33:00}|/urun/{id}      |11   |51.38181818181818 |224.3 |
+|{2026-12-10 19:28:00, 2026-12-10 19:33:00}|/api/stok/{id}  |5    |46.82000000000001 |79.7  |
+|{2026-12-10 19:28:00, 2026-12-10 19:33:00}|/odeme          |1    |39.4              |39.4  |
+|{2026-12-10 19:28:00, 2026-12-10 19:33:00}|/static/app.js  |1    |34.4              |34.4  |
+|{2026-12-10 19:28:00, 2026-12-10 19:33:00}|/urunler        |1    |25.6              |25.6  |
+|{2026-12-10 19:28:00, 2026-12-10 19:33:00}|/giris          |2    |24.6              |24.9  |
+|{2026-12-10 19:28:00, 2026-12-10 19:33:00}|/               |2    |18.75             |19.1  |
+|{2026-12-10 19:27:00, 2026-12-10 19:32:00}|/static/logo.png|1    |68.0              |68.0  |
+|{2026-12-10 19:27:00, 2026-12-10 19:32:00}|/kampanya       |2    |63.15             |110.5 |
+|{2026-12-10 19:27:00, 2026-12-10 19:32:00}|/api/stok/{id}  |2    |61.900000000000006|73.4  |
+|{2026-12-10 19:27:00, 2026-12-10 19:32:00}|/urun/{id}      |9    |54.73333333333333 |224.3 |
+|{2026-12-10 19:27:00, 2026-12-10 19:32:00}|/static/app.js  |1    |34.4              |34.4  |
+|{2026-12-10 19:27:00, 2026-12-10 19:32:00}|/urunler        |1    |25.6              |25.6  |
+|{2026-12-10 19:27:00, 2026-12-10 19:32:00}|/giris          |2    |24.6              |24.9  |
+|{2026-12-10 19:27:00, 2026-12-10 19:32:00}|/               |2    |18.75             |19.1  |
+|{2026-12-10 19:26:00, 2026-12-10 19:31:00}|/kampanya       |1    |110.5             |110.5 |
+|{2026-12-10 19:26:00, 2026-12-10 19:31:00}|/static/logo.png|1    |68.0              |68.0  |
+|{2026-12-10 19:26:00, 2026-12-10 19:31:00}|/urun/{id}      |7    |62.65714285714285 |224.3 |
+|{2026-12-10 19:26:00, 2026-12-10 19:31:00}|/api/stok/{id}  |2    |55.300000000000004|73.4  |
+|{2026-12-10 19:26:00, 2026-12-10 19:31:00}|/static/app.js  |1    |34.4              |34.4  |
+|{2026-12-10 19:26:00, 2026-12-10 19:31:00}|/urunler        |1    |25.6              |25.6  |
+|{2026-12-10 19:26:00, 2026-12-10 19:31:00}|/giris          |1    |24.3              |24.3  |
+|{2026-12-10 19:26:00, 2026-12-10 19:31:00}|/               |1    |18.4              |18.4  |
+|{2026-12-10 19:26:00, 2026-12-10 19:31:00}|/hesabim        |1    |15.7              |15.7  |
+|{2026-12-10 19:25:00, 2026-12-10 19:30:00}|/static/logo.png|2    |65.8              |68.0  |
+|{2026-12-10 19:25:00, 2026-12-10 19:30:00}|/sepet          |3    |61.56666666666666 |133.2 |
+|{2026-12-10 19:25:00, 2026-12-10 19:30:00}|/api/stok/{id}  |3    |54.20000000000001 |73.4  |
+|{2026-12-10 19:25:00, 2026-12-10 19:30:00}|/urun/{id}      |7    |42.0              |100.5 |
+|{2026-12-10 19:25:00, 2026-12-10 19:30:00}|/static/app.js  |1    |34.4              |34.4  |
+|{2026-12-10 19:25:00, 2026-12-10 19:30:00}|/urunler        |1    |25.6              |25.6  |
+|{2026-12-10 19:25:00, 2026-12-10 19:30:00}|/odeme          |1    |24.7              |24.7  |
+|{2026-12-10 19:25:00, 2026-12-10 19:30:00}|/               |1    |18.4              |18.4  |
+|{2026-12-10 19:25:00, 2026-12-10 19:30:00}|/hesabim        |1    |15.7              |15.7  |
+|{2026-12-10 19:25:00, 2026-12-10 19:30:00}|/giris          |2    |15.65             |24.3  |
+|{2026-12-10 19:25:00, 2026-12-10 19:30:00}|/kampanya       |1    |14.0              |14.0  |
+|{2026-12-10 19:24:00, 2026-12-10 19:29:00}|/static/logo.png|1    |63.6              |63.6  |
+|{2026-12-10 19:24:00, 2026-12-10 19:29:00}|/sepet          |3    |61.56666666666666 |133.2 |
+|{2026-12-10 19:24:00, 2026-12-10 19:29:00}|/api/stok/{id}  |3    |54.20000000000001 |73.4  |
+|{2026-12-10 19:24:00, 2026-12-10 19:29:00}|/urun/{id}      |6    |47.48333333333333 |100.5 |
+|{2026-12-10 19:24:00, 2026-12-10 19:29:00}|/urunler        |1    |25.6              |25.6  |
+|{2026-12-10 19:24:00, 2026-12-10 19:29:00}|/odeme          |1    |24.7              |24.7  |
+|{2026-12-10 19:24:00, 2026-12-10 19:29:00}|/               |1    |18.4              |18.4  |
+|{2026-12-10 19:24:00, 2026-12-10 19:29:00}|/hesabim        |1    |15.7              |15.7  |
+|{2026-12-10 19:24:00, 2026-12-10 19:29:00}|/kampanya       |1    |14.0              |14.0  |
+|{2026-12-10 19:24:00, 2026-12-10 19:29:00}|/giris          |1    |7.0               |7.0   |
+|{2026-12-10 19:23:00, 2026-12-10 19:28:00}|/static/logo.png|1    |63.6              |63.6  |
+|{2026-12-10 19:23:00, 2026-12-10 19:28:00}|/sepet          |3    |61.56666666666666 |133.2 |
+|{2026-12-10 19:23:00, 2026-12-10 19:28:00}|/api/stok/{id}  |2    |44.6              |52.0  |
+|{2026-12-10 19:23:00, 2026-12-10 19:28:00}|/urun/{id}      |5    |36.879999999999995|55.9  |
+|{2026-12-10 19:23:00, 2026-12-10 19:28:00}|/odeme          |1    |24.7              |24.7  |
+|{2026-12-10 19:23:00, 2026-12-10 19:28:00}|/hesabim        |1    |15.7              |15.7  |
+|{2026-12-10 19:23:00, 2026-12-10 19:28:00}|/kampanya       |1    |14.0              |14.0  |
+|{2026-12-10 19:23:00, 2026-12-10 19:28:00}|/giris          |1    |7.0               |7.0   |
+|{2026-12-10 19:22:00, 2026-12-10 19:27:00}|/static/logo.png|1    |63.6              |63.6  |
+|{2026-12-10 19:22:00, 2026-12-10 19:27:00}|/sepet          |3    |61.56666666666666 |133.2 |
+|{2026-12-10 19:22:00, 2026-12-10 19:27:00}|/api/stok/{id}  |2    |44.6              |52.0  |
+|{2026-12-10 19:22:00, 2026-12-10 19:27:00}|/urun/{id}      |4    |42.824999999999996|55.9  |
+|{2026-12-10 19:22:00, 2026-12-10 19:27:00}|/odeme          |1    |24.7              |24.7  |
+|{2026-12-10 19:22:00, 2026-12-10 19:27:00}|/hesabim        |1    |15.7              |15.7  |
+|{2026-12-10 19:22:00, 2026-12-10 19:27:00}|/kampanya       |1    |14.0              |14.0  |
+|{2026-12-10 19:22:00, 2026-12-10 19:27:00}|/giris          |1    |7.0               |7.0   |
+|{2026-12-10 19:21:00, 2026-12-10 19:26:00}|/static/logo.png|1    |63.6              |63.6  |
+|{2026-12-10 19:21:00, 2026-12-10 19:26:00}|/sepet          |3    |61.56666666666666 |133.2 |
+|{2026-12-10 19:21:00, 2026-12-10 19:26:00}|/api/stok/{id}  |1    |52.0              |52.0  |
+|{2026-12-10 19:21:00, 2026-12-10 19:26:00}|/urun/{id}      |3    |38.46666666666667 |45.1  |
+|{2026-12-10 19:21:00, 2026-12-10 19:26:00}|/odeme          |1    |24.7              |24.7  |
+|{2026-12-10 19:21:00, 2026-12-10 19:26:00}|/kampanya       |1    |14.0              |14.0  |
+|{2026-12-10 19:21:00, 2026-12-10 19:26:00}|/giris          |1    |7.0               |7.0   |
++------------------------------------------+----------------+-----+------------------+------+
+
+Z11_ES_YAZMA_BEKLIYOR yollar
+Z11_ES_YAZMA_BEKLIYOR oran
+20:41:06 ERROR MicroBatchExecution: Query [id = 12e8e8d8-da23-42ee-9818-af4ee6e39ac3, runId = 4b563612-0ab0-45e7-b553-7efc8460ba6d] terminated with error
+py4j.Py4JException: An exception was raised by the Python Proxy. Return Message: Traceback (most recent call last):
+  File "/usr/lib/python3.10/urllib/request.py", line 1348, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "/usr/lib/python3.10/http/client.py", line 1283, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "/usr/lib/python3.10/http/client.py", line 1329, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "/usr/lib/python3.10/http/client.py", line 1278, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "/usr/lib/python3.10/http/client.py", line 1038, in _send_output
+    self.send(msg)
+  File "/usr/lib/python3.10/http/client.py", line 976, in send
+    self.connect()
+  File "/usr/lib/python3.10/http/client.py", line 942, in connect
+    self.sock = self._create_connection(
+  File "/usr/lib/python3.10/socket.py", line 824, in create_connection
+    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+  File "/usr/lib/python3.10/socket.py", line 955, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/clientserver.py", line 617, in _call_proxy
+    return_value = getattr(self.pool[obj_id], method)(*params)
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/utils.py", line 120, in call
+    raise e
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/utils.py", line 117, in call
+    self.func(DataFrame(jdf, wrapped_session_jdf), batch_id)
+  File "/kit/is/akis_hat.py", line 113, in yaz
+    with urllib.request.urlopen(request, timeout=30) as response:
+  File "/usr/lib/python3.10/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+  File "/usr/lib/python3.10/urllib/request.py", line 519, in open
+    response = self._open(req, data)
+  File "/usr/lib/python3.10/urllib/request.py", line 536, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+  File "/usr/lib/python3.10/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.10/urllib/request.py", line 1377, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+  File "/usr/lib/python3.10/urllib/request.py", line 1351, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno -2] Name or service not known>
+
+	at py4j.Protocol.getReturnValue(Protocol.java:476) ~[py4j-0.10.9.7.jar:?]
+	at py4j.reflection.PythonProxyHandler.invoke(PythonProxyHandler.java:108) ~[py4j-0.10.9.7.jar:?]
+	at jdk.proxy3.$Proxy39.call(Unknown Source) ~[?:?]
+	at org.apache.spark.sql.execution.streaming.sources.PythonForeachBatchHelper$.$anonfun$callForeachBatch$1(ForeachBatchSink.scala:53) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.sources.PythonForeachBatchHelper$.$anonfun$callForeachBatch$1$adapted(ForeachBatchSink.scala:53) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.sources.ForeachBatchSink.addBatch(ForeachBatchSink.scala:34) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runBatch$17(MicroBatchExecution.scala:732) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$6(SQLExecution.scala:125) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:201) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$1(SQLExecution.scala:108) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:66) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runBatch$16(MicroBatchExecution.scala:729) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken(ProgressReporter.scala:427) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken$(ProgressReporter.scala:425) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution.reportTimeTaken(StreamExecution.scala:67) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runBatch(MicroBatchExecution.scala:729) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$2(MicroBatchExecution.scala:286) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken(ProgressReporter.scala:427) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken$(ProgressReporter.scala:425) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution.reportTimeTaken(StreamExecution.scala:67) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$1(MicroBatchExecution.scala:249) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MultiBatchExecutor.execute(TriggerExecutor.scala:49) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runActivatedStream(MicroBatchExecution.scala:239) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution.$anonfun$runStream$1(StreamExecution.scala:311) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution.org$apache$spark$sql$execution$streaming$StreamExecution$$runStream(StreamExecution.scala:289) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.$anonfun$run$1(StreamExecution.scala:211) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23) [scala-library-2.12.18.jar:?]
+	at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94) [spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.run(StreamExecution.scala:211) [spark-sql_2.12-3.5.3.jar:3.5.3]
+20:41:06 ERROR MicroBatchExecution: Query [id = 83b7b7fd-78f6-496f-9ef6-5916f07cf112, runId = d6ab8a9a-54ee-4bc8-a9dc-7e2ba0448ab5] terminated with error
+py4j.Py4JException: An exception was raised by the Python Proxy. Return Message: Traceback (most recent call last):
+  File "/usr/lib/python3.10/urllib/request.py", line 1348, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "/usr/lib/python3.10/http/client.py", line 1283, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "/usr/lib/python3.10/http/client.py", line 1329, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "/usr/lib/python3.10/http/client.py", line 1278, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "/usr/lib/python3.10/http/client.py", line 1038, in _send_output
+    self.send(msg)
+  File "/usr/lib/python3.10/http/client.py", line 976, in send
+    self.connect()
+  File "/usr/lib/python3.10/http/client.py", line 942, in connect
+    self.sock = self._create_connection(
+  File "/usr/lib/python3.10/socket.py", line 824, in create_connection
+    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+  File "/usr/lib/python3.10/socket.py", line 955, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/clientserver.py", line 617, in _call_proxy
+    return_value = getattr(self.pool[obj_id], method)(*params)
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/utils.py", line 120, in call
+    raise e
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/utils.py", line 117, in call
+    self.func(DataFrame(jdf, wrapped_session_jdf), batch_id)
+  File "/kit/is/akis_hat.py", line 113, in yaz
+    with urllib.request.urlopen(request, timeout=30) as response:
+  File "/usr/lib/python3.10/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+  File "/usr/lib/python3.10/urllib/request.py", line 519, in open
+    response = self._open(req, data)
+  File "/usr/lib/python3.10/urllib/request.py", line 536, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+  File "/usr/lib/python3.10/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.10/urllib/request.py", line 1377, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+  File "/usr/lib/python3.10/urllib/request.py", line 1351, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno -2] Name or service not known>
+
+	at py4j.Protocol.getReturnValue(Protocol.java:476) ~[py4j-0.10.9.7.jar:?]
+	at py4j.reflection.PythonProxyHandler.invoke(PythonProxyHandler.java:108) ~[py4j-0.10.9.7.jar:?]
+	at jdk.proxy3.$Proxy39.call(Unknown Source) ~[?:?]
+	at org.apache.spark.sql.execution.streaming.sources.PythonForeachBatchHelper$.$anonfun$callForeachBatch$1(ForeachBatchSink.scala:53) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.sources.PythonForeachBatchHelper$.$anonfun$callForeachBatch$1$adapted(ForeachBatchSink.scala:53) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.sources.ForeachBatchSink.addBatch(ForeachBatchSink.scala:34) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runBatch$17(MicroBatchExecution.scala:732) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$6(SQLExecution.scala:125) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:201) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$1(SQLExecution.scala:108) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:66) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runBatch$16(MicroBatchExecution.scala:729) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken(ProgressReporter.scala:427) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken$(ProgressReporter.scala:425) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution.reportTimeTaken(StreamExecution.scala:67) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runBatch(MicroBatchExecution.scala:729) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$2(MicroBatchExecution.scala:286) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken(ProgressReporter.scala:427) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken$(ProgressReporter.scala:425) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution.reportTimeTaken(StreamExecution.scala:67) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$1(MicroBatchExecution.scala:249) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MultiBatchExecutor.execute(TriggerExecutor.scala:49) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runActivatedStream(MicroBatchExecution.scala:239) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution.$anonfun$runStream$1(StreamExecution.scala:311) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution.org$apache$spark$sql$execution$streaming$StreamExecution$$runStream(StreamExecution.scala:289) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.$anonfun$run$1(StreamExecution.scala:211) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23) [scala-library-2.12.18.jar:?]
+	at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94) [spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.run(StreamExecution.scala:211) [spark-sql_2.12-3.5.3.jar:3.5.3]
+Traceback (most recent call last):
+  File "/kit/is/akis_hat.py", line 134, in <module>
+    query.awaitTermination()
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/streaming/query.py", line 221, in awaitTermination
+  File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/java_gateway.py", line 1322, in __call__
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 185, in deco
+pyspark.errors.exceptions.captured.StreamingQueryException: [STREAM_FAILED] Query [id = 83b7b7fd-78f6-496f-9ef6-5916f07cf112, runId = d6ab8a9a-54ee-4bc8-a9dc-7e2ba0448ab5] terminated with exception: An exception was raised by the Python Proxy. Return Message: Traceback (most recent call last):
+  File "/usr/lib/python3.10/urllib/request.py", line 1348, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "/usr/lib/python3.10/http/client.py", line 1283, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "/usr/lib/python3.10/http/client.py", line 1329, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "/usr/lib/python3.10/http/client.py", line 1278, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "/usr/lib/python3.10/http/client.py", line 1038, in _send_output
+    self.send(msg)
+  File "/usr/lib/python3.10/http/client.py", line 976, in send
+    self.connect()
+  File "/usr/lib/python3.10/http/client.py", line 942, in connect
+    self.sock = self._create_connection(
+  File "/usr/lib/python3.10/socket.py", line 824, in create_connection
+    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+  File "/usr/lib/python3.10/socket.py", line 955, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/clientserver.py", line 617, in _call_proxy
+    return_value = getattr(self.pool[obj_id], method)(*params)
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/utils.py", line 120, in call
+    raise e
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/utils.py", line 117, in call
+    self.func(DataFrame(jdf, wrapped_session_jdf), batch_id)
+  File "/kit/is/akis_hat.py", line 113, in yaz
+    with urllib.request.urlopen(request, timeout=30) as response:
+  File "/usr/lib/python3.10/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+  File "/usr/lib/python3.10/urllib/request.py", line 519, in open
+    response = self._open(req, data)
+  File "/usr/lib/python3.10/urllib/request.py", line 536, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+  File "/usr/lib/python3.10/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.10/urllib/request.py", line 1377, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+  File "/usr/lib/python3.10/urllib/request.py", line 1351, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno -2] Name or service not known>

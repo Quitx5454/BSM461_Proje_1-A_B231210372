@@ -1,0 +1,19 @@
+{
+  "oran": {
+    "refresh_basarisiz_shard": 0,
+    "referans": 15,
+    "cikti": 15,
+    "eksik": 0,
+    "fazla": 0,
+    "icerik_farkli": 0
+  },
+  "yollar": {
+    "refresh_basarisiz_shard": 0,
+    "referans": 155,
+    "cikti": 155,
+    "eksik": 0,
+    "fazla": 0,
+    "icerik_farkli": 0
+  },
+  "olmayan_indeks_http": 404
+}

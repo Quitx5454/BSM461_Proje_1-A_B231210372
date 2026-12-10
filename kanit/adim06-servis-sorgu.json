@@ -1,0 +1,272 @@
+{
+  "sorgu_zamani_utc": "2026-12-10T20:37:39.648038+00:00",
+  "bayat_siniri_s": 600,
+  "oran": {
+    "veri": {
+      "window": {
+        "start": "2026-12-10T19:35:00.000Z",
+        "end": "2026-12-10T19:40:00.000Z"
+      },
+      "durumlu": 949,
+      "hata": 36,
+      "oran": 0.037934668071654375,
+      "esik_asildi": false,
+      "yayin_zamani_utc": "2026-12-10T20:05:43.999749+00:00"
+    },
+    "zaman_durumu": {
+      "gecici": true,
+      "bayat": true,
+      "durum": "bayat",
+      "kesinlesme": "bilinmiyor"
+    }
+  },
+  "yollar": [
+    {
+      "veri": {
+        "window": {
+          "start": "2026-12-10T19:35:00.000Z",
+          "end": "2026-12-10T19:40:00.000Z"
+        },
+        "yol_norm": "/api/arama",
+        "istek": 59,
+        "ortalama_ms": 185.45084745762713,
+        "p95_ms": 675.7,
+        "yayin_zamani_utc": "2026-12-10T20:05:43.591154+00:00"
+      },
+      "zaman_durumu": {
+        "gecici": true,
+        "bayat": true,
+        "durum": "bayat",
+        "kesinlesme": "bilinmiyor"
+      }
+    },
+    {
+      "veri": {
+        "window": {
+          "start": "2026-12-10T19:35:00.000Z",
+          "end": "2026-12-10T19:40:00.000Z"
+        },
+        "yol_norm": "/hesabim",
+        "istek": 45,
+        "ortalama_ms": 117.11999999999999,
+        "p95_ms": 373.1,
+        "yayin_zamani_utc": "2026-12-10T20:05:43.591154+00:00"
+      },
+      "zaman_durumu": {
+        "gecici": true,
+        "bayat": true,
+        "durum": "bayat",
+        "kesinlesme": "bilinmiyor"
+      }
+    },
+    {
+      "veri": {
+        "window": {
+          "start": "2026-12-10T19:35:00.000Z",
+          "end": "2026-12-10T19:40:00.000Z"
+        },
+        "yol_norm": "/urun/{id}",
+        "istek": 345,
+        "ortalama_ms": 54.131594202898555,
+        "p95_ms": 157.0,
+        "yayin_zamani_utc": "2026-12-10T20:05:43.591154+00:00"
+      },
+      "zaman_durumu": {
+        "gecici": true,
+        "bayat": true,
+        "durum": "bayat",
+        "kesinlesme": "bilinmiyor"
+      }
+    },
+    {
+      "veri": {
+        "window": {
+          "start": "2026-12-10T19:35:00.000Z",
+          "end": "2026-12-10T19:40:00.000Z"
+        },
+        "yol_norm": "/giris",
+        "istek": 50,
+        "ortalama_ms": 53.604000000000006,
+        "p95_ms": 189.7,
+        "yayin_zamani_utc": "2026-12-10T20:05:43.591154+00:00"
+      },
+      "zaman_durumu": {
+        "gecici": true,
+        "bayat": true,
+        "durum": "bayat",
+        "kesinlesme": "bilinmiyor"
+      }
+    },
+    {
+      "veri": {
+        "window": {
+          "start": "2026-12-10T19:35:00.000Z",
+          "end": "2026-12-10T19:40:00.000Z"
+        },
+        "yol_norm": "/",
+        "istek": 52,
+        "ortalama_ms": 48.92115384615385,
+        "p95_ms": 148.9,
+        "yayin_zamani_utc": "2026-12-10T20:05:43.591154+00:00"
+      },
+      "zaman_durumu": {
+        "gecici": true,
+        "bayat": true,
+        "durum": "bayat",
+        "kesinlesme": "bilinmiyor"
+      }
+    },
+    {
+      "veri": {
+        "window": {
+          "start": "2026-12-10T19:35:00.000Z",
+          "end": "2026-12-10T19:40:00.000Z"
+        },
+        "yol_norm": "/static/logo.png",
+        "istek": 55,
+        "ortalama_ms": 47.665454545454544,
+        "p95_ms": 135.5,
+        "yayin_zamani_utc": "2026-12-10T20:05:43.591154+00:00"
+      },
+      "zaman_durumu": {
+        "gecici": true,
+        "bayat": true,
+        "durum": "bayat",
+        "kesinlesme": "bilinmiyor"
+      }
+    },
+    {
+      "veri": {
+        "window": {
+          "start": "2026-12-10T19:35:00.000Z",
+          "end": "2026-12-10T19:40:00.000Z"
+        },
+        "yol_norm": "/sepet",
+        "istek": 44,
+        "ortalama_ms": 43.20454545454545,
+        "p95_ms": 101.9,
+        "yayin_zamani_utc": "2026-12-10T20:05:43.591154+00:00"
+      },
+      "zaman_durumu": {
+        "gecici": true,
+        "bayat": true,
+        "durum": "bayat",
+        "kesinlesme": "bilinmiyor"
+      }
+    },
+    {
+      "veri": {
+        "window": {
+          "start": "2026-12-10T19:35:00.000Z",
+          "end": "2026-12-10T19:40:00.000Z"
+        },
+        "yol_norm": "/yardim",
+        "istek": 54,
+        "ortalama_ms": 41.63518518518518,
+        "p95_ms": 99.9,
+        "yayin_zamani_utc": "2026-12-10T20:05:43.591154+00:00"
+      },
+      "zaman_durumu": {
+        "gecici": true,
+        "bayat": true,
+        "durum": "bayat",
+        "kesinlesme": "bilinmiyor"
+      }
+    },
+    {
+      "veri": {
+        "window": {
+          "start": "2026-12-10T19:35:00.000Z",
+          "end": "2026-12-10T19:40:00.000Z"
+        },
+        "yol_norm": "/kampanya",
+        "istek": 56,
+        "ortalama_ms": 41.03214285714286,
+        "p95_ms": 120.3,
+        "yayin_zamani_utc": "2026-12-10T20:05:43.591154+00:00"
+      },
+      "zaman_durumu": {
+        "gecici": true,
+        "bayat": true,
+        "durum": "bayat",
+        "kesinlesme": "bilinmiyor"
+      }
+    },
+    {
+      "veri": {
+        "window": {
+          "start": "2026-12-10T19:35:00.000Z",
+          "end": "2026-12-10T19:40:00.000Z"
+        },
+        "yol_norm": "/urunler",
+        "istek": 38,
+        "ortalama_ms": 40.557894736842115,
+        "p95_ms": 135.3,
+        "yayin_zamani_utc": "2026-12-10T20:05:43.591154+00:00"
+      },
+      "zaman_durumu": {
+        "gecici": true,
+        "bayat": true,
+        "durum": "bayat",
+        "kesinlesme": "bilinmiyor"
+      }
+    },
+    {
+      "veri": {
+        "window": {
+          "start": "2026-12-10T19:35:00.000Z",
+          "end": "2026-12-10T19:40:00.000Z"
+        },
+        "yol_norm": "/odeme",
+        "istek": 51,
+        "ortalama_ms": 39.990196078431374,
+        "p95_ms": 96.7,
+        "yayin_zamani_utc": "2026-12-10T20:05:43.591154+00:00"
+      },
+      "zaman_durumu": {
+        "gecici": true,
+        "bayat": true,
+        "durum": "bayat",
+        "kesinlesme": "bilinmiyor"
+      }
+    },
+    {
+      "veri": {
+        "window": {
+          "start": "2026-12-10T19:35:00.000Z",
+          "end": "2026-12-10T19:40:00.000Z"
+        },
+        "yol_norm": "/static/app.js",
+        "istek": 55,
+        "ortalama_ms": 38.261818181818185,
+        "p95_ms": 94.3,
+        "yayin_zamani_utc": "2026-12-10T20:05:43.591154+00:00"
+      },
+      "zaman_durumu": {
+        "gecici": true,
+        "bayat": true,
+        "durum": "bayat",
+        "kesinlesme": "bilinmiyor"
+      }
+    },
+    {
+      "veri": {
+        "window": {
+          "start": "2026-12-10T19:35:00.000Z",
+          "end": "2026-12-10T19:40:00.000Z"
+        },
+        "yol_norm": "/api/stok/{id}",
+        "istek": 45,
+        "ortalama_ms": 34.26222222222221,
+        "p95_ms": 65.0,
+        "yayin_zamani_utc": "2026-12-10T20:05:43.591154+00:00"
+      },
+      "zaman_durumu": {
+        "gecici": true,
+        "bayat": true,
+        "durum": "bayat",
+        "kesinlesme": "bilinmiyor"
+      }
+    }
+  ]
+}

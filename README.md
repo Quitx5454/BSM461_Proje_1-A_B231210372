@@ -152,3 +152,15 @@ docker compose exec -T -e MAKINE=Windows-Yerel araclar python analiz/adim05_dogr
 ```
 
 İlk komut yalnızca ilgili hedef indeksler henüz yoksa çalışır; mevcut servis sonuçlarını eski özetlerle ezmemek için var olan indekste durur. Önce Z8'in `z8-es01-*` indeksleri ve Elasticsearch çalışır durumda olmalıdır. Sonraki akış güncellemeleri için §7'deki analiz komutuna `--es-on-ek z6z9-es01` eklenir; temizleme ve analiz aynı `--deney` adını paylaşmalıdır. `adim05_servis.py` her sorgu için 20 ısınma ve 300 ölçüm yapar; bütün tekrarları `olcumler.csv` dosyasına ekler. Ölçülen küçük veri ve tek istemcili p99 değerleri gerçek tepe yük garantisi değildir. Model, sorgular ve sınırlar [adim-05.md](rapor-parcalari/adim-05.md) içinde.
+
+Servis sonucunu pencere başlangıcı/bitişi ve sorgu anındaki zaman durumuyla almak için:
+
+```powershell
+docker compose exec -T araclar python analiz/servis_sorgu.py
+```
+
+Yanıt `sorgu_zamani_utc`, pencere `start/end`, `yayin_zamani_utc` ve her belge için `zaman_durumu` içerir. Pencere sonu **veya** son yayın 600 saniyeden daha eskiyse `bayat=true`; yayın ya da pencere başlangıcı gelecekteyse `bayat=null` ve `gelecek_zaman` döner. Sonuçlar watermark kesinleşme bilgisi sunmadığı için her zaman `gecici=true` ve `kesinlesme=bilinmiyor` olarak gösterilir. Elasticsearch kapalıysa sorgu hata verir; bu istemci önbellekli son sonucu sunmaz. Parametre `--bayat-siniri` ile değiştirilebilir. Bu istemci için p99 tekrar ölçülmemiştir; Adım 5'teki p99 ham ES sorgularına aittir.
+
+## 9. Z11 kırılma değerlendirmesi
+
+`rapor-parcalari/adim-06.md` en az üç kırılma noktasını ve gerçek ES kesinti deneyini açıklar. Önceki Mac kanıtları korunmuştur. Deneyin ilk çalışması ve tekrar günlüğü, kayıt karşılaştırması ve sınırları `kanit/kirilma-deneyi-elasticsearch.txt` içinde özetlenir. Deney, servis kesintisi içerdiğinden yalnızca kullanıcı onayıyla yapılır; mevcut deney adı ve kanıtı varken betik bunları ezmemek için durur. Gerçek tepe yük kapasitesi ve uçtan uca tam bir kez garantisi doğrulanmamıştır.

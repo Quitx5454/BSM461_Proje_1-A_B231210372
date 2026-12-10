@@ -1,0 +1,22 @@
+{
+  "araclar": {
+    "state": "running",
+    "health": ""
+  },
+  "elasticsearch": {
+    "state": "running",
+    "health": "healthy"
+  },
+  "kafka": {
+    "state": "running",
+    "health": "healthy"
+  },
+  "s3": {
+    "state": "running",
+    "health": "healthy"
+  },
+  "spark": {
+    "state": "running",
+    "health": ""
+  }
+}

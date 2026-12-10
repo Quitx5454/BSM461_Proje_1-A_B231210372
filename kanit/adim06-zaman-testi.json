@@ -1,0 +1,32 @@
+{
+  "acik_pencere": {
+    "gecici": true,
+    "bayat": false,
+    "durum": "gecici",
+    "kesinlesme": "bilinmiyor"
+  },
+  "eski_pencere_yeni_yayin": {
+    "gecici": true,
+    "bayat": true,
+    "durum": "bayat",
+    "kesinlesme": "bilinmiyor"
+  },
+  "yeni_pencere_eski_yayin": {
+    "gecici": true,
+    "bayat": true,
+    "durum": "bayat",
+    "kesinlesme": "bilinmiyor"
+  },
+  "gelecek_yayin": {
+    "gecici": true,
+    "bayat": null,
+    "durum": "gelecek_zaman",
+    "kesinlesme": "bilinmiyor"
+  },
+  "sinir_600_s": {
+    "gecici": true,
+    "bayat": false,
+    "durum": "gecici",
+    "kesinlesme": "bilinmiyor"
+  }
+}

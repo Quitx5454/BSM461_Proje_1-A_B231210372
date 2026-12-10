@@ -9,6 +9,8 @@ import json
 import re
 import hashlib
 import urllib.request
+import os
+import time
 from datetime import datetime, timezone
 from pyspark.sql import SparkSession, functions as F, types as T
 from hat_ortak import SEMA, ALANLAR, anahtar_oku, maske_udf
@@ -23,11 +25,15 @@ ap.add_argument("--available-now", action="store_true")
 ap.add_argument("--max-offsets", type=int, default=0)
 ap.add_argument("--es-cikti", action="store_true", help="pencere güncellemelerini Elasticsearch'e yaz")
 ap.add_argument("--es-on-ek", help="Elasticsearch indeks öneki; varsayılan z8-<deney>")
+ap.add_argument("--girdi-deney", help="yalnızca analiz: mevcut temiz S3 girdisi; checkpoint ayrı kalır")
+ap.add_argument("--deney-es-bekle", action="store_true", help="yalnızca kontrollü Z11 deneyi: ES yazımından önce bekle")
 args = ap.parse_args()
 if not re.fullmatch(r"[a-z0-9-]+", args.deney):
     ap.error("deney adı yalnızca küçük harf, rakam ve tire içermeli")
 if args.es_on_ek and not re.fullmatch(r"[a-z0-9][a-z0-9-]*", args.es_on_ek):
     ap.error("ES öneki küçük harf, rakam ve tire içermeli")
+if args.girdi_deney and not re.fullmatch(r"[a-z0-9-]+", args.girdi_deney):
+    ap.error("girdi-deney adı yalnızca küçük harf, rakam ve tire içermeli")
 if not 0 <= args.esik <= 1:
     ap.error("eşik 0 ile 1 arasında olmalı")
 
@@ -61,7 +67,8 @@ else:
     clean_schema = T.StructType([f for f in SEMA.fields if f.name not in ("ip", "olay_zamani")] + [
         T.StructField("olay_zamani", T.TimestampType()), T.StructField("kafka_zamani", T.TimestampType()),
         T.StructField("yol_norm", T.StringType()), T.StructField("ip_maskeli", T.StringType())])
-    events = (spark.readStream.schema(clean_schema).parquet(base + "/olaylar")
+    input_base = "s3a://islenmis/z8/" + (args.girdi_deney or args.deney)
+    events = (spark.readStream.schema(clean_schema).parquet(input_base + "/olaylar")
               .withWatermark("olay_zamani", args.watermark))
     win = F.window("olay_zamani", "5 minutes", "1 minute")
     totals = (events.groupBy(win).agg(F.count("durum").alias("durumlu"),
@@ -83,6 +90,14 @@ else:
             rows = batch.toJSON().collect()
             yayin_zamani = datetime.now(timezone.utc).isoformat()
             if args.es_cikti and rows:
+                if args.deney_es_bekle:
+                    marker = "/tmp/z11-es-devam-" + args.deney
+                    print("Z11_ES_YAZMA_BEKLIYOR " + name, flush=True)
+                    deadline = time.monotonic() + 180
+                    while not os.path.exists(marker):
+                        if time.monotonic() >= deadline:
+                            raise RuntimeError("Z11 deney işareti zamanında gelmedi")
+                        time.sleep(0.2)
                 operations = []
                 for row in rows:
                     record = json.loads(row)

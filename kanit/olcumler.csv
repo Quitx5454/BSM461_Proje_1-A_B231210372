@@ -2463,3 +2463,55 @@ tarih,adim,ne_olculdu,kosul,tekrar_no,deger,birim,makine
 2026-12-10 23:08,adim-05,Z9 yol arama eslesen belge,z6z9-es01; son pencere; tek olcum,1,1,belge,Windows-Yerel
 2026-12-10 23:08,adim-05,Z9 yol toplama kova,z6z9-es01; son pencere; tek olcum,1,13,kova,Windows-Yerel
 2026-12-10 23:08,adim-05,Z9 standard analizor token,z6z9-es01; son pencere; tek olcum,1,2,token,Windows-Yerel
+2026-12-10 23:37,adim-06,Zaman durumu testi acik_pencere,sabit UTC saat; deterministik sinir testi,1,1,1=basarili,Windows-Yerel
+2026-12-10 23:37,adim-06,Zaman durumu testi eski_pencere_yeni_yayin,sabit UTC saat; deterministik sinir testi,1,1,1=basarili,Windows-Yerel
+2026-12-10 23:37,adim-06,Zaman durumu testi yeni_pencere_eski_yayin,sabit UTC saat; deterministik sinir testi,1,1,1=basarili,Windows-Yerel
+2026-12-10 23:37,adim-06,Zaman durumu testi gelecek_yayin,sabit UTC saat; deterministik sinir testi,1,1,1=basarili,Windows-Yerel
+2026-12-10 23:37,adim-06,Zaman durumu testi sinir_600_s,sabit UTC saat; deterministik sinir testi,1,1,1=basarili,Windows-Yerel
+2026-12-10 23:37,adim-06,Servis sorgusu zaman durumu yol belge,z6z9-es01; gerçek Elasticsearch,1,13,belge,Windows-Yerel
+2026-12-10 23:37,adim-06,Servis sorgusu bayat sonucu,z6z9-es01; 600 s; gerçek Elasticsearch,1,1,1=evet,Windows-Yerel
+2026-12-10 23:43,adim-06,Z11 ES oran referans,servis kesintisi; Spark ayni checkpoint; yayin zamani karsilastirma disi,1,15,belge,Windows-Yerel
+2026-12-10 23:43,adim-06,Z11 ES oran cikti,servis kesintisi; Spark ayni checkpoint; yayin zamani karsilastirma disi,1,15,belge,Windows-Yerel
+2026-12-10 23:43,adim-06,Z11 ES oran eksik,servis kesintisi; Spark ayni checkpoint; yayin zamani karsilastirma disi,1,0,belge,Windows-Yerel
+2026-12-10 23:43,adim-06,Z11 ES oran fazla,servis kesintisi; Spark ayni checkpoint; yayin zamani karsilastirma disi,1,0,belge,Windows-Yerel
+2026-12-10 23:43,adim-06,Z11 ES oran icerik_farkli,servis kesintisi; Spark ayni checkpoint; yayin zamani karsilastirma disi,1,0,belge,Windows-Yerel
+2026-12-10 23:43,adim-06,Z11 ES yollar referans,servis kesintisi; Spark ayni checkpoint; yayin zamani karsilastirma disi,1,155,belge,Windows-Yerel
+2026-12-10 23:43,adim-06,Z11 ES yollar cikti,servis kesintisi; Spark ayni checkpoint; yayin zamani karsilastirma disi,1,155,belge,Windows-Yerel
+2026-12-10 23:43,adim-06,Z11 ES yollar eksik,servis kesintisi; Spark ayni checkpoint; yayin zamani karsilastirma disi,1,0,belge,Windows-Yerel
+2026-12-10 23:43,adim-06,Z11 ES yollar fazla,servis kesintisi; Spark ayni checkpoint; yayin zamani karsilastirma disi,1,0,belge,Windows-Yerel
+2026-12-10 23:43,adim-06,Z11 ES yollar icerik_farkli,servis kesintisi; Spark ayni checkpoint; yayin zamani karsilastirma disi,1,0,belge,Windows-Yerel
+2026-12-10 23:46,adim-06,Z11 yeniden oran ilk mikro parti suresi,ES kesintisinden sonra Spark ayni checkpoint ile yeniden; 999 girdi; iki sorgu paralel; tek deney,1,22418,ms,Windows-Yerel
+2026-12-10 23:46,adim-06,Z11 yeniden yollar ilk mikro parti suresi,ES kesintisinden sonra Spark ayni checkpoint ile yeniden; 999 girdi; iki sorgu paralel; tek deney,1,22521,ms,Windows-Yerel
+2026-12-10 23:46,adim-06,Z11 kesinti sonrasi Spark ilk calisma basarisiz,ES kesintisinden sonra Spark ayni checkpoint ile yeniden; 999 girdi; iki sorgu paralel; tek deney,1,1,1=evet,Windows-Yerel
+2026-12-10 23:46,adim-06,Z11 ES refresh hatasi,kontrol betigi POST refresh istek govdeli; HTTP 400,1,400,HTTP,Windows-Yerel
+2026-12-10 23:49,adim-06,Z11 son servis araclar,docker compose ps; is ve araclar icin healthcheck yok,1,1,1=uygun,Windows-Yerel
+2026-12-10 23:49,adim-06,Z11 son servis elasticsearch,docker compose ps; is ve araclar icin healthcheck yok,1,1,1=uygun,Windows-Yerel
+2026-12-10 23:49,adim-06,Z11 son servis kafka,docker compose ps; is ve araclar icin healthcheck yok,1,1,1=uygun,Windows-Yerel
+2026-12-10 23:49,adim-06,Z11 son servis s3,docker compose ps; is ve araclar icin healthcheck yok,1,1,1=uygun,Windows-Yerel
+2026-12-10 23:49,adim-06,Z11 son servis spark,docker compose ps; is ve araclar icin healthcheck yok,1,1,1=uygun,Windows-Yerel
+2026-12-10 23:50,adim-06,Z11 Spark yeniden baslatma cikis kodu,ES durduruldu; foreachBatch yazma asamasi; ayni checkpoint; tek deney,1,0,kod,Windows-Yerel
+2026-12-10 23:50,adim-06,Z11 ES kapaliyken yazma hatasi goruldu,ES durduruldu; foreachBatch yazma asamasi; ayni checkpoint; tek deney,1,1,1=evet,Windows-Yerel
+2026-12-10 23:50,adim-06,Z11 kontrol betigi HTTP 400 hatasi,ES durduruldu; foreachBatch yazma asamasi; ayni checkpoint; tek deney,1,1,1=evet,Windows-Yerel
+2026-12-10 23:59,adim-06,Z11 son kontrol oran refresh_basarisiz_shard,mevcut indeks; gercek es ve snapshot fonksiyonlari; ES durdurulmadi,1,0,adet,Windows-Yerel
+2026-12-10 23:59,adim-06,Z11 son kontrol oran referans,mevcut indeks; gercek es ve snapshot fonksiyonlari; ES durdurulmadi,1,15,adet,Windows-Yerel
+2026-12-10 23:59,adim-06,Z11 son kontrol oran cikti,mevcut indeks; gercek es ve snapshot fonksiyonlari; ES durdurulmadi,1,15,adet,Windows-Yerel
+2026-12-10 23:59,adim-06,Z11 son kontrol oran eksik,mevcut indeks; gercek es ve snapshot fonksiyonlari; ES durdurulmadi,1,0,adet,Windows-Yerel
+2026-12-10 23:59,adim-06,Z11 son kontrol oran fazla,mevcut indeks; gercek es ve snapshot fonksiyonlari; ES durdurulmadi,1,0,adet,Windows-Yerel
+2026-12-10 23:59,adim-06,Z11 son kontrol oran icerik_farkli,mevcut indeks; gercek es ve snapshot fonksiyonlari; ES durdurulmadi,1,0,adet,Windows-Yerel
+2026-12-10 23:59,adim-06,Z11 son kontrol yollar refresh_basarisiz_shard,mevcut indeks; gercek es ve snapshot fonksiyonlari; ES durdurulmadi,1,0,adet,Windows-Yerel
+2026-12-10 23:59,adim-06,Z11 son kontrol yollar referans,mevcut indeks; gercek es ve snapshot fonksiyonlari; ES durdurulmadi,1,155,adet,Windows-Yerel
+2026-12-10 23:59,adim-06,Z11 son kontrol yollar cikti,mevcut indeks; gercek es ve snapshot fonksiyonlari; ES durdurulmadi,1,155,adet,Windows-Yerel
+2026-12-10 23:59,adim-06,Z11 son kontrol yollar eksik,mevcut indeks; gercek es ve snapshot fonksiyonlari; ES durdurulmadi,1,0,adet,Windows-Yerel
+2026-12-10 23:59,adim-06,Z11 son kontrol yollar fazla,mevcut indeks; gercek es ve snapshot fonksiyonlari; ES durdurulmadi,1,0,adet,Windows-Yerel
+2026-12-10 23:59,adim-06,Z11 son kontrol yollar icerik_farkli,mevcut indeks; gercek es ve snapshot fonksiyonlari; ES durdurulmadi,1,0,adet,Windows-Yerel
+2026-12-10 23:59,adim-06,Z11 son kontrol olmayan indeks HTTP,okuma deneyi; hata yayilimi,1,404,HTTP,Windows-Yerel
+2026-12-10 23:59,adim-06,Z11 ES oran referans,servis kesintisi; Spark ayni checkpoint; yayin zamani karsilastirma disi,1,15,belge,Windows-Yerel
+2026-12-10 23:59,adim-06,Z11 ES oran cikti,servis kesintisi; Spark ayni checkpoint; yayin zamani karsilastirma disi,1,15,belge,Windows-Yerel
+2026-12-10 23:59,adim-06,Z11 ES oran eksik,servis kesintisi; Spark ayni checkpoint; yayin zamani karsilastirma disi,1,0,belge,Windows-Yerel
+2026-12-10 23:59,adim-06,Z11 ES oran fazla,servis kesintisi; Spark ayni checkpoint; yayin zamani karsilastirma disi,1,0,belge,Windows-Yerel
+2026-12-10 23:59,adim-06,Z11 ES oran icerik_farkli,servis kesintisi; Spark ayni checkpoint; yayin zamani karsilastirma disi,1,0,belge,Windows-Yerel
+2026-12-10 23:59,adim-06,Z11 ES yollar referans,servis kesintisi; Spark ayni checkpoint; yayin zamani karsilastirma disi,1,155,belge,Windows-Yerel
+2026-12-10 23:59,adim-06,Z11 ES yollar cikti,servis kesintisi; Spark ayni checkpoint; yayin zamani karsilastirma disi,1,155,belge,Windows-Yerel
+2026-12-10 23:59,adim-06,Z11 ES yollar eksik,servis kesintisi; Spark ayni checkpoint; yayin zamani karsilastirma disi,1,0,belge,Windows-Yerel
+2026-12-10 23:59,adim-06,Z11 ES yollar fazla,servis kesintisi; Spark ayni checkpoint; yayin zamani karsilastirma disi,1,0,belge,Windows-Yerel
+2026-12-10 23:59,adim-06,Z11 ES yollar icerik_farkli,servis kesintisi; Spark ayni checkpoint; yayin zamani karsilastirma disi,1,0,belge,Windows-Yerel

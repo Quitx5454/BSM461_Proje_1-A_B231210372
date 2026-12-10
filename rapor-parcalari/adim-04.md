@@ -34,7 +34,7 @@ Kullanıcı 5 dakika pencere, 1 dakika kayma, 10 dakika watermark ve update seç
 
 ## Sorunlar
 
-Konsol/kanıt çıktısı idempotent değildir; Elasticsearch belge kimlikleri deterministiktir. Deneme indeksleri otomatik eşleme kullanır; Z6/Z9 için açık eşleme ve servis sorguları henüz tamamlanmadı. İki akış birbirinden bağımsızdır; sonuçlar geç gelen kayıtlarla değişebilir ve boş akışta bayat kalabilir. Tam kayıt üzerinde ayıklama yalnızca watermark kapsamındaki tekrarlar için geçerlidir; aynı içeriğe sahip iki ayrı gerçek olay ayırt edilemez. Durum deposu checkpoint'inde ayıklama anahtarının parçası olarak ham IP bulunabilir; erişim kontrolü gerekir. 71 bölümlü küçük testte tek broker üzerinde ek Kafka tüketici havuzu uyarısı görüldü.
+Konsol/kanıt çıktısı idempotent değildir; Elasticsearch belge kimlikleri deterministiktir. Z8 deneme indeksleri otomatik eşleme kullanırken, sonradan Z6/Z9 kapsamında açık eşlemeli servis indeksleri ve sorguları tamamlanmıştır (bk. `adim-05.md`). İki akış birbirinden bağımsızdır; sonuçlar geç gelen kayıtlarla değişebilir ve boş akışta bayat kalabilir. Tam kayıt üzerinde ayıklama yalnızca watermark kapsamındaki tekrarlar için geçerlidir; aynı içeriğe sahip iki ayrı gerçek olay ayırt edilemez. Durum deposu checkpoint'inde ayıklama anahtarının parçası olarak ham IP bulunabilir; erişim kontrolü gerekir. 71 bölümlü küçük testte tek broker üzerinde ek Kafka tüketici havuzu uyarısı görüldü.
 
 ## Eksik kalanlar
 

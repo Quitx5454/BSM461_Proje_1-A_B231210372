@@ -1,0 +1,13 @@
+Z11 — Elasticsearch kesintisi, Windows-Yerel
+
+Onaylı işlem: mevcut bsm461-es servisi Spark foreachBatch yazım aşamasında, HTTP isteği gönderilmeden hemen önce docker compose stop elasticsearch ile durduruldu. Ayrı checkpoint z11-es-kesinti01, ayrı Elasticsearch z8-z11-es-kesinti01-* indeksleri ve mevcut uyari01 temiz S3 girdisi kullanıldı. Referans z8-es01-* indeksleridir. Mevcut veriler silinmedi.
+
+İlk çalışma: ES kapalıyken istek başarısız; günlükte urllib.error.URLError ve Name or service not known görüldü. İlk iş sıfır olmayan kodla sonlandı. Elasticsearch docker compose start elasticsearch ile geri başlatıldı ve sağlıklı duruma geldi.
+Tekrar: aynı checkpoint ile Spark işi tamamlandı. Sonuçlar belge kimliği ve içerik açısından (yalnızca yayın zamanı hariç) referansla karşılaştırıldı: oran 15/15, yollar 155/155, eksik 0, fazla 0, farklı içerik 0.
+Başarısız ilk günlük: kanit/adim06-es-kesinti-ilk.log. Yeniden çalışma: kanit/adim06-es-kesinti-tekrar.log. Ayrı karşılaştırma: kanit/adim06-es-karsilastirma.json.
+
+Deney sürücüsünün son doğrulama adımında _refresh isteğine yanlışlıkla gövde eklendiği için HTTP 400 oluştu; ES bu isteğin gövdeyi desteklemediğini bildirdi. Karşılaştırma, gövdesiz POST ile ayrı betikte başarıyla tamamlandı. Bu kontrol hatası nedeniyle sürücüde yalnızca bellekte tutulan toplam kesinti ve servisin toparlanma süresi kayboldu; süreler ölçülmüş gibi raporlanmaz. Tekrar çalışmanın ilk veri partisi için Spark progress süreleri: oran 22418 ms, yollar 22521 ms; bunlar kesinti başlangıcından toparlanmaya geçen toplam süre değildir.
+
+Kapsam sınırı: istek tamamlanmadan önce kesildi; kısmen kabul edilmiş bulk yanıtı, diğer çökme anları ve üretim tepe yükü denenmedi. Bu sonuç tek başına uçtan uca tam bir kez garantisi vermez.
+
+Bağımsız doğrulama: düzeltilen es ve snapshot fonksiyonları mevcut iki deney indeksinde gerçek gövdesiz POST _refresh ile çalıştırıldı; başarısız shard 0. Referans ve çıktı 15/15 ve 155/155, eksik/fazla/içerik farkı 0; olmayan indeks HTTP 404 verdi. Karşılaştırma betiği yeni kanıt adına çalıştırıldı. Kanıtlar adim06-son-kontrol-test.json ve adim06-es-karsilastirma-tekrar.json; ES durdurulmadı. Düzeltilmiş kesinti otomasyonu uçtan uca tekrar çalıştırılmadı; toplam toparlanma süresi bilinmiyor.
