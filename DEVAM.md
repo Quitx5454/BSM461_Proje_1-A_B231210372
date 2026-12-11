@@ -1,5 +1,17 @@
 # DEVAM — devralan üye ve yapay zekâ aracı için devam raporu
 
+> **Teslim öncesi Git kontrolü:** `origin/main` geliştirme geçmişinin atasıdır; 11 Aralık kontrolünde hızlı ileri alma mümkündü. Bağımsız testin 34 kanıt dosyası ve `3a706aa` düzeltmesi geçmişte mevcut. Rapor/PDF onay durumuna ilişkin en güncel bilgi üstteki onay düzeltmesidir; teslim commit kimliği ve etiket henüz yoktur. Birleştirme ve push kullanıcı onayını gerektirir.
+
+> **Onay düzeltmesi:** Kullanıcı üç üyenin mimari, rapor, katkı ve YZ kullanım beyanlarını onayladığını açıkça bildirdi. Aşağıdaki YZ onayını bekliyor gösteren kayıtlar geçmiş durumdur; teslim commit kimliği ve etiket henüz oluşturulmadı.
+
+> **Sonuç ve katkı beyanı:** Sonuç tablosu kullanıcının verdiği ifadelerle güncellendi. Kullanıcı üç üyenin katkı beyanını onayladığını da bildirdi. Güncel PDF `BSM461_Proje_1-A_B231210372_rapor_kapakli_son.pdf`; YZ beyanına özel onay ve teslim commit kimliği ayrıca bekliyor. Eski onay durumları tarihsel kayıttır.
+
+> **Rapor onayı ve kapak:** Kullanıcı üç üyenin raporu onayladığını bildirdi. Sonuç ifadeleri mevcut ölçümlerin sınırları korunarak dengelendi; kullanıcı kapağıyla `BSM461_Proje_1-A_B231210372_rapor_kapakli_guncel.pdf` oluşturuldu. YZ beyanına özel onay ve fiilî katkı ayrıntıları ayrıca doğrulanmalıdır. Teslim commit kimliği henüz bekliyor; önceki onay durumları tarihsel kayıttır.
+
+> **Sunum son düzenlemesi:** İlk slaytta checkpoint, karantina ve watermark belirginleştirildi; ES ve Kibana ayrıldı. Geç veri kanıt türleri ayrıldı, gerçek akış/pano görüntüleri büyütüldü ve ES toparlanma mekanizmaları eklendi. Sekiz slayt ve 10 dakikalık plan korundu. Demo provası / yedek video henüz yapılmadı. Ayrıntı `rapor-parcalari/adim-19.md`.
+
+> **Sunum hazırlığı:** Sekiz slaytlık PDF/PPTX ve konuşma, demo, soru-cevap rehberleri hazırlandı; planlanan anlatım 10 dakikadır. Canlı demo provası ve yedek ekran kaydı henüz yapılmadı. Grup sunum provası, rapor/YZ/katkı onayları ve teslim işlemleri bekliyor; ayrıntı `rapor-parcalari/adim-18.md`.
+
 > **Bağımsız test güncellemesi:** Zekiye Nur Kırat `8565e76` üzerinde küçük veriyle test yaptı. İlk batch denemesi tek günlük `std=NULL` nedeniyle başarısız oldu; `3a706aa` düzeltmesiyle yalnız batch tekrarlandı ve başarılı kaydedildi. Kafka, ES ve Kibana düzeltmeden önce denendi; Kibana içe aktarımı API ile yapıldı. Kanıtlar `kanit/bagimsiz-test/`; kapasite testi değildir. Aşağıdaki testin beklediğini belirten eski kayıtlar tarihsel durumu gösterir.
 
 > **Güncel rapor düzenlemesi:** Kullanıcının daralttığı kapsam işlendi; `BSM461_Proje_1-A_B231210372.pdf` 20 sayfalık inceleme taslağıdır. Kaynak `rapor-taslak.md`, ayrıntı `rapor-parcalari/adim-15.md`. Bağımsız test, nihai rapor/YZ ve fiili katkı onayları ile teslim commit kimliği bekliyor. Bu çıktı mevcut üretici betiği değiştirilmeden geçici uyarlamayla üretildi; kalıcı eski betik aynı şema ve görüntü boyutunu üretmez.

@@ -5,7 +5,7 @@
 ## Proje bilgileri
 - GRUP_KODU: `B231210372` (dosyalarda ve üretici komutlarında kullanılabilir)
 - Şube: **1-A** (yazımı kesinleşti). Depo: **`BSM461_Proje_1-A_B231210372`** (GitHub, açık). Teslim PDF'leri: `BSM461_Proje_1-A_B231210372.pdf` ve `BSM461_Proje_1-A_B231210372_sunum.pdf`. Depodaki öteki dosya adlarında şube kullanılmaz.
-- Üyeler üç kişidir. Kullanıcının verdiği gerçek ad ve numaralar kapak ve katkı beyanında kullanılır; geçmiş kanıtların Üye A/B/C etiketleri değiştirilmez. Fiilî katkılar ve nihai rapor/YZ beyanı onayları bekler; mimari şema onayı kullanıcı tarafından doğrulanmıştır.
+- Üyeler üç kişidir. Kullanıcının verdiği gerçek ad ve numaralar kapak ve katkı beyanında kullanılır; geçmiş kanıtların Üye A/B/C etiketleri değiştirilmez. Kullanıcı üç üyenin mimariyi, raporu, katkı ve YZ kullanım beyanlarını onayladığını bildirdi.
 - Son teslim: **11 Aralık 2026 Cuma 23.59**. Rapor ve sunum PDF SABIS'e, kod ve kanıtlar açık GitHub deposuna, `teslim` etiketiyle.
 - Yönerge: `yonerge/Proje-Odevi.pdf` (27 sayfa; depoya girmez, `.gitignore`'da).
 - Kit: https://github.com/sumeyyekaynak/bsm461-proje-kit (içeriği depo kökünde).

@@ -28,7 +28,7 @@ Teslim etiketi commit kimliği: **BEKLİYOR — teslim etiketi oluşturulduğund
 | Ham veri saklama hedefi | 365 gün |
 | Servis sorgusu hedefi | p99 en çok 50 ms |
 
-**İnceleme taslağı:** Mimari şemanın üç üye tarafından onaylandığı kullanıcı tarafından bildirildi. Bağımsız küçük veri testi yapıldı; nihai rapor, YZ ve bireysel katkı beyanı onayları ile teslim commit kimliği bekliyor. Bu alanlar tamamlanmadan belge nihai teslim olarak kabul edilmemelidir. [K1, K19]
+**Rapor durumu:** Mimari şema, rapor, katkı ve yapay zekâ kullanım beyanları için üç üyenin onayı kullanıcı tarafından bildirildi. Bağımsız küçük veri testi yapıldı. Teslim commit kimliği ayrıca tamamlanmalıdır. [K1, K19]
 
 ## İçindekiler
 
@@ -239,21 +239,21 @@ En az üç kırılma noktası tetikleyici, gözlem, tespit ve öneriyle değerle
 
 Projenin geliştirilmesi ve raporlanması sırasında Claude Code, OpenAI Codex ve ChatGPT'den yararlanılmıştır. Claude Code ilk kurulum, veri inceleme ve toplu işleme çalışmalarında; Codex akış hattı, servis ve arama bileşenleri, testler ve dokümantasyonda kullanılmıştır. ChatGPT'den ise teknik kavramların açıklanması, kararların değerlendirilmesi ve raporun gözden geçirilmesi için destek alınmıştır. [K2, K3, K4, K6, K14]
 
-Deney sonuçları ilgili kanıt dosyalarına dayanmaktadır. Mimari kararların, kodun ve rapor içeriğinin incelenmesi ve doğrulanması grup üyelerinin sorumluluğundadır. Bu beyanın kapsamı ve nihai rapor için grup onayı beklenmektedir.
+Deney sonuçları ilgili kanıt dosyalarına dayanmaktadır. Mimari kararların, kodun ve rapor içeriğinin incelenmesi ve doğrulanması grup üyelerinin sorumluluğundadır. Yapay zekâ kullanım beyanının üç üye tarafından onaylandığı kullanıcı tarafından bildirilmiştir.
 
 ## Sonuç ve senaryo hedefleri
 
 Batch hattı trafik ve hata üreten yolları, streaming hattı 5xx eşiği ve yavaş yolları mevcut deney verisi üzerinde yanıtladı. Delta sürümleme ve pencere özetleri yeniden üretim ve sorgulama sağlar; sıcak bölüm, tek düğüm ve gerçek tepe yükün sınanmamış olması temel sınırlardır. Gelecekte çok düğümlü kurulum, sıcak anahtar yönetimi, güvenlik ve tepe yükte kapsamlı ölçüm değerlendirilmelidir.
 
-| Hedef | Sonuç ve kapsam | Durum |
+| Senaryo hedefi | Elde edilen sonuç | Değerlendirme |
 |---|---|---|
-| 100.000 olay/s tepe | 71 bölüm doğrusal hesap; uçtan uca ölçüm yok | Doğrulanmadı |
-| 600 saniye uyarı | 36,851 s; hafif yükte tek ilk pencere | Örnek altında; tepe doğrulanmadı |
-| En fazla %1 kayıp | 2 dk ile %2,375 / %14,570; 10 dk örneklerinde eksik görülmedi | Yalnız deney koşullarında |
-| p99 en çok 50 ms | 20,66 / 8,88 / 15,33 ms; küçük indeks, seri istemci | Ölçülen koşullarda karşılandı |
-| 365 gün ham veri | Senaryo hedefi; otomatik saklama ve silme yerelde yok | Üretim hedefi, uygulanmadı |
+| 100.000 olay/s tepe | 71 Kafka bölümü için kapasite hesabı | Kapasite planlaması yapıldı; tepe yük testi yapılmadı. |
+| 600 saniye uyarı | 36,851 saniye ilk pencere sonucu | İlk sonuç gecikmesi hedefin altında; uçtan uca uyarı doğrulanmadı. |
+| En fazla %1 kayıp | 10 dakika watermark ile net kayıt farkı sıfır | Deney koşullarında olumlu sonuç alındı. |
+| p99 en çok 50 ms | 20,66 / 8,88 / 15,33 ms | Yerel deneylerde hedef karşılandı. |
+| 365 gün ham veri | Yıllık 141,16 TB JSON ve 10,63 TB Parquet tahmini | Depolama kapasitesi planlandı; otomatik saklama politikası uygulanmadı. |
 
-**Tablo 7.** Hedefler, ölçümlerin kapsamı ve mevcut uygulama durumu. [K1, K3, K4]
+**Tablo 7.** Hedefler, ölçümlerin kapsamı ve mevcut uygulama durumu. 36,851 saniye hafif yükte tek pencere ölçümüdür; p99 değerleri küçük indeks ve seri istemciyle ölçülmüştür. %5 geç veride net sayı eşitliği, %30 geç veride kayıt kümesi karşılaştırması kullanıldı; sonuçlar genel kayıpsızlık garantisi değildir. [K1, K3, K4]
 
 ### Bağımsız kurulum ve küçük veri testi
 
@@ -297,13 +297,13 @@ Zekiye Nur Kırat, Windows 11 üzerinde `8565e76` sürümünü ayrı ortamda sı
 
 ## 13. Katkı beyanı ve grup onayı
 
-Bu bölüm grup tarafından doğrulanıp doldurulacaktır. Aşağıdaki dağılım kullanıcının bildirdiği teknik ve sunum sorumluluğudur; hangi işi kişinin fiilen yaptığı veya nihai onayı olarak kabul edilmez.
+Üç üyenin raporu ve katkı beyanını onayladığı kullanıcı tarafından bildirilmiştir. Aşağıdaki dağılım teknik ve sunum sorumluluklarını gösterir.
 
 | Üye | Teknik ve sunum sorumluluğu | Gerçek katkı ve onay |
 |---|---|---|
-| Osman Oğuzhan Kırık — B231210372 | Toplu işleme ve depolama: Z1–Z5, Z7; join, Delta ve atomiklik değerlendirmeleri | **FİİLİ KATKI VE NİHAİ ONAY BEKLİYOR** |
-| Belkıs Nilay Yılmaz — B231210376 | Akış ve veri mühendisliği: Kafka/Z3, Z8, geç veri, checkpoint, maskeleme ve KVKK | **FİİLİ KATKI VE NİHAİ ONAY BEKLİYOR** |
-| Zekiye Nur Kırat — B231210388 | Servis, arama ve dayanıklılık: Z6, Z9, ES, Kibana ve bağımsız test | **FİİLİ KATKI VE NİHAİ ONAY BEKLİYOR** |
-| Ortak | Z0, Z10 bulgular, Z11 derlemesi, Z12, rapor ve sunum | **NİHAİ RAPOR/BEYAN ONAYLARI BEKLİYOR** |
+| Osman Oğuzhan Kırık — B231210372 | Toplu işleme ve depolama: Z1–Z5, Z7; join, Delta ve atomiklik değerlendirmeleri | **Rapor ve katkı beyanı onaylandı** |
+| Belkıs Nilay Yılmaz — B231210376 | Akış ve veri mühendisliği: Kafka/Z3, Z8, geç veri, checkpoint, maskeleme ve KVKK | **Rapor ve katkı beyanı onaylandı** |
+| Zekiye Nur Kırat — B231210388 | Servis, arama ve dayanıklılık: Z6, Z9, ES, Kibana ve bağımsız test | **Rapor ve katkı beyanı onaylandı** |
+| Ortak | Z0, Z10 bulgular, Z11 derlemesi, Z12, rapor ve sunum | **YZ kullanım beyanı onaylandı** |
 
-Mimari şemanın onayı kullanıcı tarafından doğrulandı. Nihai rapor, yapay zekâ beyanı ve bireysel katkı beyanları henüz üyelere onay için sunulmamıştır. Zekiye Nur Kırat'ın bağımsız küçük veri testi ve düzeltme sonrası yalnız batch tekrarı K19'da belgelenmiştir.
+Mimari şema, rapor, katkı beyanı ve yapay zekâ kullanım beyanının üç üye tarafından onaylandığı kullanıcı tarafından bildirildi. Zekiye Nur Kırat'ın bağımsız küçük veri testi ve düzeltme sonrası yalnız batch tekrarı K19'da belgelenmiştir.

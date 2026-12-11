@@ -1,6 +1,6 @@
 # BSM461_Proje_1-A_B231210372 — Web sunucu log analizi (Şablon 1)
 
-**Rapor taslağı:** `rapor-taslak.md` düzenlenebilir kaynaktır. Üye bilgileri ve kullanıcı tarafından doğrulanan mimari onayı işlendi; fiilî katkılar, nihai rapor/YZ beyanı onayları ve teslim commit kimliği bekliyor. PDF için `pip install -r rapor-gereksinimler.txt` ve `python analiz/rapor_pdf_olustur.py <yeni-dosya.pdf>` kullanılabilir; eski üretici ile son tasarım ve sayfa numaraları ayrıca doğrulanmalıdır. Bağımsız küçük veri testi ve kapsamı `kanit/bagimsiz-test/bagimsiz-test-sonucu.md` içindedir; ilk batch hatası düzeltildi, düzeltmeden sonra yalnız batch tekrarlandı.
+**Rapor ve sunum:** `rapor-taslak.md` düzenlenebilir kaynaktır. Kullanıcı üç üyenin mimariyi, raporu, katkı ve YZ kullanım beyanlarını onayladığını bildirdi; teslim commit kimliği ve etiketi bekliyor. `pip install -r rapor-gereksinimler.txt` sonrası `python analiz/rapor_pdf_olustur.py <yeni-dosya.pdf>` kullanılabilir; bu eski üretici kullanıcı kapağını eklemez ve son tasarım/sayfa numaraları ayrıca doğrulanmalıdır. Sunum notları, demo ve soru-cevap dosyaları depo kökündedir. Bağımsız küçük veri testi `kanit/bagimsiz-test/bagimsiz-test-sonucu.md` içindedir; ilk batch hatası düzeltildi, düzeltmeden sonra yalnız batch tekrarlandı.
 
 BSM 461 Büyük Veriye Giriş dönem projesi · grup kodu **B231210372** · şube 1-A · şablon 1 (web sunucu logu).
 Sistem: bir e-ticaret sitesinin istek logları → Kafka → Spark (toplu ve akış) → S3 + Delta Lake → Elasticsearch.
