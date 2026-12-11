@@ -1,5 +1,7 @@
 # DEVAM — devralan üye ve yapay zekâ aracı için devam raporu
 
+> **Kanıt kontrolü:** Windows explain planları teslim için ayrı adlarıyla seçildi; pano son ekran ve NDJSON dışa aktarımı önceki ara dosyalardan ayrıldı. Kritik sayılar ve kaynaklar karşılaştırıldı; ayrıntı `rapor-parcalari/adim-12.md` ve `teslim-oncesi-denetim.md`. Temiz ortam denemesi ve üç üyenin onayı hâlâ bekliyor.
+
 > **Z9 tamamlayıcı pano:** Kullanıcı kararıyla Kibana 8.15.3 `pano` profili kullanıldı; ES pencere özetlerinden çalışan dört görselli pano, dışa aktarım ve ekran kanıtı `rapor-parcalari/adim-11.md` içinde. Zaman/KQL filtreleri Vega sorgularına uygulanmaz; güncellik 600 saniye sınırıyla işaretlenir, kesinleşme bilinmez.
 
 > **Z8 ek doğrulaması:** `%30` geç veri deneyinin mevcut Kafka/S3 kayıtları içerik düzeyinde eşleşti (14.990 tekil, eksik/fazla 0); S3'ten yeni checkpoint ile okunan 16 oran ve 203 yol penceresi toplu referansla eşleşti. Bu, özgün geliş sırasının sürekli akışta yeniden oynatılması değildir. Ayrıntı `rapor-parcalari/adim-10.md` ve `kanit/adim10-*`.
