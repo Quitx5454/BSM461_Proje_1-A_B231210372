@@ -28,7 +28,7 @@ Teslim etiketi commit kimliği: **BEKLİYOR — teslim etiketi oluşturulduğund
 | Ham veri saklama hedefi | 365 gün |
 | Servis sorgusu hedefi | p99 en çok 50 ms |
 
-**İnceleme taslağı:** Mimari şemanın üç üye tarafından onaylandığı kullanıcı tarafından bildirildi. Nihai rapor, YZ ve bireysel katkı beyanı onayları, bağımsız temiz ortam testi ve teslim commit kimliği bekliyor. Bu alanlar tamamlanmadan belge nihai teslim olarak kabul edilmemelidir. [K1]
+**İnceleme taslağı:** Mimari şemanın üç üye tarafından onaylandığı kullanıcı tarafından bildirildi. Bağımsız küçük veri testi yapıldı; nihai rapor, YZ ve bireysel katkı beyanı onayları ile teslim commit kimliği bekliyor. Bu alanlar tamamlanmadan belge nihai teslim olarak kabul edilmemelidir. [K1, K19]
 
 ## İçindekiler
 
@@ -170,7 +170,7 @@ Mapping `dynamic: strict` ile beklenmeyen alanı reddeder; pencere ve yayın zam
 
 `{"size":0,"query":{"term":{"window.end":"2026-12-10T19:40:00.000Z"}},"aggs":{"yollar":{"terms":{"field":"yol_norm","size":20,"order":{"ortalama_sure":"desc"}},"aggs":{"ortalama_sure":{"avg":{"field":"ortalama_ms"}}}}}}`
 
-Yönergenin Şablon 1 pano ifadesini tamamlamak için mevcut ES özetlerini kullanan Kibana 8.15.3 panosu eklendi. Hata oranı, %15 eşik, durum kodu bilinen trafik ve son pencerenin yavaş yolları gösterilir. Grafikteki örtüşen pencereler toplanarak tekil trafik bulunmaz; üstteki zaman/KQL filtresi Vega sorgularına uygulanmaz. Pencere bitişi veya yayın zamanı 600 saniyeden eskiyse bayat; kesinleşme bilgisi bulunmadığından sonuç geçici gösterilir. ES kapalıyken önbellek yoktur. Dışa aktarımın başka temiz Kibana'ya alınması denenmemiştir. [K6]
+Yönergenin Şablon 1 pano ifadesini tamamlamak için mevcut ES özetlerini kullanan Kibana 8.15.3 panosu eklendi. Hata oranı, %15 eşik, durum kodu bilinen trafik ve son pencerenin yavaş yolları gösterilir. Grafikteki örtüşen pencereler toplanarak tekil trafik bulunmaz; üstteki zaman/KQL filtresi Vega sorgularına uygulanmaz. Pencere bitişi veya yayın zamanı 600 saniyeden eskiyse bayat; kesinleşme bilgisi bulunmadığından sonuç geçici gösterilir. ES kapalıyken önbellek yoktur. Bağımsız ortamda beş pano nesnesi API ile içe aktarıldı; arayüzden içe aktarma denenmedi. [K6, K19]
 
 ![Kibana panosu](kanit/adim11-kibana-pano-teslim.png)
 
@@ -257,6 +257,10 @@ Batch hattı trafik ve hata üreten yolları, streaming hattı 5xx eşiği ve ya
 
 **Tablo 7.** Hedefler, ölçümlerin kapsamı ve mevcut uygulama durumu. [K1, K3, K4]
 
+### Bağımsız kurulum ve küçük veri testi
+
+Zekiye Nur Kırat, Windows 11 üzerinde `8565e76` sürümünü ayrı ortamda sınadı: servisler, Kafka akışı, Elasticsearch sorguları ve Kibana panosu küçük veriyle çalıştı. Tek günlük 10.000 ham olayla ilk batch denemesinde standart sapma NULL olduğundan `round()` hata verdi. `3a706aa` düzeltmesi NULL değeri boş bırakır; sonrasında aynı veriyle yalnız batch tekrarlandı ve çıkış kodu 0, temiz 9.972, karantina 8, ayıklanan tekrar 20 olarak kaydedildi. Akış, ES ve Kibana düzeltmeden sonra tekrar edilmedi. Kibana nesneleri arayüz yerine API ile aktarıldı. Bu işlev testi kapasite veya performans hedefini kanıtlamaz; ilk hata ve ham çıktılar korunmuştur. [K19]
+
 ## Kaynakça
 
 - [K1] `kanit/senaryo.txt` — B231210372 senaryo kartı.
@@ -277,6 +281,7 @@ Batch hattı trafik ve hata üreten yolları, streaming hattı 5xx eşiği ve ya
 - [K16] Başlangıç kiti: https://github.com/sumeyyekaynak/bsm461-proje-kit
 - [K17] KVKK Kurumu, kişisel verilerin silinmesi/yok edilmesi/anonim hâle getirilmesi yönetmeliği: https://www.kvkk.gov.tr/Icerik/5441/KISISEL-VERILERIN-SILINMESI-YOK-EDILMESI-VEYA-ANONIM-HALE-GETIRILMESI-HAKKINDA-YONETMELIK
 - [K18] Elastic, Vega görselleştirmeleri: https://www.elastic.co/docs/explore-analyze/visualize/custom-visualizations-with-vega
+- [K19] `kanit/bagimsiz-test/bagimsiz-test-sonucu.md`; `kanit/bagimsiz-test/duzeltme-sonrasi/sonuc.md` ve ilgili ham çıktılar — bağımsız küçük veri testi.
 
 ## Ek A. Veri sözlüğü ve tekrar üretimi
 
@@ -290,7 +295,7 @@ Batch hattı trafik ve hata üreten yolları, streaming hattı 5xx eşiği ve ya
 | `bayt` / `sure_ms` | sayı | Yanıt boyutu / süre; örnek 6026 B / 40,2 ms; eksikse null |
 | `ajan` | metin | İstemci bilgisi; örnek `curl/8.4`; eksikse null |
 
-**Tablo 8.** Log alanları. Kurulum ve çalıştırma komutları `README.md` dosyasındadır. Komutların bazıları mevcut verileri veya kanıtları değiştirebilir; ayrı boş ortam önkoşulu geçerlidir. Başka bir üyenin README ile sıfırdan kurulum denemesi henüz yapılmadı.
+**Tablo 8.** Log alanları. Kurulum ve çalıştırma komutları `README.md` dosyasındadır. Komutların bazıları mevcut verileri veya kanıtları değiştirebilir; ayrı boş ortam önkoşulu geçerlidir. Bağımsız küçük veri testi ve ilk batch hatası K19'da belgelenmiştir.
 
 ## 13. Katkı beyanı ve grup onayı
 
@@ -303,4 +308,4 @@ Bu bölüm grup tarafından doğrulanıp doldurulacaktır. Aşağıdaki dağıl�
 | Zekiye Nur Kırat — B231210388 | Servis, arama ve dayanıklılık: Z6, Z9, ES, Kibana ve bağımsız test | **FİİLİ KATKI VE NİHAİ ONAY BEKLİYOR** |
 | Ortak | Z0, Z10 bulgular, Z11 derlemesi, Z12, rapor ve sunum | **NİHAİ RAPOR/BEYAN ONAYLARI BEKLİYOR** |
 
-Mimari şemanın onayı kullanıcı tarafından doğrulandı. Nihai rapor, yapay zekâ beyanı ve bireysel katkı beyanları henüz üyelere onay için sunulmamıştır; bağımsız test Zekiye Nur Kırat tarafından yapılacak, sonucu beklenmektedir.
+Mimari şemanın onayı kullanıcı tarafından doğrulandı. Nihai rapor, yapay zekâ beyanı ve bireysel katkı beyanları henüz üyelere onay için sunulmamıştır. Zekiye Nur Kırat'ın bağımsız küçük veri testi ve düzeltme sonrası yalnız batch tekrarı K19'da belgelenmiştir.
