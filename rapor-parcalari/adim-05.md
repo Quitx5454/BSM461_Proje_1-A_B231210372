@@ -1,5 +1,7 @@
 # Adım 5 — Z6 servis deposu ve Z9 arama
 
+> **Sonraki tamamlayıcı çalışma:** Yönergenin Şablon 1 için pano ifadesi nedeniyle mevcut arama/toplama sorgularına ek olarak Kibana panosu Adım 11'de oluşturuldu. Bu dosyanın aşağıdaki “pano kurulmadı” ifadesi Adım 5 tarihindeki durumu anlatır; güncel durum ve kanıt için `adim-11.md`.
+
 ## Yapılanlar
 
 Z8'in `z8-es01-*` pencere sonuçları iki ayrı `z6z9-es01-*` Elasticsearch indeksine, mevcut belge kimlikleri korunarak kopyalandı. `dynamic: strict` eşlemeler kuruldu; ham IP alanı yer almaz. Spark akışı `--es-on-ek z6z9-es01` ile bu indekslere yazıldı ve eşlemenin beklenmeyen alanı HTTP 400 ile reddettiği doğrulandı. Pencere belgeleri değiştirilerek güncellenebilir; ölçülen örnekteki son pencere henüz kesinleşmemiş olabilir.

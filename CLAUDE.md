@@ -10,7 +10,7 @@
 
 ## Kararlar
 - Şablon 1 (log). Hocanın kiti kullanılacak.
-- Elasticsearch hem servis deposu hem arama olacak. Kibana ve MongoDB yok. Grafikler Python ile.
+- Elasticsearch hem servis deposu hem arama olacak. Z9 için tamamlayıcı Kibana panosu kullanıcı onayıyla eklendi; MongoDB yok. Toplu grafikler Python ile.
 - Akış soruları: (1) Son 5 dakikada 5xx oranı eşiği aştı mı? (2) Hangi yol en yavaş?
 - Toplu sorular: (1) Günün saatine göre trafik nasıl değişiyor? (2) En çok hata üreten yollar hangileri?
 - İstekleri karşılayan en sade çözüm. Yönergede olmayan bileşen eklenmez.

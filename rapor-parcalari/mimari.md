@@ -12,7 +12,7 @@ flowchart LR
   C -->|"checkpoint"| S["SeaweedFS 4.48 S3<br/>temiz akış Parquet"]
   S --> A["Spark 3.5.3 akış analizi<br/>5 dk pencere · 1 dk kayma<br/>10 dk watermark"]
   A -->|"belirli kimlikle güncelle"| E["Elasticsearch 8.15.3<br/>oran ve yol özetleri"]
-  E --> P["Python 3.12.16 sorguları<br/>uyarı ve yavaş yollar"]
+  E --> P["Python 3.12.16 sorguları<br/>Kibana 8.15.3 tamamlayıcı pano"]
   U -->|"ayrı toplu üretim"| H["SeaweedFS 4.48 S3<br/>ham JSONL"]
   H --> B["Spark 3.5.3 toplu işleme<br/>temizleme ve karantina"]
   B --> D["Delta Lake 3.2.1 tabloları<br/>log_olay, log_karantina<br/>T1/T2 özetleri"]
@@ -53,6 +53,7 @@ Yerelde Kafka PLAINTEXT, Elasticsearch güvenliği kapalı ve ham S3 erişim/şi
 | Delta tabloları | `s3a://tablolar/log_olay`, `s3a://tablolar/log_karantina`, `s3a://tablolar/log_t1_saat`, `s3a://tablolar/log_t2_hata_yol`; toplu veri Delta v2'ye ulaşmıştır. |
 | Elasticsearch 8.15.3 | `z6z9-es01-oran` ve `z6z9-es01-yollar` özetleri; `dynamic: strict`, tarih `date`, yol `keyword`, sayı `long`, oran/süre `double`, eşik `boolean`. `yol_norm` metin alt alanında `standard` analizör; kesin eşleşme ve toplama ana `keyword` alanında. |
 | Python | Üretici/araçlar Python 3.12.16; güncel Z10 grafikleri Windows Python 3.12 ve Matplotlib 3.10.0 ile. |
+| Kibana 8.15.3 | ES pencere özetlerinden 5xx oranı, %15 eşik, en yavaş yollar, durum kodu bilinen trafik ve tazelik. İsteğe bağlı `pano` profili; [adım 11](adim-11.md). |
 
 ## Yerel kurulum ve üretim hedefi
 

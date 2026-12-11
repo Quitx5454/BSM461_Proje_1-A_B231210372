@@ -1,5 +1,7 @@
 # DEVAM — devralan üye ve yapay zekâ aracı için devam raporu
 
+> **Z9 tamamlayıcı pano:** Kullanıcı kararıyla Kibana 8.15.3 `pano` profili kullanıldı; ES pencere özetlerinden çalışan dört görselli pano, dışa aktarım ve ekran kanıtı `rapor-parcalari/adim-11.md` içinde. Zaman/KQL filtreleri Vega sorgularına uygulanmaz; güncellik 600 saniye sınırıyla işaretlenir, kesinleşme bilinmez.
+
 > **Z8 ek doğrulaması:** `%30` geç veri deneyinin mevcut Kafka/S3 kayıtları içerik düzeyinde eşleşti (14.990 tekil, eksik/fazla 0); S3'ten yeni checkpoint ile okunan 16 oran ve 203 yol penceresi toplu referansla eşleşti. Bu, özgün geliş sırasının sürekli akışta yeniden oynatılması değildir. Ayrıntı `rapor-parcalari/adim-10.md` ve `kanit/adim10-*`.
 
 > **Kurulum düzeltmesi:** README'de temiz ortam uyarıları ve `es01` kaynak indekslerini oluşturan sıralı akış eklendi; servis ön kontrolü iki kaynak ve iki hedefi yazma öncesi denetler. Docker'da beş ön kontrol testi geçti ve mevcut hedefte güvenli duruş gözlendi. Başka bir üye tarafından temiz ortamda uçtan uca kurulum henüz yapılmadı. Ayrıntı `rapor-parcalari/adim-09.md`.

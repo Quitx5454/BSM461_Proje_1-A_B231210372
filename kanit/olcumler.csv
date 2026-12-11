@@ -2882,3 +2882,11 @@ tarih,adim,ne_olculdu,kosul,tekrar_no,deger,birim,makine
 2026-12-11 12:37,adim-10,Z8 gec30 analiz girdi,"iki sorgu, available-now, 10 dk watermark",2,14990,kayit,Windows-Yerel
 2026-12-11 12:37,adim-10,Z8 gec30 analiz watermark_atilan,"iki sorgu, available-now, 10 dk watermark",2,0,kayit,Windows-Yerel
 2026-12-11 12:37,adim-10,Z8 gec30 analiz partiler,"iki sorgu, available-now, 10 dk watermark",2,2,parti,Windows-Yerel
+2026-12-11 13:02,adim-11,Z9 Kibana oran_belge,canli ES; son pencere; tek sorgu,1,15,belge,Windows-Yerel
+2026-12-11 13:02,adim-11,Z9 Kibana yol_belge,canli ES; son pencere; tek sorgu,1,155,belge,Windows-Yerel
+2026-12-11 13:02,adim-11,Z9 Kibana son_pencere_durumlu,canli ES; son pencere; tek sorgu,1,949,istek,Windows-Yerel
+2026-12-11 13:02,adim-11,Z9 Kibana son_pencere_hata,canli ES; son pencere; tek sorgu,1,36,istek,Windows-Yerel
+2026-12-11 13:02,adim-11,Z9 Kibana son_pencere_oran,canli ES; son pencere; tek sorgu,1,0.037934668071654375,oran,Windows-Yerel
+2026-12-11 13:02,adim-11,Z9 Kibana son_pencere_yol_sayisi,canli ES; son pencere; tek sorgu,1,13,yol,Windows-Yerel
+2026-12-11 13:02,adim-11,Z9 Kibana en_yavas_ortalama,canli ES; son pencere; tek sorgu,1,185.45084745762713,ms,Windows-Yerel
+2026-12-11 13:02,adim-11,Z9 Kibana bayat,canli ES; son pencere; tek sorgu,1,1,1=evet,Windows-Yerel

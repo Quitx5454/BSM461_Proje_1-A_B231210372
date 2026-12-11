@@ -174,3 +174,17 @@ Yanıt `sorgu_zamani_utc`, pencere `start/end`, `yayin_zamani_utc` ve her belge 
 ## 9. Z11 kırılma değerlendirmesi
 
 `rapor-parcalari/adim-06.md` en az üç kırılma noktasını ve gerçek ES kesinti deneyini açıklar. Önceki Mac kanıtları korunmuştur. Deneyin ilk çalışması ve tekrar günlüğü, kayıt karşılaştırması ve sınırları `kanit/kirilma-deneyi-elasticsearch.txt` içinde özetlenir. Deney, servis kesintisi içerdiğinden yalnızca kullanıcı onayıyla yapılır; mevcut deney adı ve kanıtı varken betik bunları ezmemek için durur. Gerçek tepe yük kapasitesi ve uçtan uca tam bir kez garantisi doğrulanmamıştır.
+
+## 10. Z9 tamamlayıcı Kibana panosu
+
+Şablon 1 için yönergede arama/pano ifadeleri farklı yerlerde geçtiğinden, mevcut ES arama ve toplama sorgularına ek olarak Kibana 8.15.3 panosu eklendi. Compose dosyasındaki mevcut `pano` profili kullanılır:
+
+```powershell
+docker compose --profile pano up -d
+```
+
+Kibana açıldıktan sonra <http://localhost:5601/app/dashboards#/view/b231210372-pano-v1> adresine gidin. İlk açılış birkaç dakika sürebilir. Pano `z6z9-es01-oran` ve `z6z9-es01-yollar` indekslerinin **mevcut son özetlerini** okur; bu indeksler ve belgeler §7–8 ile oluşturulmuş olmalıdır. Pano tanımı taşınabilir olarak `kanit/adim11-kibana-dashboard-teslim.ndjson` dosyasındadır. Yeni Kibana ortamında **Stack Management → Saved Objects → Import** ile içe aktarın; aynı kimlikler varsa üzerine yazma seçeneğini kullanmayın. Veri ve ES indeksleri dışa aktarımın içinde değildir.
+
+Panelde 5xx oranı ve %15 eşik, durum kodu bilinen pencere istek sayısı, son pencerenin ortalama süreye göre yavaş yolları ve veri zamanı gösterilir. Trafik grafiği tüm istekler değil `durum` değeri bulunan isteklerdir; pencereler örtüşür ve sayıları toplanarak tekil trafik gibi yorumlanmaz. İlk iki grafik ve yol grafiği en fazla son 1.000 belgeyi kullanır. Üstteki Kibana zaman/KQL filtresi bu Vega sorgularına **uygulanmaz**; pano başlığı da bunu belirtir. Zamanlar grafikte UTC'dir. Yenileme için Kibana **Refresh** kullanın; otomatik yenileme ayarlanmadı.
+
+Son pencere bitişi veya yayın zamanı 600 saniyeden eskiyse durum `BAYAT`; pencere başlangıcı veya yayın zamanı gelecekteyse `GELECEK ZAMAN` gösterir. Bu değerlendirme pano yenilendiğinde yapılır. Watermark kesinleşmesi indekslerde bulunmadığından sonuçlar `GEÇİCİ: kesinleşme bilinmiyor` olarak sunulur. Elasticsearch kapalıyken son sonuç için önbellek yoktur. Ekran kanıtı `kanit/adim11-kibana-pano-teslim.png`, deney koşulları [adim-11.md](rapor-parcalari/adim-11.md) içindedir.
