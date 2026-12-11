@@ -30,17 +30,57 @@ Teslim etiketi commit kimliği: **BEKLİYOR — teslim etiketi oluşturulduğund
 
 **İnceleme taslağı:** Mimari şemanın üç üye tarafından onaylandığı kullanıcı tarafından bildirildi. Nihai rapor, YZ ve bireysel katkı beyanı onayları, bağımsız temiz ortam testi ve teslim commit kimliği bekliyor. Bu alanlar tamamlanmadan belge nihai teslim olarak kabul edilmemelidir. [K1]
 
-## 2. Özet
+## İçindekiler
+
+1. Kapak ve senaryo kartı — 1
+
+2. Özet ve giriş — 3
+
+3. Mimari ve garanti tablosu — 4
+
+4. Ölçek ve eşik kararı — 5
+
+5. Depolama — 6
+
+6. Bölümleme, çoğaltma ve tutarlılık — 7
+
+7. Toplu hat — 8
+
+8. Akış hattı — 9
+
+9. Servis deposu, arama ve pano — 10
+
+10. Veri kalitesi ve bulgular — 12
+
+11. Bu sistem nerede kırılır? — 14
+
+12. Yapay zekâ kullanım beyanı — 16
+
+Sonuç ve senaryo hedefleri — 17
+
+Kaynakça — 18
+
+Ek A. Veri sözlüğü — 19
+
+13. Katkı beyanı ve grup onayı — 20
+
+## 2. Özet ve giriş
 
 Proje, sentetik web loglarını Kafka üzerinden alan, Spark Structured Streaming ile temizleyen ve pencereleyen; S3 uyumlu SeaweedFS, Delta Lake ve Elasticsearch kullanan bir büyük veri hattıdır. Toplu analizler günün saatine göre trafik değişimini ve en çok 5xx üreten yolları; akış analizleri son beş dakikada 5xx oranının %15'i aşıp aşmadığını ve en yavaş yolları yanıtlar. Kibana, Elasticsearch pencere özetlerini tamamlayıcı bir panoda gösterir.
 
 Üç bulgu öne çıkar: güncel Delta v2'de 3.206.125 temiz kayıt vardır; 71 bölümlü örnekte en dolu Kafka bölümü ortalamanın 8,21 katına ulaşmıştır; küçük tek istemcili ES deneyinde üç sorgunun p99 gecikmesi 20,66 / 8,88 / 15,33 ms olup senaryonun 50 ms hedefinin altında kalmıştır. Bunlar aynı koşullarda tüm üretim yükünü kanıtlamaz. Mac-M2-16GB ve Windows-Yerel ölçümleri ayrı kaydedilmiştir; makinelerin süreleri karşılaştırılmaz. [K2, K3, K4]
+
+### Giriş
+
+E-ticaret sunucularının yoğun logları, hataların erken tespiti ve hizmet hızının değerlendirilmesi için hem geçmişe dönük hem de sürekli analiz gerektirir. Bu projede batch hattı saatlik trafiği ve en çok hata üreten yolları; akış hattı son beş dakikadaki 5xx oranını ve en yavaş yolları inceler. Amaç, senaryo hedeflerini yerel ortamda değerlendirirken ölçülen sonuçları üretim ölçeğindeki doğrulanmamış hedeflerden ayırmaktır.
 
 ## 3. Mimari ve garanti tablosu — Z0
 
 [[MIMARI]]
 
 **Şekil 1.** Gerçek yerel veri yolları. Kafka'dan ham S3'e çalışan bir köprü veya Delta'dan Elasticsearch'e otomatik aktarım kurulmuş gibi gösterilmemiştir.
+
+**Şema açıklaması:** Üst sıra akış hattıdır: JSON → Kafka (71 bölüm, RF=1, anahtar IP+yol) → Spark Structured Streaming (temizleme, tekrar ayıklama ve HMAC) → S3 temiz Parquet → pencereli analiz → Elasticsearch → Kibana. Akış aşamaları checkpoint kullanır. Alt sıra toplu hattır: üretici → S3 ham JSON → Spark Batch (karantina, temizleme ve birleştirme) → Delta tabloları → Python grafikleri. Karantina ayrı Delta tablosudur. Bileşen sürümleri ve yerel sınırlar aşağıdadır.
 
 Yerel bileşenler Kafka 4.0.0, Spark 3.5.3, Delta Lake 3.2.1, SeaweedFS 4.48, Elasticsearch ve Kibana 8.15.3'tür. Akışta `ip+yol_norm` anahtarlı Kafka olayı temizlenir, tekrar ayıklanır ve IP maskelendikten sonra S3 Parquet'e yazılır; ikinci Spark işi bu veriden pencere özetleri üretir. Toplu üretici ham JSONL'yi ayrı yoldan S3'e yazar; Spark boyut tablosuyla birleştirip Delta tabloları oluşturur. Kibana ES'teki pencere özetlerini okur. [K5, K6]
 
@@ -52,7 +92,7 @@ Yerel bileşenler Kafka 4.0.0, Spark 3.5.3, Delta Lake 3.2.1, SeaweedFS 4.48, El
 | ES → sorgu/pano | Son bilinen indeks verisi; sonuçlar geçici işaretlenir | ES kapalıyken bu istemcide önbellekten sunum yoktur. |
 | Ham S3 → Spark → Delta | SeaweedFS `replication=000`; Spark genel sıra vermez | Delta belirli kesmelerde eski tutarlı sürümü korudu; S3 servis durdurması ayrıca denenmedi. |
 
-**Tablo 1.** Yerel garantiler. Üretim için RF=3, ISR≥2, çok düğüm ve güvenlik önerilir; yerelde uygulanmamıştır. Alımda tutarlılık, sunumda erişilebilirlik hedeflenir; yerel tek düğüm sunumda kesintisiz erişim sağlamaz. Mimari şema onayı üç üye için kullanıcı tarafından doğrulanmıştır. [K5]
+**Tablo 1.** Yerel garantiler. Üretimde RF=3, ISR≥2, çok düğüm ve güvenlik önerilir; yerelde uygulanmamıştır. Alımda tutarlılık, sunumda erişilebilirlik hedeflenir; yerel tek düğüm kesintisiz sunum sağlamaz. Üç üyenin mimari onayı kullanıcı tarafından bildirildi. [K5]
 
 ## 4. Ölçek ve eşik kararı — Z1
 
@@ -93,11 +133,19 @@ Spark ham şemalı JSON'u okur; olay zamanı, IP veya yöntem eksik/geçersiz is
 
 Mac üzerinde 3.000.000 ham satırla broadcast join açık ve kapalı üçer tekrar karşılaştırıldı. T2 zinciri ortalaması sırasıyla 4,271 s ve 4,694 s; açık planda `BroadcastHashJoin`, kapalı planda `SortMergeJoin` gözlendi. Shuffle Exchange sayısı 3 ve 5 olarak raporlandı; sonuçlar aynıydı. Örnek planlarda hash bölümleme groupBy için, sıralama Exchange'i sıralı sonuç için gerekir. Spark UI ve planlar `kanit/` içindedir. Ölçüm bu tek makinenin deney koşuluyla sınırlıdır. [K10, K12]
 
+**Explain örnekleri:** Açık plan `BroadcastHashJoin LeftOuter BuildRight (10)`; kapalı plan `SortMergeJoin LeftOuter (13)` ve ek `Exchange` işlemleri içerir. Bunlar aynı sonuç için farklı fiziksel yürütme stratejileridir. [K12]
+
+![Spark UI](kanit/spark-ui-1.png)
+
+**Şekil 2.** Spark UI ekranı, Mac-M2-16GB toplu hat kanıtı. [K12]
+
 ## 8. Akış hattı — Z8
 
 Kafka `web-loglari` konusu yerelde 71 bölüm ve RF=1 ile kuruldu. Bölüm sayısı, tek bölüm temizleme/S3 yazma hızının üç tekrar ortalamasından türetildi: 100.000 / 1.412,81 ≈ 70,78; yukarı yuvarlayınca 71. Bu doğrusal ve eşit dağılım varsayan **başlangıç tahminidir**; 100.000 olay/s uçtan uca kapasite ölçülmemiştir. İki pencere sorgusu ayrı tüketim yaptığı için hızları toplanmaz. [K3]
 
 Akış beş dakikalık pencereyi her dakika günceller; 10 dakika watermark ve %15 5xx uyarı eşiği kullanır. Tekrar ayıklama tam kayıt üzerinden ve watermark kapsamındadır; olay kimliği bulunmadığından aynı içeriğe sahip ayrı gerçek olaylar ayırt edilemez. ES belge kimliği pencere ve yoldan türetilir. Checkpoint ve idempotent yazma belirli tekrar denemelerini destekler; her olayı ve her arıza anını kapsayan uçtan uca exactly-once veya genel at-least-once garanti kanıtlanmamıştır. [K3, K13]
+
+**Uyarı gecikmesi:** Windows-Yerel hafif yükte tek denemede 19:31–19:36 UTC penceresinin ilk sonucu, pencere bitişinden 36,851 saniye sonra kaydedildi. 972 durum kodu bilinen isteğin 37'si 5xx idi (%3,807); %15 eşik aşılmadı. Bu tek ölçüm 600 saniyenin altındadır; tepe yükte uçtan uca uyarı garantisi değildir. [K3]
 
 | Geç veri / watermark | Gözlem — Windows-Yerel |
 |---|---|
@@ -114,11 +162,19 @@ Elasticsearch, olayları değil pencere başına oran ve yol özetlerini saklar.
 
 Mapping `dynamic: strict` ile beklenmeyen alanı reddeder; pencere ve yayın zamanı `date`, yol `keyword`, sayılar `long`, oran/süre `double`, eşik `boolean`dır. `yol_norm` tam eşleşme/toplama için keyword, isteğe bağlı metin alt alanında `standard` analizör kullanır. Bir yol araması ve `terms`/`avg` toplaması gerçekleştirildi. Özet model ham IP içermez, ancak tekil ham olay aramasını da sağlamaz. [K4]
 
+**Gerçek arama:** `z6z9-es01-yollar` indeksinde `yol_norm=/api/arama` ve `window.end=2026-12-10T19:40:00.000Z` için `bool.filter` ve iki `term` koşulu kullanıldı. Bir belge bulundu: 59 istek, ortalama 185,45 ms, yaklaşık p95 675,7 ms. [K4]
+
+`{"size":10,"query":{"bool":{"filter":[{"term":{"yol_norm":"/api/arama"}},{"term":{"window.end":"2026-12-10T19:40:00.000Z"}}]}}}`
+
+**Gerçek toplama:** Aynı pencere için `terms(yol_norm)` gruplaması ve `avg(ortalama_ms)`, ortalama süreye göre azalan sıralamayla çalıştırıldı. İlk iki sonuç `/api/arama`: 185,45 ms ve `/hesabim`: 117,12 ms; her grupta bir pencere özeti belgesi vardır. Değerler olayların tüm zamanlardaki sıralaması değildir. [K4]
+
+`{"size":0,"query":{"term":{"window.end":"2026-12-10T19:40:00.000Z"}},"aggs":{"yollar":{"terms":{"field":"yol_norm","size":20,"order":{"ortalama_sure":"desc"}},"aggs":{"ortalama_sure":{"avg":{"field":"ortalama_ms"}}}}}}`
+
 Yönergenin Şablon 1 pano ifadesini tamamlamak için mevcut ES özetlerini kullanan Kibana 8.15.3 panosu eklendi. Hata oranı, %15 eşik, durum kodu bilinen trafik ve son pencerenin yavaş yolları gösterilir. Grafikteki örtüşen pencereler toplanarak tekil trafik bulunmaz; üstteki zaman/KQL filtresi Vega sorgularına uygulanmaz. Pencere bitişi veya yayın zamanı 600 saniyeden eskiyse bayat; kesinleşme bilgisi bulunmadığından sonuç geçici gösterilir. ES kapalıyken önbellek yoktur. Dışa aktarımın başka temiz Kibana'ya alınması denenmemiştir. [K6]
 
 ![Kibana panosu](kanit/adim11-kibana-pano-teslim.png)
 
-**Şekil 2.** Kibana panosu, eski pencere verisini bayat ve kesinleşmesi bilinmeyen olarak gösterir. Ekran Windows-Yerel ortamından alınmıştır. [K6]
+**Şekil 3.** Kibana panosu, eski pencere verisini bayat ve kesinleşmesi bilinmeyen olarak gösterir. Ekran Windows-Yerel ortamından alınmıştır. [K6]
 
 ## 10. Veri kalitesi ve bulgular — Z10
 
@@ -139,15 +195,25 @@ Gerçek IP bir kişiyle ilişkilendirilebiliyorsa kişisel veri niteliği taşı
 
 ![Güncel saatlik trafik](kanit/adim07-g1-guncel.png)
 
-**Şekil 3.** Delta v2'de günlük ortalama saatlik istek en yüksek TR saatiyle 19'da 18.258,43; en düşük 03'te 1.404,07'dir. [K11]
+**Şekil 4.** Delta v2'de günlük ortalama saatlik istek en yüksek TR saatiyle 19'da 18.258,43; en düşük 03'te 1.404,07'dir. [K11]
 
 ![Güncel 5xx yol grafiği](kanit/adim07-g2-guncel.png)
 
-**Şekil 4.** `/urun/{id}` 82.552 adet 5xx ile ilk sıradadır; yolun %6,697 hata oranı, genel %6,681 oranına yakındır. Yüksek hata sayısı tek başına yüksek hata oranı anlamına gelmez. [K11]
+**Şekil 5.** `/urun/{id}` 82.552 adet 5xx ile ilk sıradadır; yolun %6,697 hata oranı, genel %6,681 oranına yakındır. Yüksek hata sayısı tek başına yüksek hata oranı anlamına gelmez. [K11]
 
 ## 11. Bu sistem nerede kırılır? — Z11
 
 En az üç kırılma noktası tetikleyici, gözlem, tespit ve öneriyle değerlendirilmiştir. Ölçülmüş sonuçlar ile beklenen etkiler ayrılmıştır. Windows-Yerel ve Mac-M2-16GB süreleri karşılaştırılmamıştır. [K14]
+
+| Kırılma | Gözlem ve etki | Tespit ve öneri |
+|---|---|---|
+| Kafka sıcak bölüm | En dolu bölüm 8,21 kat; lag riski | Bölüm lag'ı izlenir; tuzlama sıra bedeliyle değerlendirilir. |
+| Geç veri | 2 dk watermark ile %2,375 ve %14,570 eksik | Tekil fark ve watermark sayacı; 10 dk daha fazla durum tutar. |
+| ES kesintisi | Yazma hata verdi; yeniden başlatmada 170 belge eşleşti | Checkpoint ve belge karşılaştırması; toparlanma süresi bilinmiyor. |
+| Parquet yarım yazma | 642.855 satırlık kısmi sonuç; Delta eski sürümü korudu | Satır sayısı ve history; Delta metadata maliyeti. |
+| S3 healthcheck | IPv6 çözümlemesi unhealthy durumuna yol açtı | Healthcheck incelenir; 127.0.0.1 kullanıldı; veri kaybı gösterilmedi. |
+
+**Tablo 6.** Ölçülen gözlem ile olası etki ayrılır; ayrıntılar aşağıdadır. [K14]
 
 ### 11.1 Kafka sıcak bölümü ve geç veri
 
@@ -173,7 +239,23 @@ En az üç kırılma noktası tetikleyici, gözlem, tespit ve öneriyle değerle
 
 **Claude Code:** Depodaki ilk aşama kayıtlarına göre ortam kurma, veri tanıma, ölçek ve toplu hat adımlarında kod, analiz ve rapor parçalarının hazırlanmasında kullanılmıştır. **OpenAI Codex:** Windows-Yerel devamında Z8 akış, Z6/Z9 servis ve arama, Z11 deney/inceleme, Z10/Z0 belge, Kibana panosu, kanıt denetimi ve bu rapor taslağının hazırlanmasında kullanılmıştır. Araçlar kod ve metin taslakları ile hesap/kontrol işlemlerinde kullanıldı; tüm ölçümler ilgili deney kanıtlarına dayanır. Bu beyanın kapsamı ve üyelerin nihai incelemesi grup tarafından onaylanmalıdır. [K2, K3, K4, K6, K14]
 
+**ChatGPT:** Teknik mentorluk, kavram açıklama, mimari karar değerlendirme, hata analizi, istem hazırlama ve rapor incelemede kullanıldığı kullanıcı tarafından bildirildi. Beyanın kapsamı grup tarafından doğrulanmayı bekler.
+
 Mimari seçimler ve sonuçların savunulması grup üyelerinin sorumluluğudur. Yapay zekâ kullanımı, denenmemiş bir testin veya üretim özelliğinin uygulanmış gösterilmesi için gerekçe değildir. Üç üye bu metni ve tüm sayıları teslim öncesinde kontrol etmelidir.
+
+## Sonuç ve senaryo hedefleri
+
+Batch hattı trafik ve hata üreten yolları, streaming hattı 5xx eşiği ve yavaş yolları mevcut deney verisi üzerinde yanıtladı. Delta sürümleme ve pencere özetleri yeniden üretim ve sorgulama sağlar; sıcak bölüm, tek düğüm ve gerçek tepe yükün sınanmamış olması temel sınırlardır. Gelecekte çok düğümlü kurulum, sıcak anahtar yönetimi, güvenlik ve tepe yükte kapsamlı ölçüm değerlendirilmelidir.
+
+| Hedef | Sonuç ve kapsam | Durum |
+|---|---|---|
+| 100.000 olay/s tepe | 71 bölüm doğrusal hesap; uçtan uca ölçüm yok | Doğrulanmadı |
+| 600 saniye uyarı | 36,851 s; hafif yükte tek ilk pencere | Örnek altında; tepe doğrulanmadı |
+| En fazla %1 kayıp | 2 dk ile %2,375 / %14,570; 10 dk örneklerinde eksik görülmedi | Yalnız deney koşullarında |
+| p99 en çok 50 ms | 20,66 / 8,88 / 15,33 ms; küçük indeks, seri istemci | Ölçülen koşullarda karşılandı |
+| 365 gün ham veri | Senaryo hedefi; otomatik saklama ve silme yerelde yok | Üretim hedefi, uygulanmadı |
+
+**Tablo 7.** Hedefler, ölçümlerin kapsamı ve mevcut uygulama durumu. [K1, K3, K4]
 
 ## Kaynakça
 
@@ -208,7 +290,7 @@ Mimari seçimler ve sonuçların savunulması grup üyelerinin sorumluluğudur. 
 | `bayt` / `sure_ms` | sayı | Yanıt boyutu / süre; örnek 6026 B / 40,2 ms; eksikse null |
 | `ajan` | metin | İstemci bilgisi; örnek `curl/8.4`; eksikse null |
 
-**Tablo 6.** Log alanları. Kurulum ve çalıştırma komutları `README.md` dosyasındadır. Komutların bazıları mevcut verileri veya kanıtları değiştirebilir; ayrı boş ortam önkoşulu geçerlidir. Başka bir üyenin README ile sıfırdan kurulum denemesi henüz yapılmadı.
+**Tablo 8.** Log alanları. Kurulum ve çalıştırma komutları `README.md` dosyasındadır. Komutların bazıları mevcut verileri veya kanıtları değiştirebilir; ayrı boş ortam önkoşulu geçerlidir. Başka bir üyenin README ile sıfırdan kurulum denemesi henüz yapılmadı.
 
 ## 13. Katkı beyanı ve grup onayı
 

@@ -1,5 +1,7 @@
 # DEVAM — devralan üye ve yapay zekâ aracı için devam raporu
 
+> **Güncel rapor düzenlemesi:** Kullanıcının daralttığı kapsam işlendi; `BSM461_Proje_1-A_B231210372.pdf` 20 sayfalık inceleme taslağıdır. Kaynak `rapor-taslak.md`, ayrıntı `rapor-parcalari/adim-15.md`. Bağımsız test, nihai rapor/YZ ve fiili katkı onayları ile teslim commit kimliği bekliyor. Bu çıktı mevcut üretici betiği değiştirilmeden geçici uyarlamayla üretildi; kalıcı eski betik aynı şema ve görüntü boyutunu üretmez.
+
 > **Güncel grup bilgisi ve onay:** Mimari şema için üç üyenin onayı kullanıcı tarafından doğrulandı. Kapak ve katkı taslağı gerçek üye isimleriyle güncellendi; fiilî katkılar ile nihai rapor ve YZ beyanı onayları bekliyor. Bağımsız test Zekiye Nur Kırat tarafından yapılacak; [rehber](bagimsiz-kurulum-rehberi.md) ve [kanıt şablonu](kanit/bagimsiz-test-sablonu.md) hazır, test henüz yapılmadı. Aşağıdaki eski onay ifadeleri tarihsel durumdur.
 
 > **Z12 rapor taslağı:** `rapor-taslak.md` yönergedeki bölümleri, YZ beyanı ve kaynakçayı birleştirir. `BSM461_Proje_1-A_B231210372.pdf` 17 sayfalık inceleme taslağıdır; gerçek katkılar, nihai rapor/YZ onayları, temiz kurulum ve teslim etiketinin commit kimliği bekler. Kaynak ve oluşturma betiği Git'te; PDF SABİS'e yönelik yerel çıktıdır. `kanit/adim13-rapor-dogrulama.json` önceki taslağa ait yapısal kontrollerdir. Son güncelleme ve kontrol `rapor-parcalari/adim-14.md` içindedir.
