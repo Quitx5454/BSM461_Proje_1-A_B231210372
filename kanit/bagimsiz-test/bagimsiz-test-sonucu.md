@@ -1,6 +1,6 @@
 # Bağımsız temiz ortam testi — sonuç
 
-Durum: **TAMAMLANDI — batch adımı ilk denemede hata verdi, tek satırlık yerel düzeltmeyle geçti**
+Durum: **TAMAMLANDI — batch adımı ilk denemede hata verdi, tek satırlık düzeltmeyle geçti; düzeltme sonradan depoya işlendi (`3a706aa`)**
 
 | Alan | Sonuç |
 |---|---|
@@ -9,7 +9,7 @@ Durum: **TAMAMLANDI — batch adımı ilk denemede hata verdi, tek satırlık ye
 | İşletim sistemi ve sürümü | Windows 11 Pro, 10.0.26300 |
 | İşlemci ve RAM | Intel Core i7-13620H (13. nesil), 15,7 GB RAM; Docker'a ayrılan yaklaşık 7,6 GB |
 | Docker ve Compose sürümü | Docker 29.5.2, Compose v5.1.4 (Git 2.52.0) |
-| Test edilen Git commit kimliği | `8565e7677378cbc70e6bcf7dff0ad79abe31a95f` (streaming-development). Batch'in ikinci denemesi bu commit + commit edilmemiş tek satırlık düzeltmeyle yapıldı. |
+| Test edilen Git commit kimliği | `8565e7677378cbc70e6bcf7dff0ad79abe31a95f` (streaming-development). Batch'in ikinci denemesi bu commit + o sırada commit edilmemiş tek satırlık düzeltmeyle yapıldı. Aynı düzeltme sonradan `3a706aa` olarak commit edildi ve batch bir kez daha çalıştırıldı (`duzeltme-sonrasi/`). |
 | Test veri seti ve komutları | Toplu: 10.000 olay, 1 gün (20 tekrar içerir). Akış: saniyede 50 olay, 60 saniye, 3.000 olay. `MAKINE=Zekiye-Bagimsiz`. Komutlar rehberin 4–7. bölümlerindeki gibidir. |
 | Kafka / S3 / Spark / ES / Kibana durumu | Kafka, S3, ES `healthy`; Spark ve araçlar `Up`; `s3-kur` `Exited (0)`; Kibana `available`. `dogrula.py` ve `dogrula_spark.py` geçti. |
 | Batch sonucu, ham/temiz/karantina sayıları | 1. deneme: çıkış kodu **1**. 2. deneme (düzeltmeli): çıkış kodu 0. Ham 10.000 · temiz 9.972 · karantina 8 (ip 5, yontem 3) · ayıklanan tekrar 20. |
@@ -24,7 +24,7 @@ Durum: **TAMAMLANDI — batch adımı ilk denemede hata verdi, tek satırlık ye
 ## Hatalar
 
 1. **Batch, 1 günlük veride duruyor.** `is/toplu_hat.py`, 159. satır: `TypeError: type NoneType doesn't define __round__ method`. Tek günde her saat için tek değer olduğundan `std` NULL oluyor. Tablolar hatadan önce yazılmıştı; `adim03-t2.csv`, T2 analizi, çarpıklık ölçümü ve süre kayıtları üretilmemişti.
-   - Çözüm (yalnız test kopyasında): `std` boşsa `round()` çağrılmıyor (`06-duzeltme.diff`). Yeniden çalıştırınca çıkış kodu 0. Depodaki kodun düzeltilmesine ekip karar verecek.
+   - Çözüm: `std` boşsa `round()` çağrılmıyor (`06-duzeltme.diff`). Önce test kopyasında denendi, çıkış kodu 0. Ekibin isteğiyle depodaki koda uygulandı (`3a706aa`) ve 1 günlük veriyle yeniden çalıştırıldı, çıkış kodu 0 (`duzeltme-sonrasi/sonuc.md`). Yalnız batch adımı tekrarlandı.
 2. **İlk kurulum uzun sürdü.** İnternet yavaştı (paket indirmede yaklaşık 128 kB/s); `docker compose up` yaklaşık 25 dakika sürdü, hatasız bitti.
 3. **Akış üreticisinde geçici uyarı.** `Coordinator load in progress` uyarısı kendiliğinden yeniden denendi; 3.000 olayın tamamı gönderildi.
 
@@ -36,7 +36,8 @@ Bu klasörde:
 
 - `01-servis-durumu.png` — servis durumu
 - `02-batch-sonucu.png`, `04-batch-hata.txt` — batch sonucu ve hata
-- `06-duzeltme.diff` — 159. satırdaki düzeltme (depodaki koda uygulanmadı)
+- `06-duzeltme.diff` — 159. satırdaki düzeltme (depoya `3a706aa` ile uygulandı)
+- `duzeltme-sonrasi/` — düzeltme depoya işlendikten sonraki batch tekrarı
 - `03-akis-sonuclari.png` — iki akış sorusunun sonuçları
 - `04-es-arama-toplama.png` — Elasticsearch arama ve toplama
 - `05-pano-ust.jpg`, `05-pano-durum.jpg` — Kibana panosu
