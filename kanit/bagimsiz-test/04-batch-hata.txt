@@ -1,0 +1,35 @@
+BÖLÜM 5 - Batch sonucu (commit 8565e76, 1 günlük veri, 10.000 olay)
+
+Üretici çıkış kodu : 0   (10.000 satır, içinde 20 tekrar)
+Batch çıkış kodu   : 1   (HATA - tamamlanmadı)
+
+Ham satır   : 10.000
+Karantina   : 8   (ip: 5, yontem: 3)
+Tekrar      : 20 ayıklandı
+Temiz olay  : 9.972
+
+Hata:
+  File "/kit/is/toplu_hat.py", line 159, in <module>
+  TypeError: type NoneType doesn't define __round__ method
+
+Olası neden:
+  Veri 1 günlük olduğu için her saatte tek değer var; standart sapma (std) NULL çıkıyor.
+  159. satırdaki round(r["std"], 3) NULL değerde hata veriyor.
+
+Hatadan önce yazılanlar (4 sorgu da çıkış kodu 0):
+  log_karantina, log_olay (9.972 satır), log_t1_saat (std = NULL), log_t2_hata_yol
+
+Hata yüzünden yapılmayanlar:
+  adim03-t1.csv (yalnız başlık satırı var), adim03-t2.csv, T2 analizi, çarpıklık ölçümü,
+  Delta sürümleri çıktısı ve aşama süreleri
+
+İlk denemede kodda değişiklik yapılmadı.
+
+--------------------------------------------------
+İKİNCİ DENEME (8565e76 + 159. satırda tek satırlık düzeltme)
+--------------------------------------------------
+Batch çıkış kodu : 0   (BAŞARILI)
+Ham / karantina / temiz : 10.000 / 8 / 9.972
+adim03-t1.csv (24 saat satırı) ve adim03-t2.csv oluştu.
+Düzeltmenin farkı : 06-duzeltme.diff
+Tam çıktı         : 07-batch-duzeltme-cikti.txt
