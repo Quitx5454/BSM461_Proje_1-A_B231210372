@@ -1,11 +1,11 @@
 # BSM461_Proje_1-A_B231210372 — Web sunucu log analizi (Şablon 1)
 
-**Rapor taslağı:** `rapor-taslak.md` raporun düzenlenebilir kaynağıdır. Kullanıcı tarafından tamamlanacak üye bilgileri, katkı/onaylar ve teslim commit kimliği henüz eksiktir. PDF oluşturma için ayrı bir Python ortamında `pip install -r rapor-gereksinimler.txt` ve `python analiz/rapor_pdf_olustur.py <yeni-dosya.pdf>` kullanılır; mevcut PDF'nin üzerine yazılmaz. Türkçe metin için Windows Arial veya Linux DejaVu Sans gerekir. PDF doğrulama betiği `analiz/rapor_dogrula.py` sabit teslim adlı PDF'yi okur ve yeni kanıt yazar; mevcut kanıt varsa üzerine yazmayı reddeder. Başka üyeyle sıfırdan kurulum ve pano içe aktarma henüz doğrulanmadı.
+**Rapor taslağı:** `rapor-taslak.md` düzenlenebilir kaynaktır. Üye bilgileri ve kullanıcı tarafından doğrulanan mimari onayı işlendi; fiilî katkılar, nihai rapor/YZ beyanı onayları, bağımsız test ve teslim commit kimliği bekliyor. PDF için `pip install -r rapor-gereksinimler.txt` ve `python analiz/rapor_pdf_olustur.py <yeni-dosya.pdf>` kullanılır; mevcut PDF'nin üzerine yazılmaz. Windows Arial veya Linux DejaVu Sans gerekir. Bağımsız küçük veri rehberi `bagimsiz-kurulum-rehberi.md` dosyasındadır; test henüz yapılmadı.
 
 BSM 461 Büyük Veriye Giriş dönem projesi · grup kodu **B231210372** · şube 1-A · şablon 1 (web sunucu logu).
 Sistem: bir e-ticaret sitesinin istek logları → Kafka → Spark (toplu ve akış) → S3 + Delta Lake → Elasticsearch.
 
-Güncel mimari ve gerçekleşen garanti sınırları [mimari.md](rapor-parcalari/mimari.md), KVKK değerlendirmesi ve Delta v2 grafikleri [adim-07.md](rapor-parcalari/adim-07.md) içindedir. Mimari için üç üyenin onayı henüz bekleniyor. Z10 grafikleri mevcut Windows Python ortamında üretildi; Spark veri özetini Docker içinde hesapladı. 365 gün saklama ve ham verinin şifrelenmesi/erişim kısıtı üretim hedefidir, yerel uygulama değildir.
+Güncel mimari ve gerçekleşen garanti sınırları [mimari.md](rapor-parcalari/mimari.md), KVKK değerlendirmesi ve Delta v2 grafikleri [adim-07.md](rapor-parcalari/adim-07.md) içindedir. Üç üyenin mimari onayı kullanıcı tarafından doğrulandı. Z10 grafikleri mevcut Windows Python ortamında üretildi; Spark veri özetini Docker içinde hesapladı. 365 gün saklama ve ham verinin şifrelenmesi/erişim kısıtı üretim hedefidir, yerel uygulama değildir.
 
 Z10 özeti yeni ve kullanılmamış bir önekle `docker compose exec -T -e MAKINE=Windows-Yerel spark spark-submit is/adim07_guncel_ozet.py --onek <yeni-onek>` komutuyla tekrar üretilebilir; betik mevcut kanıtların üzerine yazmaz. Son 5xx tanımı 500–599'dur; önceki 600+ sayımı ve karşılaştırma `kanit/adim07-durum-kontrol.json` ve `kanit/adim07-dogrulama-karsilastirma.json` içindedir.
 

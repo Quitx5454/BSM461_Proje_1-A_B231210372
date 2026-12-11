@@ -3,7 +3,7 @@
 ## Proje bilgileri
 - GRUP_KODU: `B231210372` (dosyalarda ve üretici komutlarında kullanılabilir)
 - Şube: **1-A** (yazımı kesinleşti). Depo: **`BSM461_Proje_1-A_B231210372`** (GitHub, açık). Teslim PDF'leri: `BSM461_Proje_1-A_B231210372.pdf` ve `BSM461_Proje_1-A_B231210372_sunum.pdf`. Depodaki öteki dosya adlarında şube kullanılmaz.
-- Üyeler: üç kişi. Ad ve numaralar en sona kadar yazılmaz; her yerde **Üye A, Üye B, Üye C** kullanılır. İsimler en sonda kapak ve katkı beyanına eklenecek.
+- Üyeler üç kişidir. Kullanıcının verdiği gerçek ad ve numaralar kapak ve katkı beyanında kullanılır; geçmiş kanıtların Üye A/B/C etiketleri değiştirilmez. Fiilî katkılar ve nihai rapor/YZ beyanı onayları bekler; mimari şema onayı kullanıcı tarafından doğrulanmıştır.
 - Son teslim: **11 Aralık 2026 Cuma 23.59**. Rapor ve sunum PDF SABIS'e, kod ve kanıtlar açık GitHub deposuna, `teslim` etiketiyle.
 - Yönerge: `yonerge/Proje-Odevi.pdf` (27 sayfa; depoya girmez, `.gitignore`'da).
 - Kit: https://github.com/sumeyyekaynak/bsm461-proje-kit (içeriği depo kökünde).
@@ -45,11 +45,11 @@
 - Kalan adımlar (yönerge Adım 9, 11–18) başka bir üyenin bilgisayarında yapılacak. Devam raporu: `DEVAM.md`. Sıfırdan kurulum: `README.md` (kitin README'si `kit-README.md`).
 - `AGENTS.md` bu dosyanın birebir kopyasıdır (başka yapay zekâ araçları için). Kurallar değişirse ikisi birlikte güncellenir.
 
-## İş bölümü
-- **Üye A:** Z2, Z3, Z10 ve tepe yük kırılma deneyi
-- **Üye B:** Z5, Z6, Z7 ve S3'ü durdurma deneyi
-- **Üye C:** Z1, Z4, Z8, Z9 ve Kafka'yı durdurma deneyi
-- **Ortak:** Z0, Z11'in derlenmesi, Z12, rapor, sunum
+## Teknik ve sunum sorumluluğu
+- **Osman Oğuzhan Kırık:** Z1–Z5, Z7; toplu işleme, depolama ve atomiklik değerlendirmeleri.
+- **Belkıs Nilay Yılmaz:** Z3, Z8; akış, Kafka, checkpoint, veri kaybı ve KVKK.
+- **Zekiye Nur Kırat:** Z6, Z9; Elasticsearch, Kibana, dayanıklılık ve bağımsız temiz ortam testi.
+- **Ortak:** Z0, Z10 bulguları, Z11 derlemesi, Z12, rapor ve sunum. Bu dağılım fiilî katkı kaydı veya nihai onay değildir.
 
 ## Kalıcı kurallar (her adımda uyulur)
 1. Ölçülmeyen hiçbir sayı yazılmaz. Her ölçüm `kanit/olcumler.csv` dosyasına eklenir: tarih, adım, ne ölçüldü, koşul, tekrar no, değer, birim, makine. Bu bilgisayar için makine değeri `Mac-M2-16GB`; başka üyenin bilgisayarında alınan ölçümde o makinenin adı yazılır (kapsayıcıda `docker compose exec -e MAKINE=<ad> …`; `analiz/olcum.py` okur). Farklı makinelerin süreleri birbiriyle karşılaştırılmaz. Başarısız deney de olduğu gibi raporlanır.
@@ -59,7 +59,7 @@
 5. `down -v`, veri ya da konu silme, GitHub'a gönderme gibi işlemlerden önce sorulur. Bu projeye ait olmayan konteynerlere dokunulmaz (yalnızca `bsm461-*`).
 6. Ölçüm sırasında başka ağır iş çalıştırılmaz.
 7. Önemli bir kararda (bölüm anahtarı, pencere, watermark gibi) seçenekler ve ölçümler kısaca gösterilir, karar o bileşenin sorumlusuna sorulur.
-8. Üye adları ve numaraları şimdilik yok. Dosyalarda Üye A, B, C denir. GRUP_KODU kullanılabilir.
+8. Gerçek üye adları ve numaraları kapak ve katkı beyanında kullanılabilir; geçmiş kanıt etiketleri korunur. Fiilî katkı ve nihai beyan onayları varsayılmaz.
 9. Yalnızca istenen adım yapılır, sonra durulur. Adım sonunda yerel commit atılır.
 10. Her adımın sonunda `rapor-parcalari/adim-NN.md` yazılır. Adım raporunun tamamı yalnızca bu dosyaya yazılır; terminale en fazla 8 satır özet verilir. Başlıklar: Yapılanlar / Sorumlu üye / Çalıştırılan komutlar / Ölçümler / Kararlar, gerekçeleri ve alternatifleri / Sorunlar / Eksik kalanlar / Hocanın sorabileceği 3 soru ve kısa cevapları.
 

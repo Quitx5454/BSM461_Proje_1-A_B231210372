@@ -2,7 +2,7 @@
 
 Grup B231210372 · Şube 1-A · Ortak · 11 Aralık 2026
 
-Bu şema mevcut yerel uygulamayı gösterir. **Üye A, Üye B ve Üye C onayları henüz alınmadı**; şema teknik olarak güncellendi, grup onayı tamamlanmış sayılmaz.
+Bu şema mevcut yerel uygulamayı gösterir. Üç grup üyesinin mimari şemayı onayladığı kullanıcı tarafından doğrulanmıştır. Nihai rapor ve yapay zekâ beyanının onayları ayrıca beklemektedir.
 
 ```mermaid
 flowchart LR
@@ -41,7 +41,7 @@ Alım için tutarlılık, sunum için erişilebilirlik bir **üretim hedefidir**
 
 ## Güvenlik ve onay
 
-Yerelde Kafka PLAINTEXT, Elasticsearch güvenliği kapalı ve ham S3 erişim/şifreleme kontrolleri üretim düzeyinde değildir. Çok düğüm, TLS, kimlik doğrulama, yetkilendirme ve şifreleme üretim hedefleridir; uygulanmış gibi değerlendirilmez. Kişisel veri sınırları `adim-07.md` dosyasındadır. Üç üyenin onayı ve üretim topolojisi doğrulaması bekliyor.
+Yerelde Kafka PLAINTEXT, Elasticsearch güvenliği kapalı ve ham S3 erişim/şifreleme kontrolleri üretim düzeyinde değildir. Çok düğüm, TLS, kimlik doğrulama, yetkilendirme ve şifreleme üretim hedefleridir; uygulanmış gibi değerlendirilmez. Kişisel veri sınırları `adim-07.md` dosyasındadır. Üretim topolojisi doğrulaması yapılmadı.
 
 ## Ayrıntılı bileşenler ve veri katmanları
 

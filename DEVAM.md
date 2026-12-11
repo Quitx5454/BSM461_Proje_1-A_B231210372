@@ -1,8 +1,10 @@
 # DEVAM — devralan üye ve yapay zekâ aracı için devam raporu
 
-> **Z12 rapor taslağı:** `rapor-taslak.md` yönergedeki bölümleri, YZ beyanı ve kaynakçayı birleştirir. `BSM461_Proje_1-A_B231210372.pdf` 17 sayfalık açıkça işaretlenmiş taslaktır; isim/numara, gerçek katkılar ve üç onay, temiz kurulum ve teslim etiketinin commit kimliği bekler. Kaynak ve oluşturma betiği Git'te; PDF SABİS'e yönelik yerel çıktıdır. `kanit/adim13-rapor-dogrulama.json` yapısal kontrollerdir; içerik/hoca onayı değildir. Ayrıntı `rapor-parcalari/adim-13.md`.
+> **Güncel grup bilgisi ve onay:** Mimari şema için üç üyenin onayı kullanıcı tarafından doğrulandı. Kapak ve katkı taslağı gerçek üye isimleriyle güncellendi; fiilî katkılar ile nihai rapor ve YZ beyanı onayları bekliyor. Bağımsız test Zekiye Nur Kırat tarafından yapılacak; [rehber](bagimsiz-kurulum-rehberi.md) ve [kanıt şablonu](kanit/bagimsiz-test-sablonu.md) hazır, test henüz yapılmadı. Aşağıdaki eski onay ifadeleri tarihsel durumdur.
 
-> **Kanıt kontrolü:** Windows explain planları teslim için ayrı adlarıyla seçildi; pano son ekran ve NDJSON dışa aktarımı önceki ara dosyalardan ayrıldı. Kritik sayılar ve kaynaklar karşılaştırıldı; ayrıntı `rapor-parcalari/adim-12.md` ve `teslim-oncesi-denetim.md`. Temiz ortam denemesi ve üç üyenin onayı hâlâ bekliyor.
+> **Z12 rapor taslağı:** `rapor-taslak.md` yönergedeki bölümleri, YZ beyanı ve kaynakçayı birleştirir. `BSM461_Proje_1-A_B231210372.pdf` 17 sayfalık inceleme taslağıdır; gerçek katkılar, nihai rapor/YZ onayları, temiz kurulum ve teslim etiketinin commit kimliği bekler. Kaynak ve oluşturma betiği Git'te; PDF SABİS'e yönelik yerel çıktıdır. `kanit/adim13-rapor-dogrulama.json` önceki taslağa ait yapısal kontrollerdir. Son güncelleme ve kontrol `rapor-parcalari/adim-14.md` içindedir.
+
+> **Kanıt kontrolü:** Windows explain planları teslim için ayrı adlarıyla seçildi; pano son ekran ve NDJSON dışa aktarımı önceki ara dosyalardan ayrıldı. Kritik sayılar ve kaynaklar karşılaştırıldı; ayrıntı `rapor-parcalari/adim-12.md` ve `teslim-oncesi-denetim.md`. Temiz ortam denemesi ve nihai rapor/YZ beyanı onayları hâlâ bekliyor.
 
 > **Z9 tamamlayıcı pano:** Kullanıcı kararıyla Kibana 8.15.3 `pano` profili kullanıldı; ES pencere özetlerinden çalışan dört görselli pano, dışa aktarım ve ekran kanıtı `rapor-parcalari/adim-11.md` içinde. Zaman/KQL filtreleri Vega sorgularına uygulanmaz; güncellik 600 saniye sınırıyla işaretlenir, kesinleşme bilinmez.
 
@@ -96,7 +98,7 @@ Hepsi onaylandı. Kaynak: CLAUDE.md'deki numaralı kararlar ve adım raporları.
 
 | Bileşen | Puan | Durum | Sorumlu | Önemli sayılar | Kanıt |
 |---|---|---|---|---|---|
-| **Z0** Mimari şema + garanti tablosu | 8 | **teknik içerik hazır; onay bekliyor** | Ortak | Sürümler, veri akışları, garantiler ve üretim farkları güncellendi; Üye A/B/C onayı alınmadı | `rapor-parcalari/mimari.md`, `adim-08.md` |
+| **Z0** Mimari şema + garanti tablosu | 8 | **mimari onayı doğrulandı** | Ortak | Sürümler, veri akışları ve garantiler belgeli; üç üyenin mimari onayı kullanıcı tarafından doğrulandı | `rapor-parcalari/mimari.md`, `adim-08.md` |
 | **Z1** Ölçek ve eşik | 3 | **bitti** | Üye C | Tepe 100.000 olay/s = 17,91 MB/s; 179,05 B/olay; 365 gün JSON 141,16 TB, Parquet zstd 10,63 TB; karar dağıtık. H1 eşikleri genel kabulle, "ders slaytıyla karşılaştırılacak" | `kanit/olcek-hesabi-v2.txt`, adim-02 §8 |
 | **Z2** Dosya biçimi | 5 | **bitti** | Üye A | 540,16 MB JSON → 40,68 MB Parquet zstd (0,0753); sorgu JSON 1,010 s, şema çıkarımlı 2,131 s, Parquet zstd 0,269 s; PushedFilters ve ReadSchema explain'de | `kanit/adim02-z2-*.txt`, `adim02-explain-z2.txt` |
 | **Z3** Bölümleme, çoğaltma, tutarlılık | 7 | **bitti** (Kafka anahtarının uygulanması Adım 11'de) | Üye A | En dolu ÷ ortalama: ip 2,522 → `ip+yol_norm` 1,460 (tuzlama c 1,231); 5.942 tekrar; alım C / sunum A; PACELC | `kanit/adim02-z3-*.txt`, `adim02-cogaltma-kit.txt` |
@@ -111,7 +113,7 @@ Hepsi onaylandı. Kaynak: CLAUDE.md'deki numaralı kararlar ve adım raporları.
 | **Z12** YZ beyanı + rapor düzeni + çalıştırılabilirlik | 5 | **yapılmadı** | Ortak | README sıfırdan rehber olarak yazıldı; başka makinede **denenmedi** | `README.md` |
 | **Sunum** ve sorulara cevap | 10 | **yapılmadı** | Ortak | — | — |
 
-Toplam 100 puan. Z10 rapor parçası ve Z0 teknik içeriği hazır; Z0 üç üyenin onayını bekliyor. Z12, nihai rapor, sunum ve teslim sürüyor; Z8 tepe yük kapasitesi doğrulanmadı.
+Toplam 100 puan. Z10 rapor parçası ve Z0 teknik içeriği hazır; mimari onayı kullanıcı tarafından doğrulandı. Nihai rapor/YZ ve katkı onayları, bağımsız test, sunum ve teslim sürüyor; Z8 tepe yük kapasitesi doğrulanmadı.
 
 ## d. Yeni makinede kurulum ve mevcut duruma gelme
 

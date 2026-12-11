@@ -1,5 +1,7 @@
 # Adım 13 — Z12 nihai rapor taslağı
 
+> Güncelleme: Kullanıcı üç üyenin mimariyi onayladığını bildirdi ve kapak bilgilerini sağladı. Nihai rapor/YZ beyanı onayları, fiili katkıların doğrulanması ve bağımsız kurulum testi henüz bekliyor; aşağıdaki eski durum bu adımın tarihsel kaydıdır.
+
 ## Yapılanlar
 
 Yönergenin 21–22 ve 25. sayfaları kontrol edilerek Z0–Z12 içerikleri `rapor-taslak.md` içinde rapor sırasıyla derlendi; senaryo kartı, gerçek yerel mimari şema ve garanti tablosu, ölçüm tabloları, Kibana görüntüsü, iki güncel grafik, kırılma deneyleri, YZ kullanım beyanı, kaynakça, veri sözlüğü ve katkı beyanı alanları hazırlandı. `analiz/rapor_pdf_olustur.py` taslak PDF oluşturur ve mevcut çıktı dosyasını ezmeyi reddeder. PDF her sayfada taslak olarak işaretlidir.

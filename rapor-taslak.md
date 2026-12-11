@@ -4,9 +4,17 @@
 
 **Web Sunucu Log Analizi ve Pano**
 
-Şablon 1 · Şube 1-A · Grup kodu B231210372
+Sakarya Üniversitesi · Bilgisayar Mühendisliği
 
-Üyeler: Üye A, Üye B, Üye C — ad ve öğrenci numaraları grup tarafından doldurulacak.
+Ders: BSM 461 — Büyük Veriye Giriş · Öğretim üyesi: Dr. Öğr. Üyesi Sümeyye Kaynak
+
+Şablon 1 · Şube 1-A · Grup kodu B231210372 · Teslim tarihi: 11 Aralık 2026
+
+| Grup üyesi | Öğrenci numarası |
+|---|---|
+| Osman Oğuzhan Kırık | B231210372 |
+| Belkıs Nilay Yılmaz | B231210376 |
+| Zekiye Nur Kırat | B231210388 |
 
 Depo: https://github.com/Quitx5454/BSM461_Proje_1-A_B231210372
 Teslim etiketi commit kimliği: **BEKLİYOR — teslim etiketi oluşturulduğunda grup tarafından yazılacak.**
@@ -20,7 +28,7 @@ Teslim etiketi commit kimliği: **BEKLİYOR — teslim etiketi oluşturulduğund
 | Ham veri saklama hedefi | 365 gün |
 | Servis sorgusu hedefi | p99 en çok 50 ms |
 
-**Taslak durumu:** Üç üyenin isim/numara, mimari ve katkı onayları, bağımsız temiz ortam çalıştırması ve teslim commit kimliği henüz tamamlanmadı. Bu sayfa doldurulmadan ve üyeler raporu onaylamadan belge nihai teslim olarak kabul edilmemelidir. [K1]
+**İnceleme taslağı:** Mimari şemanın üç üye tarafından onaylandığı kullanıcı tarafından bildirildi. Nihai rapor, YZ ve bireysel katkı beyanı onayları, bağımsız temiz ortam testi ve teslim commit kimliği bekliyor. Bu alanlar tamamlanmadan belge nihai teslim olarak kabul edilmemelidir. [K1]
 
 ## 2. Özet
 
@@ -44,7 +52,7 @@ Yerel bileşenler Kafka 4.0.0, Spark 3.5.3, Delta Lake 3.2.1, SeaweedFS 4.48, El
 | ES → sorgu/pano | Son bilinen indeks verisi; sonuçlar geçici işaretlenir | ES kapalıyken bu istemcide önbellekten sunum yoktur. |
 | Ham S3 → Spark → Delta | SeaweedFS `replication=000`; Spark genel sıra vermez | Delta belirli kesmelerde eski tutarlı sürümü korudu; S3 servis durdurması ayrıca denenmedi. |
 
-**Tablo 1.** Yerel garantiler. Üretim için RF=3, ISR≥2, çok düğüm ve güvenlik önerilir; yerelde uygulanmamıştır. Alımda tutarlılık, sunumda erişilebilirlik hedeflenir; yerel tek düğüm sunumda kesintisiz erişim sağlamaz. Üç üyenin mimari onayı beklemektedir. [K5]
+**Tablo 1.** Yerel garantiler. Üretim için RF=3, ISR≥2, çok düğüm ve güvenlik önerilir; yerelde uygulanmamıştır. Alımda tutarlılık, sunumda erişilebilirlik hedeflenir; yerel tek düğüm sunumda kesintisiz erişim sağlamaz. Mimari şema onayı üç üye için kullanıcı tarafından doğrulanmıştır. [K5]
 
 ## 4. Ölçek ve eşik kararı — Z1
 
@@ -204,13 +212,13 @@ Mimari seçimler ve sonuçların savunulması grup üyelerinin sorumluluğudur. 
 
 ## 13. Katkı beyanı ve grup onayı
 
-Bu bölüm grup tarafından doğrulanıp doldurulacaktır. Aşağıdaki dağılım proje planındaki sorumlulukları gösterir; gerçek kişisel katkı ve onay olarak kabul edilmez.
+Bu bölüm grup tarafından doğrulanıp doldurulacaktır. Aşağıdaki dağılım kullanıcının bildirdiği teknik ve sunum sorumluluğudur; hangi işi kişinin fiilen yaptığı veya nihai onayı olarak kabul edilmez.
 
-| Üye | Planlanan sorumluluk | Gerçek katkı, ad-soyad, öğrenci no ve onay |
+| Üye | Teknik ve sunum sorumluluğu | Gerçek katkı ve onay |
 |---|---|---|
-| Üye A | Z2, Z3, Z10; tepe yük değerlendirmesi | **ÜYE TARAFINDAN DOLDURULACAK VE ONAYLANACAK** |
-| Üye B | Z5, Z6, Z7; S3 değerlendirmesi | **ÜYE TARAFINDAN DOLDURULACAK VE ONAYLANACAK** |
-| Üye C | Z1, Z4, Z8, Z9; Kafka değerlendirmesi | **ÜYE TARAFINDAN DOLDURULACAK VE ONAYLANACAK** |
-| Ortak | Z0, Z11 derlemesi, Z12, rapor ve sunum | **ÜÇ ÜYENİN ONAYI BEKLİYOR** |
+| Osman Oğuzhan Kırık — B231210372 | Toplu işleme ve depolama: Z1–Z5, Z7; join, Delta ve atomiklik değerlendirmeleri | **FİİLİ KATKI VE NİHAİ ONAY BEKLİYOR** |
+| Belkıs Nilay Yılmaz — B231210376 | Akış ve veri mühendisliği: Kafka/Z3, Z8, geç veri, checkpoint, maskeleme ve KVKK | **FİİLİ KATKI VE NİHAİ ONAY BEKLİYOR** |
+| Zekiye Nur Kırat — B231210388 | Servis, arama ve dayanıklılık: Z6, Z9, ES, Kibana ve bağımsız test | **FİİLİ KATKI VE NİHAİ ONAY BEKLİYOR** |
+| Ortak | Z0, Z10 bulgular, Z11 derlemesi, Z12, rapor ve sunum | **NİHAİ RAPOR/BEYAN ONAYLARI BEKLİYOR** |
 
-Mimari şema, rapor ve bu katkı beyanı için üç üyenin onayları henüz alınmamıştır.
+Mimari şemanın onayı kullanıcı tarafından doğrulandı. Nihai rapor, yapay zekâ beyanı ve bireysel katkı beyanları henüz üyelere onay için sunulmamıştır; bağımsız test Zekiye Nur Kırat tarafından yapılacak, sonucu beklenmektedir.

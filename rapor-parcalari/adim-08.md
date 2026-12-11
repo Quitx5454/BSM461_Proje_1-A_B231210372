@@ -1,5 +1,7 @@
 # Adım 8 — Z0 mimari ve garanti tablosu
 
+> **Güncel onay:** Bu adımın yazılmasından sonra üç üyenin mimari şema onayı kullanıcı tarafından doğrulandı. Aşağıdaki “bekliyor” ifadeleri bu adımın tarihsel durumudur; nihai rapor ve YZ beyanı onayları ayrı olarak beklemektedir.
+
 ## Yapılanlar
 
 `rapor-parcalari/mimari.md`, gerçekleşen toplu ve iki aşamalı akış yolunu, veri depolarını, sorgu çıkışlarını ve bağlantı bazında garanti sınırlarını gösterecek şekilde güncellendi. Önceki taslaktaki uygulanmamış Kafka→ham S3, Delta→ES ve kesintide önbellekten sunma varsayımları mevcut sistem bağlantısı gibi gösterilmedi.

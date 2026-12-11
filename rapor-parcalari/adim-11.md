@@ -1,5 +1,7 @@
 # Adım 11 — Z9 tamamlayıcı Kibana panosu
 
+> Güncelleme: Üç üyenin mimari şema onayı daha sonra kullanıcı tarafından doğrulandı; aşağıdaki eksik listesi bu adımın tarihsel durumudur.
+
 ## Yapılanlar
 
 PDF yönergesinin Şablon 1 tanımındaki arama/pano ifadesi nedeniyle, Adım 5'teki Elasticsearch arama ve toplama sorgularına tamamlayıcı bir pano eklendi. Mevcut Compose dosyasında `pano` profili ve Elasticsearch ile aynı sürümde Kibana 8.15.3 bulundu; Compose değiştirilmedi. Elasticsearch'teki `z6z9-es01-oran` ve `z6z9-es01-yollar` yeniden kullanıldı. Kibana'da dört yeni görsel ve bir pano kaydedildi: 5xx oranı ile %15 eşik, durum kodu bilinen trafik, son pencerenin en yavaş yolları ve veri zamanı/durumu. Kullanıcı bu mimari eklemeyi onayladı; AGENTS ve CLAUDE kararları birlikte güncellendi.
