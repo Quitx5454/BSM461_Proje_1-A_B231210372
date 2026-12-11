@@ -1,0 +1,16 @@
+{
+  "kafka_mesaj": 15025,
+  "gecerli_mesaj": 15015,
+  "gecerli_tekil": 14990,
+  "s3_temiz": 14990,
+  "s3_eksik_kayit": 0,
+  "s3_fazla_kayit": 0,
+  "referans_oran_pencere": 16,
+  "akis_oran_pencere": 16,
+  "oran_eksik_veya_farkli": 0,
+  "oran_fazla_veya_farkli": 0,
+  "referans_yol_pencere": 203,
+  "akis_yol_pencere": 203,
+  "yol_eksik_veya_farkli": 0,
+  "yol_fazla_veya_farkli": 0
+}

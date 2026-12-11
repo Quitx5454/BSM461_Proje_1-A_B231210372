@@ -38,6 +38,8 @@ Konsol/kanıt çıktısı idempotent değildir; Elasticsearch belge kimlikleri d
 
 ## Eksik kalanlar
 
+**Sonraki doğrulama:** `%30` deneyinin mevcut Kafka/S3 kayıtları ve S3'ten ayrı checkpoint'le yeniden okunan pencereleri Adım 10'da karşılaştırıldı; `adim-10.md` özgün geliş sırasının yeniden oynatılmadığını ve testin sınırlarını açıklar.
+
 Uyarı gecikmesinin tekrarlı ve yük altında ölçümü; sürekli akışta iki soru dahil uçtan uca kapasite; yeniden başlatmanın başka kesme anları ve Elasticsearch'ü de içeren kesinti testi; sıfırdan çalıştırma. Sıcak bölüm riski seçilen anahtarla devam eder. Bu nedenle tepe kapasitesinin karşılandığı veya uçtan uca tam bir kez garantilendiği söylenemez. Eski Mac kanıtları ve mevcut kullanıcı değişiklikleri korunmuştur.
 
 ## Hocanın sorabileceği 3 soru ve kısa cevapları

@@ -1,5 +1,7 @@
 # DEVAM — devralan üye ve yapay zekâ aracı için devam raporu
 
+> **Z8 ek doğrulaması:** `%30` geç veri deneyinin mevcut Kafka/S3 kayıtları içerik düzeyinde eşleşti (14.990 tekil, eksik/fazla 0); S3'ten yeni checkpoint ile okunan 16 oran ve 203 yol penceresi toplu referansla eşleşti. Bu, özgün geliş sırasının sürekli akışta yeniden oynatılması değildir. Ayrıntı `rapor-parcalari/adim-10.md` ve `kanit/adim10-*`.
+
 > **Kurulum düzeltmesi:** README'de temiz ortam uyarıları ve `es01` kaynak indekslerini oluşturan sıralı akış eklendi; servis ön kontrolü iki kaynak ve iki hedefi yazma öncesi denetler. Docker'da beş ön kontrol testi geçti ve mevcut hedefte güvenli duruş gözlendi. Başka bir üye tarafından temiz ortamda uçtan uca kurulum henüz yapılmadı. Ayrıntı `rapor-parcalari/adim-09.md`.
 
 > **Güncelleme 2026-12-11, Windows-Yerel:** Z11 bağımsız `_refresh` ve karşılaştırma kontrolü tamamlandı, yerel commit `b060586`; düzeltilmiş kesinti otomasyonu uçtan uca tekrar çalıştırılmadı ve toplam toparlanma süresi bilinmiyor. Z10 raporu/güncel v2 grafikleri `rapor-parcalari/adim-07.md`; Z0 şeması ve garanti tablosu `rapor-parcalari/mimari.md`, çalışma raporu `adim-08.md`. Z0 için üç üyenin onayı **bekliyor**. Ham verinin 365 gün saklanması, erişim kısıtı ve şifreleme üretim hedefidir; yerelde uygulanmış sayılmaz. Kalanlar: Z0 üye onayları, Z12, rapor, sunum ve teslim. Bu aşamalarda OpenAI Codex kullanımı YZ beyanına eklenmeli. GitHub'a gönderim için ayrıca onay gerekir.

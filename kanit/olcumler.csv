@@ -2859,3 +2859,26 @@ tarih,adim,ne_olculdu,kosul,tekrar_no,deger,birim,makine
 2026-12-11 00:20,adim-07,Z10 dogrulama t1 farkli grup,ayri cikti; Delta v2,1,0,grup,Windows-Yerel
 2026-12-11 00:20,adim-07,Z10 dogrulama t2 farkli grup,ayri cikti; Delta v2,1,0,grup,Windows-Yerel
 2026-12-11 00:22,adim-07,Z10 5xx sinir testi,499 500 599 600 null; toplu ve akis ifadesi,1,2,5xx kayit,Windows-Yerel
+2026-12-11 12:36,adim-10,Z8 gec30 kafka_mesaj,Kafka/S3 ve yeni checkpoint ile available-now analiz; 10 dk; Windows-Yerel,1,15025,kayit,Windows-Yerel
+2026-12-11 12:36,adim-10,Z8 gec30 gecerli_mesaj,Kafka/S3 ve yeni checkpoint ile available-now analiz; 10 dk; Windows-Yerel,1,15015,kayit,Windows-Yerel
+2026-12-11 12:36,adim-10,Z8 gec30 gecerli_tekil,Kafka/S3 ve yeni checkpoint ile available-now analiz; 10 dk; Windows-Yerel,1,14990,kayit,Windows-Yerel
+2026-12-11 12:36,adim-10,Z8 gec30 s3_temiz,Kafka/S3 ve yeni checkpoint ile available-now analiz; 10 dk; Windows-Yerel,1,14990,kayit,Windows-Yerel
+2026-12-11 12:36,adim-10,Z8 gec30 s3_eksik_kayit,Kafka/S3 ve yeni checkpoint ile available-now analiz; 10 dk; Windows-Yerel,1,0,kayit,Windows-Yerel
+2026-12-11 12:36,adim-10,Z8 gec30 s3_fazla_kayit,Kafka/S3 ve yeni checkpoint ile available-now analiz; 10 dk; Windows-Yerel,1,0,kayit,Windows-Yerel
+2026-12-11 12:36,adim-10,Z8 gec30 referans_oran_pencere,Kafka/S3 ve yeni checkpoint ile available-now analiz; 10 dk; Windows-Yerel,1,16,pencere,Windows-Yerel
+2026-12-11 12:36,adim-10,Z8 gec30 akis_oran_pencere,Kafka/S3 ve yeni checkpoint ile available-now analiz; 10 dk; Windows-Yerel,1,16,pencere,Windows-Yerel
+2026-12-11 12:36,adim-10,Z8 gec30 oran_eksik_veya_farkli,Kafka/S3 ve yeni checkpoint ile available-now analiz; 10 dk; Windows-Yerel,1,0,pencere,Windows-Yerel
+2026-12-11 12:36,adim-10,Z8 gec30 oran_fazla_veya_farkli,Kafka/S3 ve yeni checkpoint ile available-now analiz; 10 dk; Windows-Yerel,1,0,pencere,Windows-Yerel
+2026-12-11 12:36,adim-10,Z8 gec30 referans_yol_pencere,Kafka/S3 ve yeni checkpoint ile available-now analiz; 10 dk; Windows-Yerel,1,203,pencere,Windows-Yerel
+2026-12-11 12:36,adim-10,Z8 gec30 akis_yol_pencere,Kafka/S3 ve yeni checkpoint ile available-now analiz; 10 dk; Windows-Yerel,1,203,pencere,Windows-Yerel
+2026-12-11 12:36,adim-10,Z8 gec30 yol_eksik_veya_farkli,Kafka/S3 ve yeni checkpoint ile available-now analiz; 10 dk; Windows-Yerel,1,0,pencere,Windows-Yerel
+2026-12-11 12:36,adim-10,Z8 gec30 yol_fazla_veya_farkli,Kafka/S3 ve yeni checkpoint ile available-now analiz; 10 dk; Windows-Yerel,1,0,pencere,Windows-Yerel
+2026-12-11 12:37,adim-10,Z8 gec30 guncelleme_sayisi,akis ciktisi; yuzde 15 esik,1,16,guncelleme,Windows-Yerel
+2026-12-11 12:37,adim-10,Z8 gec30 oran_hatasi,akis ciktisi; yuzde 15 esik,1,0,guncelleme,Windows-Yerel
+2026-12-11 12:37,adim-10,Z8 gec30 esik_hatasi,akis ciktisi; yuzde 15 esik,1,0,guncelleme,Windows-Yerel
+2026-12-11 12:37,adim-10,Z8 gec30 analiz girdi,"iki sorgu, available-now, 10 dk watermark",1,14990,kayit,Windows-Yerel
+2026-12-11 12:37,adim-10,Z8 gec30 analiz watermark_atilan,"iki sorgu, available-now, 10 dk watermark",1,0,kayit,Windows-Yerel
+2026-12-11 12:37,adim-10,Z8 gec30 analiz partiler,"iki sorgu, available-now, 10 dk watermark",1,2,parti,Windows-Yerel
+2026-12-11 12:37,adim-10,Z8 gec30 analiz girdi,"iki sorgu, available-now, 10 dk watermark",2,14990,kayit,Windows-Yerel
+2026-12-11 12:37,adim-10,Z8 gec30 analiz watermark_atilan,"iki sorgu, available-now, 10 dk watermark",2,0,kayit,Windows-Yerel
+2026-12-11 12:37,adim-10,Z8 gec30 analiz partiler,"iki sorgu, available-now, 10 dk watermark",2,2,parti,Windows-Yerel
