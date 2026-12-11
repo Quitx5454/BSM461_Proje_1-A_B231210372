@@ -1,5 +1,7 @@
 # DEVAM — devralan üye ve yapay zekâ aracı için devam raporu
 
+> **Z12 rapor taslağı:** `rapor-taslak.md` yönergedeki bölümleri, YZ beyanı ve kaynakçayı birleştirir. `BSM461_Proje_1-A_B231210372.pdf` 17 sayfalık açıkça işaretlenmiş taslaktır; isim/numara, gerçek katkılar ve üç onay, temiz kurulum ve teslim etiketinin commit kimliği bekler. Kaynak ve oluşturma betiği Git'te; PDF SABİS'e yönelik yerel çıktıdır. `kanit/adim13-rapor-dogrulama.json` yapısal kontrollerdir; içerik/hoca onayı değildir. Ayrıntı `rapor-parcalari/adim-13.md`.
+
 > **Kanıt kontrolü:** Windows explain planları teslim için ayrı adlarıyla seçildi; pano son ekran ve NDJSON dışa aktarımı önceki ara dosyalardan ayrıldı. Kritik sayılar ve kaynaklar karşılaştırıldı; ayrıntı `rapor-parcalari/adim-12.md` ve `teslim-oncesi-denetim.md`. Temiz ortam denemesi ve üç üyenin onayı hâlâ bekliyor.
 
 > **Z9 tamamlayıcı pano:** Kullanıcı kararıyla Kibana 8.15.3 `pano` profili kullanıldı; ES pencere özetlerinden çalışan dört görselli pano, dışa aktarım ve ekran kanıtı `rapor-parcalari/adim-11.md` içinde. Zaman/KQL filtreleri Vega sorgularına uygulanmaz; güncellik 600 saniye sınırıyla işaretlenir, kesinleşme bilinmez.

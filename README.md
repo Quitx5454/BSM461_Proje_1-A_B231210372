@@ -1,5 +1,7 @@
 # BSM461_Proje_1-A_B231210372 — Web sunucu log analizi (Şablon 1)
 
+**Rapor taslağı:** `rapor-taslak.md` raporun düzenlenebilir kaynağıdır. Kullanıcı tarafından tamamlanacak üye bilgileri, katkı/onaylar ve teslim commit kimliği henüz eksiktir. PDF oluşturma için ayrı bir Python ortamında `pip install -r rapor-gereksinimler.txt` ve `python analiz/rapor_pdf_olustur.py <yeni-dosya.pdf>` kullanılır; mevcut PDF'nin üzerine yazılmaz. Türkçe metin için Windows Arial veya Linux DejaVu Sans gerekir. PDF doğrulama betiği `analiz/rapor_dogrula.py` sabit teslim adlı PDF'yi okur ve yeni kanıt yazar; mevcut kanıt varsa üzerine yazmayı reddeder. Başka üyeyle sıfırdan kurulum ve pano içe aktarma henüz doğrulanmadı.
+
 BSM 461 Büyük Veriye Giriş dönem projesi · grup kodu **B231210372** · şube 1-A · şablon 1 (web sunucu logu).
 Sistem: bir e-ticaret sitesinin istek logları → Kafka → Spark (toplu ve akış) → S3 + Delta Lake → Elasticsearch.
 

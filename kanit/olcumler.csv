@@ -2890,3 +2890,7 @@ tarih,adim,ne_olculdu,kosul,tekrar_no,deger,birim,makine
 2026-12-11 13:02,adim-11,Z9 Kibana son_pencere_yol_sayisi,canli ES; son pencere; tek sorgu,1,13,yol,Windows-Yerel
 2026-12-11 13:02,adim-11,Z9 Kibana en_yavas_ortalama,canli ES; son pencere; tek sorgu,1,185.45084745762713,ms,Windows-Yerel
 2026-12-11 13:02,adim-11,Z9 Kibana bayat,canli ES; son pencere; tek sorgu,1,1,1=evet,Windows-Yerel
+2026-12-11 13:28,adim-13,Z12 pdf_sayfa,taslak PDF; pypdf yapisal kontrol,1,17,sayfa,Windows-Yerel
+2026-12-11 13:28,adim-13,Z12 pdf_en_kucuk_metin,taslak PDF; pypdf yapisal kontrol,1,11.0,punto,Windows-Yerel
+2026-12-11 13:28,adim-13,Z12 pdf_gorsel,taslak PDF; pypdf yapisal kontrol,1,3,gorsel,Windows-Yerel
+2026-12-11 13:28,adim-13,Z12 pdf_eksik_baslik,taslak PDF; pypdf yapisal kontrol,1,0,baslik,Windows-Yerel
