@@ -237,11 +237,9 @@ En az üç kırılma noktası tetikleyici, gözlem, tespit ve öneriyle değerle
 
 ## 12. Yapay zekâ kullanım beyanı — Z12
 
-**Claude Code:** Depodaki ilk aşama kayıtlarına göre ortam kurma, veri tanıma, ölçek ve toplu hat adımlarında kod, analiz ve rapor parçalarının hazırlanmasında kullanılmıştır. **OpenAI Codex:** Windows-Yerel devamında Z8 akış, Z6/Z9 servis ve arama, Z11 deney/inceleme, Z10/Z0 belge, Kibana panosu, kanıt denetimi ve bu rapor taslağının hazırlanmasında kullanılmıştır. Araçlar kod ve metin taslakları ile hesap/kontrol işlemlerinde kullanıldı; tüm ölçümler ilgili deney kanıtlarına dayanır. Bu beyanın kapsamı ve üyelerin nihai incelemesi grup tarafından onaylanmalıdır. [K2, K3, K4, K6, K14]
+Projenin geliştirilmesi ve raporlanması sırasında Claude Code, OpenAI Codex ve ChatGPT'den yararlanılmıştır. Claude Code ilk kurulum, veri inceleme ve toplu işleme çalışmalarında; Codex akış hattı, servis ve arama bileşenleri, testler ve dokümantasyonda kullanılmıştır. ChatGPT'den ise teknik kavramların açıklanması, kararların değerlendirilmesi ve raporun gözden geçirilmesi için destek alınmıştır. [K2, K3, K4, K6, K14]
 
-**ChatGPT:** Teknik mentorluk, kavram açıklama, mimari karar değerlendirme, hata analizi, istem hazırlama ve rapor incelemede kullanıldığı kullanıcı tarafından bildirildi. Beyanın kapsamı grup tarafından doğrulanmayı bekler.
-
-Mimari seçimler ve sonuçların savunulması grup üyelerinin sorumluluğudur. Yapay zekâ kullanımı, denenmemiş bir testin veya üretim özelliğinin uygulanmış gösterilmesi için gerekçe değildir. Üç üye bu metni ve tüm sayıları teslim öncesinde kontrol etmelidir.
+Deney sonuçları ilgili kanıt dosyalarına dayanmaktadır. Mimari kararların, kodun ve rapor içeriğinin incelenmesi ve doğrulanması grup üyelerinin sorumluluğundadır. Bu beyanın kapsamı ve nihai rapor için grup onayı beklenmektedir.
 
 ## Sonuç ve senaryo hedefleri
 
