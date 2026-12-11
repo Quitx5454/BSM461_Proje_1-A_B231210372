@@ -1,0 +1,131 @@
+# Adım 3 · aynı T2 sorgusu — broadcast KAPALI (spark.sql.autoBroadcastJoinThreshold=-1)
+# Plan, iş çalışmadan önce alındı (AQE: isFinalPlan=false).
+
+== Physical Plan ==
+AdaptiveSparkPlan (21)
++- Sort (20)
+   +- Exchange (19)
+      +- Project (18)
+         +- HashAggregate (17)
+            +- Exchange (16)
+               +- HashAggregate (15)
+                  +- Project (14)
+                     +- SortMergeJoin LeftOuter (13)
+                        :- Sort (8)
+                        :  +- Exchange (7)
+                        :     +- HashAggregate (6)
+                        :        +- Exchange (5)
+                        :           +- HashAggregate (4)
+                        :              +- Project (3)
+                        :                 +- Filter (2)
+                        :                    +- Scan json  (1)
+                        +- Sort (12)
+                           +- Exchange (11)
+                              +- Filter (10)
+                                 +- Scan csv  (9)
+
+
+(1) Scan json 
+Output [9]: [olay_zamani#7126, ip#7127, yontem#7128, yol#7129, durum#7130L, bayt#7131L, sure_ms#7132, ajan#7133, tarih#7134]
+Batched: false
+Location: InMemoryFileIndex [s3a://ham/log]
+PushedFilters: [IsNotNull(olay_zamani), IsNotNull(ip), IsNotNull(yontem)]
+ReadSchema: struct<olay_zamani:string,ip:string,yontem:string,yol:string,durum:bigint,bayt:bigint,sure_ms:double,ajan:string>
+
+(2) Filter
+Input [9]: [olay_zamani#7126, ip#7127, yontem#7128, yol#7129, durum#7130L, bayt#7131L, sure_ms#7132, ajan#7133, tarih#7134]
+Condition : (((isnotnull(olay_zamani#7126) AND isnotnull(cast(olay_zamani#7126 as timestamp))) AND isnotnull(ip#7127)) AND isnotnull(yontem#7128))
+
+(3) Project
+Output [8]: [olay_zamani#7126, ip#7127, yontem#7128, yol#7129, durum#7130L, bayt#7131L, sure_ms#7132, ajan#7133]
+Input [9]: [olay_zamani#7126, ip#7127, yontem#7128, yol#7129, durum#7130L, bayt#7131L, sure_ms#7132, ajan#7133, tarih#7134]
+
+(4) HashAggregate
+Input [8]: [olay_zamani#7126, ip#7127, yontem#7128, yol#7129, durum#7130L, bayt#7131L, sure_ms#7132, ajan#7133]
+Keys [8]: [ip#7127, bayt#7131L, olay_zamani#7126, yontem#7128, knownfloatingpointnormalized(normalizenanandzero(sure_ms#7132)) AS sure_ms#7132, durum#7130L, ajan#7133, yol#7129]
+Functions: []
+Aggregate Attributes: []
+Results [8]: [ip#7127, bayt#7131L, olay_zamani#7126, yontem#7128, sure_ms#7132, durum#7130L, ajan#7133, yol#7129]
+
+(5) Exchange
+Input [8]: [ip#7127, bayt#7131L, olay_zamani#7126, yontem#7128, sure_ms#7132, durum#7130L, ajan#7133, yol#7129]
+Arguments: hashpartitioning(ip#7127, bayt#7131L, olay_zamani#7126, yontem#7128, sure_ms#7132, durum#7130L, ajan#7133, yol#7129, 8), ENSURE_REQUIREMENTS, [plan_id=2210]
+
+(6) HashAggregate
+Input [8]: [ip#7127, bayt#7131L, olay_zamani#7126, yontem#7128, sure_ms#7132, durum#7130L, ajan#7133, yol#7129]
+Keys [8]: [ip#7127, bayt#7131L, olay_zamani#7126, yontem#7128, sure_ms#7132, durum#7130L, ajan#7133, yol#7129]
+Functions: []
+Aggregate Attributes: []
+Results [3]: [ip#7127, durum#7130L, regexp_replace(yol#7129, /[0-9]+(?=/|$), /{id}, 1) AS yol_norm#7162]
+
+(7) Exchange
+Input [3]: [ip#7127, durum#7130L, yol_norm#7162]
+Arguments: hashpartitioning(ip#7127, 8), ENSURE_REQUIREMENTS, [plan_id=2214]
+
+(8) Sort
+Input [3]: [ip#7127, durum#7130L, yol_norm#7162]
+Arguments: [ip#7127 ASC NULLS FIRST], false, 0
+
+(9) Scan csv 
+Output [3]: [ip#7172, ulke#7173, kurum_turu#7174]
+Batched: false
+Location: InMemoryFileIndex [s3a://ham/boyut/log/ip_bilgisi.csv]
+PushedFilters: [IsNotNull(ip)]
+ReadSchema: struct<ip:string,ulke:string,kurum_turu:string>
+
+(10) Filter
+Input [3]: [ip#7172, ulke#7173, kurum_turu#7174]
+Condition : isnotnull(ip#7172)
+
+(11) Exchange
+Input [3]: [ip#7172, ulke#7173, kurum_turu#7174]
+Arguments: hashpartitioning(ip#7172, 8), ENSURE_REQUIREMENTS, [plan_id=2215]
+
+(12) Sort
+Input [3]: [ip#7172, ulke#7173, kurum_turu#7174]
+Arguments: [ip#7172 ASC NULLS FIRST], false, 0
+
+(13) SortMergeJoin
+Left keys [1]: [ip#7127]
+Right keys [1]: [ip#7172]
+Join type: LeftOuter
+Join condition: None
+
+(14) Project
+Output [4]: [durum#7130L, coalesce(yol_norm#7162, (bilinmiyor)) AS yol_norm#7257, ulke#7173, kurum_turu#7174]
+Input [6]: [ip#7127, durum#7130L, yol_norm#7162, ip#7172, ulke#7173, kurum_turu#7174]
+
+(15) HashAggregate
+Input [4]: [durum#7130L, yol_norm#7257, ulke#7173, kurum_turu#7174]
+Keys [3]: [yol_norm#7257, ulke#7173, kurum_turu#7174]
+Functions [3]: [partial_count(1), partial_count(durum#7130L), partial_sum(CASE WHEN ((durum#7130L >= 500) AND (durum#7130L <= 599)) THEN 1 ELSE 0 END)]
+Aggregate Attributes [3]: [count#7306L, count#7307L, sum#7308L]
+Results [6]: [yol_norm#7257, ulke#7173, kurum_turu#7174, count#7309L, count#7310L, sum#7311L]
+
+(16) Exchange
+Input [6]: [yol_norm#7257, ulke#7173, kurum_turu#7174, count#7309L, count#7310L, sum#7311L]
+Arguments: hashpartitioning(yol_norm#7257, ulke#7173, kurum_turu#7174, 8), ENSURE_REQUIREMENTS, [plan_id=2222]
+
+(17) HashAggregate
+Input [6]: [yol_norm#7257, ulke#7173, kurum_turu#7174, count#7309L, count#7310L, sum#7311L]
+Keys [3]: [yol_norm#7257, ulke#7173, kurum_turu#7174]
+Functions [3]: [count(1), count(durum#7130L), sum(CASE WHEN ((durum#7130L >= 500) AND (durum#7130L <= 599)) THEN 1 ELSE 0 END)]
+Aggregate Attributes [3]: [count(1)#7286L, count(durum#7130L)#7288L, sum(CASE WHEN ((durum#7130L >= 500) AND (durum#7130L <= 599)) THEN 1 ELSE 0 END)#7290L]
+Results [6]: [yol_norm#7257, ulke#7173, kurum_turu#7174, count(1)#7286L AS istek#7287L, count(durum#7130L)#7288L AS durumlu_istek#7289L, sum(CASE WHEN ((durum#7130L >= 500) AND (durum#7130L <= 599)) THEN 1 ELSE 0 END)#7290L AS hata_5xx#7291L]
+
+(18) Project
+Output [7]: [yol_norm#7257, ulke#7173, kurum_turu#7174, istek#7287L, durumlu_istek#7289L, hata_5xx#7291L, (cast(hata_5xx#7291L as double) / cast(durumlu_istek#7289L as double)) AS oran_5xx#7298]
+Input [6]: [yol_norm#7257, ulke#7173, kurum_turu#7174, istek#7287L, durumlu_istek#7289L, hata_5xx#7291L]
+
+(19) Exchange
+Input [7]: [yol_norm#7257, ulke#7173, kurum_turu#7174, istek#7287L, durumlu_istek#7289L, hata_5xx#7291L, oran_5xx#7298]
+Arguments: rangepartitioning(hata_5xx#7291L DESC NULLS LAST, yol_norm#7257 ASC NULLS FIRST, ulke#7173 ASC NULLS FIRST, kurum_turu#7174 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=2226]
+
+(20) Sort
+Input [7]: [yol_norm#7257, ulke#7173, kurum_turu#7174, istek#7287L, durumlu_istek#7289L, hata_5xx#7291L, oran_5xx#7298]
+Arguments: [hata_5xx#7291L DESC NULLS LAST, yol_norm#7257 ASC NULLS FIRST, ulke#7173 ASC NULLS FIRST, kurum_turu#7174 ASC NULLS FIRST], true, 0
+
+(21) AdaptiveSparkPlan
+Output [7]: [yol_norm#7257, ulke#7173, kurum_turu#7174, istek#7287L, durumlu_istek#7289L, hata_5xx#7291L, oran_5xx#7298]
+Arguments: isFinalPlan=false
+

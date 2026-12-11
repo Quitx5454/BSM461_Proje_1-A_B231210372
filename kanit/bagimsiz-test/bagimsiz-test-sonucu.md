@@ -41,4 +41,4 @@ Bu klasörde:
 - `04-es-arama-toplama.png` — Elasticsearch arama ve toplama
 - `05-pano-ust.jpg`, `05-pano-durum.jpg` — Kibana panosu
 
-Ham komut çıktıları ve ölçüm dosyaları (`02`–`14` numaralı `.txt` kayıtları, `adim03`–`adim05` dosyaları, `olcumler.csv`) depoya eklenmedi; testi yapan bilgisayarda saklanıyor.
+`ham-ciktilar/` klasöründe: komut çıktıları (`02`–`14` numaralı `.txt` kayıtları), `adim03`–`adim05` ölçüm dosyaları, sorgu planları (`explain-1.txt`, `explain-2.txt`) ve `olcumler.csv`.

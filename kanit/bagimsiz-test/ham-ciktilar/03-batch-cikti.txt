@@ -1,0 +1,72 @@
+﻿maskeleme anahtarı okundu (değer yazdırılmaz) · broadcast acik · autoBroadcastJoinThreshold=10485760b
+
+── 0. ham veri ve kirli sayımı
+   ham satır: 10,000
+   olay_zamani  eksik ya da null:      0 (%0.0000)
+   ip           eksik ya da null:      5 (%0.0500)
+   yontem       eksik ya da null:      3 (%0.0300)
+   yol          eksik ya da null:      1 (%0.0100)
+   durum        eksik ya da null:      7 (%0.0700)
+   bayt         eksik ya da null:      0 (%0.0000)
+   sure_ms      eksik ya da null:      3 (%0.0300)
+   ajan         eksik ya da null:      3 (%0.0300)
+   (4.6 s)
+
+── 1. karantina tablosu
+   karantina: 8 satır (%0.0800) · içinde birbirinin kopyası olan fazladan satır: 0
+   kusur=ip                            5
+   kusur=yontem                        3
+   (9.1 s)
+
+── 2. temiz olay tablosu
+   temiz (ayıklamadan önce): 9,992 · ayıklanan tekrar: 20 · temiz olay: 9,972
+   ana tabloda null yol         : 1
+   ana tabloda null durum       : 7
+   ana tabloda null sure_ms     : 3
+   ana tabloda null bayt        : 0
+   ana tabloda null ajan        : 3
+   ana tabloda null ulke        : 0
+   ana tabloda null kurum_turu  : 0
+   ana tabloda null ip_maskeli  : 0
+   veri dosyası: 1 · zstd adlı: 1 · tarih bölümü: 1
+   sütunlar: olay_zamani, yontem, yol, durum, bayt, sure_ms, ajan, yol_norm, ulke, kurum_turu, ip_maskeli, tarih, gun_tr, saat_tr
+   (4.6 s)
+
+── 3. T2: en çok hata üreten yollar
+   T2 satır: 172 · T2 toplam istek 9,972 = temiz olay 9,972? EVET
+   explain-1 (açık): shuffle Exchange 3 · BroadcastExchange 1 · join ['BroadcastHashJoin']
+   explain-2 (kapalı): shuffle Exchange 5 · BroadcastExchange 0 · join ['SortMergeJoin']
+   (2.8 s)
+
+── 4. T1: günün saatine göre trafik
+   saat  gün    toplam   ortalama   en az  en çok
+      0    1       113      113.0     113     113
+      1    1        55       55.0      55      55
+      2    1        62       62.0      62      62
+      3    1        69       69.0      69      69
+      4    1       135      135.0     135     135
+      5    1       175      175.0     175     175
+      6    1       322      322.0     322     322
+      7    1       423      423.0     423     423
+      8    1       479      479.0     479     479
+      9    1       492      492.0     492     492
+     10    1       459      459.0     459     459
+     11    1       560      560.0     560     560
+     12    1       501      501.0     501     501
+     13    1       494      494.0     494     494
+     14    1       517      517.0     517     517
+     15    1       472      472.0     472     472
+     16    1       525      525.0     525     525
+     17    1       629      629.0     629     629
+     18    1       761      761.0     761     761
+     19    1       814      814.0     814     814
+     20    1       743      743.0     743     743
+     21    1       608      608.0     608     608
+     22    1       364      364.0     364     364
+     23    1       200      200.0     200     200
+   (1.8 s)
+Traceback (most recent call last):
+  File "/kit/is/toplu_hat.py", line 159, in <module>
+    w.writerow([r["saat_tr"], r["gun_sayisi"], r["toplam_istek"], round(r["ortalama_istek"], 3), r["en_az"], r["en_cok"], round(r["std"], 3)])
+TypeError: type NoneType doesn't define __round__ method
+cikis kodu: 1

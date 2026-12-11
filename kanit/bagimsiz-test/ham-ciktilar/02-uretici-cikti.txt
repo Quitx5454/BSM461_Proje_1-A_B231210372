@@ -1,0 +1,4 @@
+﻿  s3://ham/boyut/log/ip_bilgisi.csv  (2000 satır · boyut tablosu)
+  s3://ham/log/tarih=2026-12-10/parca-a3598ea2.jsonl  (10.000 olay)
+✓ toplam 10.000 satır S3'e yazıldı (içinde 20 tekrar) · grup B231210372
+cikis kodu: 0

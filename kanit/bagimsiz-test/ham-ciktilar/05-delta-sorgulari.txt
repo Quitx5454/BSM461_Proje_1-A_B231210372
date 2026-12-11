@@ -1,0 +1,24 @@
+﻿=== SELECT COUNT(*) AS temiz FROM delta.`s3a://tablolar/log_olay`
+:: loading settings :: url = jar:file:/opt/spark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+9972
+cikis kodu: 0
+=== DESCRIBE HISTORY delta.`s3a://tablolar/log_olay`
+:: loading settings :: url = jar:file:/opt/spark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+0	2026-12-11 13:08:59	NULL	NULL	WRITE	{"mode":"Overwrite","partitionBy":"["tarih"]"}	NULL	NULL	NULL	NULL	Serializable	false	{"numFiles":"1","numOutputBytes":"205221","numOutputRows":"9972"}	NULL	Apache-Spark/3.5.3 Delta-Lake/3.2.1
+cikis kodu: 0
+=== SELECT * FROM delta.`s3a://tablolar/log_t1_saat` LIMIT 5
+:: loading settings :: url = jar:file:/opt/spark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+0	1	113	113.0	113	113	NULL
+1	1	55	55.0	55	55	NULL
+2	1	62	62.0	62	62	NULL
+3	1	69	69.0	69	69	NULL
+4	1	135	135.0	135	135	NULL
+cikis kodu: 0
+=== SELECT * FROM delta.`s3a://tablolar/log_t2_hata_yol` LIMIT 5
+:: loading settings :: url = jar:file:/opt/spark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+/urun/{id}	TR	veri-merkezi	2177	2177	121	0.05558107487367937
+/urun/{id}	TR	ev	669	668	44	0.0658682634730539
+/urun/{id}	TR	mobil	239	239	25	0.10460251046025104
+/	TR	veri-merkezi	300	300	24	0.08
+/yardim	TR	veri-merkezi	316	316	23	0.07278481012658228
+cikis kodu: 0
