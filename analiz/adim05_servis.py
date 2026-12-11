@@ -25,6 +25,34 @@ schemas = {
                "istek": {"type": "long"}, "ortalama_ms": {"type": "double"}, "p95_ms": {"type": "double"}},
 }
 
+def on_kontrol():
+    """Her iki hedef ve kaynağı, herhangi bir indeks oluşturmadan doğrula."""
+    sources = {}
+    for name in schemas:
+        target = PREFIX + name
+        try:
+            http("GET", "/" + target + "/_count")
+        except urllib.error.HTTPError as e:
+            if e.code != 404:
+                raise
+        else:
+            raise RuntimeError("Hedef indeks zaten var; hiçbir değişiklik yapılmadı: " + target)
+    for name in schemas:
+        source = "z8-es01-" + name
+        try:
+            original = http("POST", "/" + source + "/_search", {"size": 1000, "query": {"match_all": {}}})
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                raise RuntimeError("Kaynak indeks bulunamadı; önce es01 akışını çalıştırın: " + source) from e
+            raise
+        total = original["hits"]["total"]["value"]
+        if total == 0 or total > len(original["hits"]["hits"]):
+            raise RuntimeError("Kaynak boş veya 1000'den fazla; hiçbir indeks oluşturulmadı: " + source)
+        sources[name] = original
+    return sources
+
+
+sources = on_kontrol()
 counts = {}
 for name, fields in schemas.items():
     target = PREFIX + name
@@ -35,9 +63,7 @@ for name, fields in schemas.items():
         if e.code != 400 or "resource_already_exists_exception" not in e.read().decode("utf-8"):
             raise
         raise RuntimeError("Mevcut servis verisini eski deney özetiyle ezmemek için durduruldu: " + target)
-    original = http("POST", "/z8-es01-" + name + "/_search", {"size": 1000, "query": {"match_all": {}}})
-    if original["hits"]["total"]["value"] > len(original["hits"]["hits"]):
-        raise RuntimeError("Kaynak 1000'den fazla; eksik kopyalamayı önlemek için durduruldu")
+    original = sources[name]
     operations = []
     for hit in original["hits"]["hits"]:
         operations.extend((json.dumps({"index": {"_index": target, "_id": hit["_id"]}}),

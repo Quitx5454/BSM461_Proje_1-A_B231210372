@@ -53,7 +53,7 @@ hepsi **Mac-M2-16GB** (Apple M2, 16 GiB, Docker'a 7,75 GiB) üzerinde ölçüld�
 
    İskeletteki en sık IP payı hatası (pay son 3 günden, payda bütün tablodan) yeni dosyada düzeltildi.
 3. **Ek paket:** grafikler için `araclar` kapsayıcısına `matplotlib==3.11.2` kurulur (§4, adım 8). Kapsayıcı yeniden oluşturulursa kurulum tekrarlanmalıdır.
-4. **Üretici (`araclar/uretici.py`) değiştirilmedi;** bu yüzden `uretici/` klasörü yok.
+4. **Akış üreticisi:** kitteki `araclar/uretici.py` korunur; `uretici/uretici.py` kopyası Kafka log anahtarını `ip+yol_norm` kullanacak şekilde değiştirir. Toplu üretim kitin özgün üreticisiyle yapılır.
 
 ## 3. Gizli anahtar (`.env`)
 
@@ -61,21 +61,24 @@ IP adresleri `IP_MASKE_ANAHTARI` ile HMAC-SHA256'dan geçirilir. Anahtar **depod
 
 - macOS / Linux / WSL / Git Bash:
   ```bash
-  (umask 077; printf 'IP_MASKE_ANAHTARI=%s\n' "$(openssl rand -hex 32)" > .env)
+  python3 -c "import secrets; open('.env','x',encoding='utf-8').write('IP_MASKE_ANAHTARI=' + secrets.token_hex(32) + '\n')"
   ```
 - Windows PowerShell (openssl yoksa), ya da her işletim sisteminde kapsayıcının içinden (çekirdek kit çalışırken; değer ekrana yazılmaz):
   ```
-  docker compose exec -T araclar python -c "import secrets; open('/kit/.env','w').write('IP_MASKE_ANAHTARI=' + secrets.token_hex(32) + '\n')"
+  docker compose exec -T araclar python -c "import secrets; open('/kit/.env','x',encoding='utf-8').write('IP_MASKE_ANAHTARI=' + secrets.token_hex(32) + '\n')"
   ```
   PowerShell'de `... > .env` ile yönlendirme yapmayın: Windows PowerShell 5.1 dosyayı UTF-16 yazar ve iş okuyamaz.
 
 Anahtar 64 onaltılık karakter olmalıdır. Yoksa ya da kısaysa iş açıklayıcı bir hatayla durur.
+`x` kipi mevcut `.env` dosyasının üzerine yazmayı reddeder; mevcut anahtarı silmeyin veya yeniden oluşturmayın.
 
 > Yeni bir makinede yeni bir anahtar **farklı maskeler** üretir: `ip_maskeli` değerleri bizim kanıt dosyalarımızdakilerle tutmaz. Bu beklenen bir durumdur; sayılar (satır, oran, süre) değişmez. Toplu ve akış sonuçları aynı `ip_maskeli` üzerinden birleştirilecekse ikisi aynı anahtarla çalışmalıdır. Anahtar ekip içinde paylaşılacaksa depo dışından, güvenli bir kanaldan paylaşılır.
 
 ## 4. Sıfırdan çalıştırma — adım adım
 
 Bütün komutlar depo kökünde çalıştırılır. Kapsayıcılar depo kökünü `/kit` olarak görür.
+
+**Bu bölüm yalnızca boş veriye sahip, ayrı bir temiz kurulum içindir.** Mevcut başarılı deneylerin bulunduğu çalışma alanında, Docker volume'larında veya kanıt klasöründe aşağıdaki veri üretme, toplu yazma ve grafik oluşturma adımlarını tekrarlamayın. Özellikle 6. adım `s3://ham/log/` altındaki eski veriyi silebilir; 7. adım Delta tablolarını yeniden yazar; 8. adım eski grafik kanıtlarının üzerine yazabilir. 9–11. adımlar veri ekler veya tabloyu değiştirir. Bir başka bilgisayarda veya tamamen ayrı ve boş bir ortamda deneyin. İkinci Compose projesi aynı bilgisayarda varsayılan portlarla mevcut servislerle çakışır; izolasyon ve port ayarları ayrıca planlanmalıdır.
 
 | # | Komut | Süre (bizde) | Beklenen |
 |---|---|---|---|
@@ -117,7 +120,7 @@ Bütün komutlar depo kökünde çalıştırılır. Kapsayıcılar depo kökün�
 - Hepsi yukarıdaki komutlarla yeniden üretilir: **aynı grup kodu aynı veriyi üretir**, toplu hat yeniden çalışınca tablolar yeniden oluşur.
 - Bir uyarı: üreticinin `--gun N` seçeneği **üretim gününden geriye** N gün üretir (bizim verimiz 2026-12-09'da üretildi, günler 2026-11-25 … 2026-12-08). Başka bir gün üretilirse `tarih=` değerleri kayar. Bizim sayılarımızla birebir karşılaştırma ancak aynı tarihlerle yapılabilir; başka tarihlerde sayıların değişip değişmediği denenmedi.
 - Bu yüzden dosya adları (`parca-<rastgele>.jsonl`) ve Delta sürüm zaman damgaları da her çalıştırmada farklıdır.
-- Her şeyi silip baştan başlamak için: `docker compose --profile arama --profile pano --profile servis down -v`. **Bütün veriyi geri alınamaz biçimde siler.**
+- `docker compose down -v` bütün proje volume verilerini siler; mevcut veriler üzerinde kullanmadan önce açık onay gerekir.
 
 ## 6. Klasör düzeni
 
@@ -126,36 +129,39 @@ README.md             bu dosya            DEVAM.md        devam raporu       kit
 CLAUDE.md, AGENTS.md  kurallar ve kararlar (aynı içerik)
 docker-compose.yml    kitten; tek değişiklik §2.1      spark-defaults.conf, log4j2.properties, bin/   kitten
 araclar/              kitin araçları (üretici, senaryo, doğrulama) — değiştirilmedi
+uretici/              Kafka anahtarı uyarlanmış log üreticisi
 is/                   Spark işleri: toplu_hat.py, hat_ortak.py, adim02_*.py, adim03_*.py; kitin toplu_is.py, akis_iskelet.py
 analiz/               Python analiz betikleri: olcum.py (ölçüm yazıcı), adim0N_*.py
 kanit/                ölçümler (olcumler.csv), günlükler, explain-*.txt, spark-ui-*.png, grafikler, senaryo.txt, ortam.png
-rapor-parcalari/      adim-01.md … adim-03.md, mimari.md
+rapor-parcalari/      adim-01.md … adim-08.md, mimari.md
 ```
 
 ## 7. Z8 akış denemesi (geliştirme aşaması)
 
 `uretici/uretici.py`, kit üreticisinin kopyasıdır. Yalnızca log akışının Kafka anahtarı, IP ve normalleştirilmiş yolun JSON dizisi olacak şekilde değiştirilmiştir; kit dosyasına dokunulmamıştır. Tek brokerli yerel `web-loglari` konusu 71 bölüm ve RF=1 ile oluşturulmuştur. Bu bölüm sayısı kapasite garantisi değildir; bk. `rapor-parcalari/adim-04.md`.
 
-İki ayrı PowerShell penceresinde, kullanılmamış bir deney adıyla aşağıdaki işler çalıştırılabilir (örnek, sürekli çalışma; durdurmak için Ctrl+C):
+**Yalnızca yeni ve boş ortamda**, `web-loglari` konusu ve `es01` deney çıktıları önceden yokken aşağıdaki komutları sırayla çalıştırın. Bu örnek Kafka'ya veri, S3'e deney çıktısı ve checkpoint, Elasticsearch'e indeks ve `kanit/` altına deney sonuçları yazar. Var olan ortamda aynı deney adı veya kanıt dosyaları varsa çalıştırmayın. Kafka konusu zaten varsa bölüm sayısını kontrol edin; konuyu silmeyin. `MAKINE` değerini çalıştığınız makineye göre değiştirin.
 
 ```powershell
-docker compose exec -T -e MAKINE=Windows-Yerel spark spark-submit is/akis_hat.py --asama temizle --deney ornek1 --konu web-loglari --esik 0.15
-docker compose exec -T -e MAKINE=Windows-Yerel spark spark-submit is/akis_hat.py --asama analiz --deney ornek1 --esik 0.15 --es-cikti
+docker compose exec -T kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --create --if-not-exists --topic web-loglari --partitions 71 --replication-factor 1
+docker compose exec -T kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --describe --topic web-loglari
 docker compose exec -T araclar python uretici/uretici.py --grup B231210372 --sablon log --konu web-loglari --hiz 50 --sure 60
+docker compose exec -T -e MAKINE=Windows-Yerel spark spark-submit is/akis_hat.py --asama temizle --deney es01 --konu web-loglari --esik 0.15 --available-now
+docker compose exec -T -e MAKINE=Windows-Yerel spark spark-submit is/akis_hat.py --asama analiz --deney es01 --esik 0.15 --es-cikti --available-now
 ```
 
-İlk iş S3'e maskelenmiş ve ayıklanmış olayları yazar; S3 yolu oluşunca ikinci iş başlatılır. İkinci iş pencere sonuçlarını gösterir, `--es-cikti` ile deney adına özgü Elasticsearch indekslerine yazar ve deney kanıtını `kanit/` altına ekler. Elasticsearch'ün çalışıyor olması gerekir. Her iki Spark işi için de ayrı terminal gerekir; üretici üçüncü terminalde çalışır. `--available-now` mevcut Kafka kayıtlarını işleyip çıkmak için kullanılır. Yeniden başlatmada aynı deney adı checkpoint'i korur; yeni deney bağımsız bir ad kullanmalıdır. Onaylanan seçim 10 dakikalık watermark ve bir dakikalık kaymadır. Elasticsearch eşlemesi ve uçtan uca garanti daha kapsamlı doğrulama gerektirir.
+İlk komuttan sonra bölüm sayısı gerçekten 71 olmalıdır; var olan farklı bölüm sayısı `--if-not-exists` ile değiştirilmez. Üretici bittikten sonra temizleme, ardından analiz işi çalışır; `--available-now` mevcut girdiyi işleyip çıkar. Analiz `z8-es01-oran` ve `z8-es01-yollar` indekslerini oluşturur; §8 bunları kullanır. Sürekli çalışma için `--available-now` kaldırılıp işler ayrı terminallerde yürütülebilir. Yeniden başlatmada aynı deney adı checkpoint'i korur; yeni deney bağımsız ad kullanmalıdır. 10 dakika watermark ve 1 dakika kayma seçilmiştir. 71 bölüm tepe kapasitesi veya uçtan uca garanti kanıtı değildir.
 
 ## 8. Z6/Z9 servis indeksleri ve sorgu ölçümü
 
-Onaylanan model olayları değil, beş dakikalık pencere özetlerini sunar. `z6z9-es01-oran` ve `z6z9-es01-yollar` açık eşlemeli indekslerdir; tam yol filtresi `yol_norm` keyword alanından, kelime araması isteğe bağlı `yol_norm.metin` alanından yapılır. Deneylerde kullanılan 170 belge `z8-es01-*` özetlerinden kopyalandı. Sıfırdan oluşturma ve p99 ölçümü:
+Onaylanan model olayları değil, beş dakikalık pencere özetlerini sunar. `z6z9-es01-oran` ve `z6z9-es01-yollar` açık eşlemeli indekslerdir; tam yol filtresi `yol_norm` keyword alanından, kelime araması isteğe bağlı `yol_norm.metin` alanından yapılır. Deneylerde kullanılan 170 belge `z8-es01-*` özetlerinden kopyalandı. **Yalnız ayrı temiz ortamda**, §7'deki iki kaynak indeks dolu ve iki hedef indeks yokken kurulum ve p99 ölçümü:
 
 ```powershell
 docker compose exec -T -e MAKINE=Windows-Yerel araclar python analiz/adim05_servis.py
 docker compose exec -T -e MAKINE=Windows-Yerel araclar python analiz/adim05_dogrula.py
 ```
 
-İlk komut yalnızca ilgili hedef indeksler henüz yoksa çalışır; mevcut servis sonuçlarını eski özetlerle ezmemek için var olan indekste durur. Önce Z8'in `z8-es01-*` indeksleri ve Elasticsearch çalışır durumda olmalıdır. Sonraki akış güncellemeleri için §7'deki analiz komutuna `--es-on-ek z6z9-es01` eklenir; temizleme ve analiz aynı `--deney` adını paylaşmalıdır. `adim05_servis.py` her sorgu için 20 ısınma ve 300 ölçüm yapar; bütün tekrarları `olcumler.csv` dosyasına ekler. Ölçülen küçük veri ve tek istemcili p99 değerleri gerçek tepe yük garantisi değildir. Model, sorgular ve sınırlar [adim-05.md](rapor-parcalari/adim-05.md) içinde.
+İlk komut iki hedefin yokluğunu ve iki kaynağın dolu olduğunu herhangi bir indeks oluşturmadan kontrol eder. Yine de ağ veya işlem hatası ön kontrolden sonra oluşursa kısmi hedef kalabilir; elle silmeyin, önce durumu inceleyin ve onay alın. Her iki komut da `kanit/olcumler.csv` dosyasına ekleme ve sabit kanıt dosyalarına yazma yapar; mevcut kanıtların bulunduğu projede tekrarlamayın. Sonraki akış güncellemeleri için §7'deki analiz komutuna `--es-on-ek z6z9-es01` eklenir. `adim05_servis.py` sorgu başına 20 ısınma ve 300 ölçüm yapar; küçük veri ve tek istemcili p99 gerçek tepe yük garantisi değildir. Model ve sınırlar [adim-05.md](rapor-parcalari/adim-05.md) içinde.
 
 Servis sonucunu pencere başlangıcı/bitişi ve sorgu anındaki zaman durumuyla almak için:
 
