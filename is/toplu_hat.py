@@ -156,7 +156,7 @@ with open("/kit/kanit/adim03-t1.csv", "w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, lineterminator="\n")
     w.writerow(["saat_tr", "gun_sayisi", "toplam_istek", "ortalama_istek", "en_az", "en_cok", "std"])
     for r in t1r:
-        w.writerow([r["saat_tr"], r["gun_sayisi"], r["toplam_istek"], round(r["ortalama_istek"], 3), r["en_az"], r["en_cok"], round(r["std"], 3)])
+        w.writerow([r["saat_tr"], r["gun_sayisi"], r["toplam_istek"], round(r["ortalama_istek"], 3), r["en_az"], r["en_cok"], None if r["std"] is None else round(r["std"], 3)])
 with open("/kit/kanit/adim03-t2.csv", "w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, lineterminator="\n")
     w.writerow(["yol_norm", "ulke", "kurum_turu", "istek", "durumlu_istek", "hata_5xx", "oran_5xx"])
